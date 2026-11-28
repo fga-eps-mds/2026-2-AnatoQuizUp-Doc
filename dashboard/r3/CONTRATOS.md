@@ -14,6 +14,7 @@ Contratos em dashboard/config, conforme o guia da equipe.
 | decisoes.csv | id, data_registro, area, titulo, causa, analise, decisao, resultado, evidencia, status |
 | revisao-decisoes-r2.csv | id, proposta_r2, evidencia_de_adocao, resultado_verificado, avaliacao, contabilizada_na_g1 |
 | horas.csv | integrante, semana, horas |
+| evm-agil.csv | resultados acumulados do AgileEVM por release e sprint |
 | estimativas-horas.json | data_definicao, natureza, custo_hora e premissas por release |
 | evm-escopo.json | recorte de US por release, implementadas, datas de fechamento e corte da coleta |
 | qrapids.csv | metrica, medida, fator, aspecto, caracteristica, subcaracteristica |
