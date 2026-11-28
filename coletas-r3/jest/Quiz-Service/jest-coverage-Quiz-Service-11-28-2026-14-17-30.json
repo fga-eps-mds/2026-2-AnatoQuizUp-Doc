@@ -1,0 +1,39 @@
+{
+  "repositorio": "Quiz-Service",
+  "branch": "main",
+  "commit": "feb9996",
+  "gerado_em": "2026-11-28T14:17:30-03:00",
+  "procedimento": "npm run test:ci; banco anatoquizup_quiz_test recriado, migrate deploy, sem seed; 88 suites e 960 testes passando",
+  "total": {
+    "lines": {
+      "total": 2382,
+      "covered": 2343,
+      "skipped": 0,
+      "pct": 98.36
+    },
+    "statements": {
+      "total": 2486,
+      "covered": 2442,
+      "skipped": 0,
+      "pct": 98.23
+    },
+    "functions": {
+      "total": 598,
+      "covered": 587,
+      "skipped": 0,
+      "pct": 98.16
+    },
+    "branches": {
+      "total": 1180,
+      "covered": 1096,
+      "skipped": 0,
+      "pct": 92.88
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

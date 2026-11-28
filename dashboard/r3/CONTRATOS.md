@@ -55,10 +55,13 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
 ## Captura de cobertura unitária (Jest)
 
 - Repositório: Quiz-Service
-- Arquivo: analytics-raw-data/Quiz-Service/jest-coverage-2026-2-AnatoQuizUp-Quiz-Service-11-28-2026-14-17-30.json
-- Data da execução: 28/11/2026, 14h17
+- Registro: coletas-r3/jest/Quiz-Service/jest-coverage-Quiz-Service-11-28-2026-14-17-30.json
+- Commit testado: feb9996, branch main, árvore limpa
+- Data da execução: 28/11/2026, 14h17 (horário de Brasília)
 - Node: 24.22.3 (exigido pelo engines do package.json)
 - Comando: npm run test:ci (jest --coverage --runInBand)
 - Banco de testes: anatoquizup_quiz_test, recriado (DROP e CREATE), com migrate deploy, sem seed
 - Resultado: 88 suítes e 960 testes passando
-- Estado da rodada anterior: 16 suítes com falha em banco com seed; 14 com falha em banco parado. Essas capturas não foram usadas.
+- Rodadas descartadas: 14 suítes com falha (banco parado) e 16 suítes com falha (banco com seed de desenvolvimento). Nenhuma delas foi usada.
+- Regra de armazenamento: saídas geradas pelo R3 ficam em coletas-r3/. analytics-raw-data/ contém somente capturas brutas automáticas, lidas pelos leitores do R2 e do R3.
+- Incidente de 28/11/2026: a captura de Jest e as capturas de issues de 27/11 (17h23) foram gravadas em analytics-raw-data/ e alteraram o que o R2 e os leitores exibiam. A captura de Jest e as de issues foram movidas para coletas-r3/ (issues para fora do repositório), sem apagar dados.
