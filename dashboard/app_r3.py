@@ -197,3 +197,55 @@ else:
         "Ressalvas: PR 29 (Web) depende de confirmar se o mockAuthService rodava em produção; "
         "PR 53 (Web) depende de a mudança do fundo do avatar ser correção, não funcionalidade nova."
     )
+
+# ---------------------------------------------------------------- Qualidade (E4)
+from dashboard.r3.qualidade import painel
+
+st.header("Qualidade do produto")
+st.caption(
+    "Cobertura unitária do Quiz-Service: registro em coletas-r3/ (commit feb9996, branch main). "
+    "Demais repositórios e níveis sem captura na janela da R3 aparecem como indisponível."
+)
+
+st.subheader("Cobertura unitária (Jest)")
+quiz = painel.cobertura_quiz()
+if quiz is None:
+    st.info("Indisponível: registro de cobertura do Quiz-Service não encontrado em coletas-r3/.")
+else:
+    st.caption(
+        f"{quiz['repositorio']} · commit {quiz['commit']} · branch {quiz['branch']} · "
+        f"executado em 28/11/2026, 14h17 · {quiz['procedimento'].replace('suites', 'suítes')}"
+    )
+    st.dataframe(pd.DataFrame(quiz["tipos"]), hide_index=True, width="stretch")
+
+for repo in ["BFF", "Usuario-Service", "Web"]:
+    st.info(f"Indisponível para {repo}: sem captura de cobertura na janela da R3.")
+
+st.subheader("Cobertura por nível de teste")
+st.info(
+    "Indisponível: integração, GUI e sistema como cobertura. O repositório não tem relatório de cobertura por nível. "
+    "O resultado de teste de sistema aparece abaixo, separado."
+)
+
+st.subheader("Resultado de teste de sistema (não é cobertura)")
+sis = painel.sistema_resultados()
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Aprovados", sis["aprovados"])
+c2.metric("Falhas", sis["falhas"])
+c3.metric("Bloqueados", sis["bloqueados"])
+c4.metric("Total de casos", sis["total"])
+st.caption(f"Período: {sis['periodo']} · {sis['ambiente']}. Resultado de teste de sistema, não cobertura de código.")
+st.caption("Não equivale à versão feb9996: os casos foram executados em deploy anterior, sem equivalência comprovada.")
+
+st.subheader("Hierarquia Q-Rapids (provisória)")
+st.caption(
+    "Mapeamento do time, baseado na ISO/IEC 25010. Não é a hierarquia oficial do Q-Rapids. "
+    "Aguarda validação do professor."
+)
+st.dataframe(painel.qrapids(), hide_index=True, width="stretch")
+
+st.subheader("Não cobertos")
+st.info(
+    "Confiabilidade e manutenibilidade como rating: a captura não traz reliability_rating nem sqale_rating. "
+    "Desempenho e usabilidade: sem métrica no SonarCloud."
+)

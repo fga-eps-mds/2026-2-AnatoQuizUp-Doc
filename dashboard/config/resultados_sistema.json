@@ -1,0 +1,10 @@
+{
+  "fonte": "docs/qualidade/resultados-testes.md",
+  "periodo": "21 a 23/10/2026",
+  "ambiente": "homologação, deploy observado",
+  "aprovados": 9,
+  "falhas": 2,
+  "bloqueados": 2,
+  "total": 13,
+  "observacao": "resultado de teste de sistema, não cobertura de código"
+}
