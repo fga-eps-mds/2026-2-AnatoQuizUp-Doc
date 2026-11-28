@@ -65,3 +65,12 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
 - Rodadas descartadas: 14 suítes com falha (banco parado) e 16 suítes com falha (banco com seed de desenvolvimento). Nenhuma delas foi usada.
 - Regra de armazenamento: saídas geradas pelo R3 ficam em coletas-r3/. analytics-raw-data/ contém somente capturas brutas automáticas, lidas pelos leitores do R2 e do R3.
 - Incidente de 28/11/2026: a captura de Jest e as capturas de issues de 27/11 (17h23) foram gravadas em analytics-raw-data/ e alteraram o que o R2 e os leitores exibiam. A captura de Jest e as de issues foram movidas para coletas-r3/ (issues para fora do repositório), sem apagar dados.
+
+## Fonte de issues do Doc para velocity e EVM (R3)
+
+- Arquivo: coletas-r3/issues-doc/GitHub_API-Issues-fga-eps-mds-2026-2-AnatoQuizUp-Doc-11-27-2026-12-46-00.json
+- Data de referência: 27/11/2026, 09h46 (horário de Brasília, convertido do UTC do nome do arquivo)
+- Conteúdo: 291 itens, 231 issues reais, 122 abertas e 109 fechadas
+- Decisão: usar esta captura para velocity e EVM do R3, por ser a mais atual até a data de corte
+- Efeito conhecido: a velocity do R3 (7,6 issues/sprint) não é comparável à do R2 (6,7), que usou a captura de 26/10
+- Regra: o R2 continua lendo a cópia em analytics-raw-data/Quiz-Service/; o R3 lê somente de coletas-r3/
