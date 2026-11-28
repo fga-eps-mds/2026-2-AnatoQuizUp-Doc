@@ -75,3 +75,12 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
 - Decisão: usar esta captura para velocity e EVM do R3, por ser a mais atual até a data de corte
 - Efeito conhecido: a velocity do R3 (7,6 issues/sprint) não é comparável à do R2 (6,7), que usou a captura de 26/10
 - Regra: o R2 continua lendo a cópia em analytics-raw-data/Quiz-Service/; o R3 lê somente de coletas-r3/
+
+## Capturas de CI/CD (Runs do GitHub Actions)
+
+- Arquivos: analytics-raw-data/<repo>/GitHub_API-Runs-fga-eps-mds-2026-2-AnatoQuizUp-<repo>-11-27-2026-16-*.json
+- Janela de coleta: 27/11/2026, entre 16h38 e 16h40 (horário de Brasília), cinco repositórios.
+- Formato: objeto com a chave `workflow_runs`, gerado por `gh api .../actions/runs --paginate` com `jq -s`.
+- Definições usadas pelo painel: execução = run distinto, primeira tentativa; quebra = conclusão failure; reexecução = run_attempt > 1 (coluna própria); taxa = sucessos ÷ (sucessos + quebras).
+- Totais de primeira tentativa desta janela: BFF 132, ChatbotOSCE 22, Quiz-Service 258, Usuario-Service 62, web 414.
+- Normalização: `web` e `Web` são o mesmo repositório; `Export de metricas` e `Export de métricas` são o mesmo workflow.
