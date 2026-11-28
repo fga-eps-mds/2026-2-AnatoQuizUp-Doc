@@ -47,7 +47,7 @@ flowchart LR
 | BFF | Express 5.1.0 | — (não possui banco) | `package.json` |
 | Usuario-Service | Express 5.1.0, Prisma 6.17.1 | PostgreSQL (Auth DB) | `package.json` |
 | Quiz-Service | Express 5.1.0, Prisma 6.17.1 | PostgreSQL (Quiz DB) | `package.json` |
-| ChatbotOSCE | Express 5.1.0 | — | `visao-geral.md` |
+| ChatbotOSCE | Express 5.1.0 | — | `package.json`, `docker-compose.yml` e `src/` |
 | Gemini API | Provedor de LLM, externo | — | `visao-geral.md` |
 | MinIO / S3 | Armazenamento de imagens de questões | — | README do Quiz-Service |
 
