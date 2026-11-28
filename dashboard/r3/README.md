@@ -4,16 +4,16 @@ Equipe: Carlos e Brenno.
 Entrega: segunda, 30/11/2026, até 06h (horário de Brasília), no Aprender 3.
 Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefatos novos ficam em `dashboard/r3/`, `dashboard/app_r3.py`, `dashboard/config/` e `coletas-r3/`.
 
-## Decisões D1 a D5 (guia, seção 3)
+## Decisões D1 a D6 (guia, seção 3)
 
 | # | Decisão | Fonte | Responsável | Data |
 |---|---|---|---|---|
 | D1 | Divisão de blocos: A (configuração e CI/CD), B (escopo, aceites e hipóteses), C (custo e EVM), D (arquitetura), E (qualidade e PRs), F (riscos e pessoas), G (decisões, IA e Canvas) | Guia, seção 4 | Carlos e Brenno | 27/11/2026 |
-| D2 | Velocity com sprints de 7 dias, de segunda a domingo, a partir de 28/09. Mesmo critério do R2 (`calcular_velocity` em `app.py`). A velocity do R3 não é comparável à do R2, porque usa captura mais recente | Guia, seção 3; `app.py` | Carlos e Brenno | 27/11/2026 |
-| D3 | Data de corte: 30/11/2026, 06h (horário de Brasília) | Aprender 3; cronograma, semana 17 | Carlos e Brenno | 27/11/2026 |
-| D4 | Metas de cobertura: 85% para R1 e R2; 90% para R3 | Critérios de avaliação do cronograma | Carlos e Brenno | 27/11/2026 |
-| D5 | Horas reais por integrante e semana, para AC e CPI do EVM: cada integrante preenche a própria linha na aba Horas da planilha de custos | Planilha plano-de-custos-anatoquizup.xlsx, aba Horas | Cada integrante, a própria linha | até 29/11/2026, 12h |
-| D6 | Orçamento de referência da R3 = BAC baseline (13 pessoas): R$ 19.676,14. Equipe efetiva para o AC: 10 integrantes (a confirmar na célula "Equipe efetiva atual" da planilha, hoje com 11) | docs/assets/plano-de-custos-anatoquizup.xlsx, abas Orçamento e Parâmetros | Carlos e Brenno | 28/11/2026 |
+| D2 | Velocity com sprints de 7 dias, de segunda a domingo, a partir de 28/09. Mesmo critério do R2 (`calcular_velocity` em `app.py`). A velocity do R3 não é comparável à do R2, porque usa captura mais recente | Guia, seção 3, `app.py` | Carlos e Brenno | 27/11/2026 |
+| D3 | Data de corte: 30/11/2026, 06h (horário de Brasília) | Aprender 3, cronograma, semana 17 | Carlos e Brenno | 27/11/2026 |
+| D4 | Metas de cobertura: 85% para R1 e R2, 90% para R3 | Critérios de avaliação do cronograma | Carlos e Brenno | 27/11/2026 |
+| D5 | Horas reais: registro e consolidação do esforço individual para apuração do Custo Real (AC) | Planilha plano-de-custos-anatoquizup.xlsx, aba Horas, comunicado ao grupo em 28/11/2026 | Cada integrante, a própria linha | até 29/11/2026, 12h |
+| D6 | Orçamento de referência da R3 = BAC baseline (13 pessoas): R$ 19.676,14. Equipe efetiva para o AC: 10 integrantes informados pelo grupo, planilha ainda com 11 (correção pendente na célula "Equipe efetiva atual") | docs/assets/plano-de-custos-anatoquizup.xlsx, abas Orçamento e Parâmetros | Carlos e Brenno | 28/11/2026 |
 
 ## Decisões de implementação já tomadas
 
@@ -38,4 +38,4 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 
 ## Contratos
 
-Os formatos de dados ficam em `dashboard/r3/CONTRATOS.md`. Este README registra as decisões; o contrato registra os formatos.
+Os formatos de dados ficam em `dashboard/r3/CONTRATOS.md`. Este README registra as decisões, o contrato registra os formatos.
