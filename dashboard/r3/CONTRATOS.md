@@ -83,4 +83,5 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
 - Formato: objeto com a chave `workflow_runs`, gerado por `gh api .../actions/runs --paginate` com `jq -s`.
 - Definições usadas pelo painel: execução = run distinto, primeira tentativa; quebra = conclusão failure; reexecução = run_attempt > 1 (coluna própria); taxa = sucessos ÷ (sucessos + quebras).
 - Totais de primeira tentativa desta janela: BFF 132, ChatbotOSCE 22, Quiz-Service 258, Usuario-Service 62, web 414.
+- Atenção: o arquivo tem mais linhas que execuções. Total de linhas (BFF 142, ChatbotOSCE 23, Quiz-Service 265, Usuario-Service 69, web 440) inclui reexecuções (run_attempt > 1). O painel mostra só a primeira tentativa (132, 22, 258, 62, 414).
 - Normalização: `web` e `Web` são o mesmo repositório; `Export de metricas` e `Export de métricas` são o mesmo workflow.
