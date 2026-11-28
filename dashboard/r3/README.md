@@ -1,0 +1,41 @@
+# Dashboard Analítico da R3 — AnatoQuizUp
+
+Equipe: Carlos e Brenno.
+Entrega: segunda, 30/11/2026, até 06h (horário de Brasília), no Aprender 3.
+Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefatos novos ficam em `dashboard/r3/`, `dashboard/app_r3.py`, `dashboard/config/` e `coletas-r3/`.
+
+## Decisões D1 a D5 (guia, seção 3)
+
+| # | Decisão | Fonte | Responsável | Data |
+|---|---|---|---|---|
+| D1 | Divisão de blocos: A (configuração e CI/CD), B (escopo, aceites e hipóteses), C (custo e EVM), D (arquitetura), E (qualidade e PRs), F (riscos e pessoas), G (decisões, IA e Canvas) | Guia, seção 4 | Carlos e Brenno | 27/11/2026 |
+| D2 | Velocity com sprints de 7 dias, de segunda a domingo, a partir de 28/09. Mesmo critério do R2 (`calcular_velocity` em `app.py`). A velocity do R3 não é comparável à do R2, porque usa captura mais recente | Guia, seção 3; `app.py` | Carlos e Brenno | 27/11/2026 |
+| D3 | Data de corte: 30/11/2026, 06h (horário de Brasília) | Aprender 3; cronograma, semana 17 | Carlos e Brenno | 27/11/2026 |
+| D4 | Metas de cobertura: 85% para R1 e R2; 90% para R3 | Critérios de avaliação do cronograma | Carlos e Brenno | 27/11/2026 |
+| D5 | Horas reais por integrante e semana, para AC e CPI do EVM: cada integrante preenche a própria linha na aba Horas da planilha de custos | Planilha plano-de-custos-anatoquizup.xlsx, aba Horas | Cada integrante, a própria linha | até 29/11/2026, 12h |
+| D6 | Orçamento de referência da R3 = BAC baseline (13 pessoas): R$ 19.676,14. Equipe efetiva para o AC: 10 integrantes (a confirmar na célula "Equipe efetiva atual" da planilha, hoje com 11) | docs/assets/plano-de-custos-anatoquizup.xlsx, abas Orçamento e Parâmetros | Carlos e Brenno | 28/11/2026 |
+
+## Decisões de implementação já tomadas
+
+- **Regra de reexecução (CI/CD):** execução conta uma vez, com resultado final. Reexecução manual (`run_attempt > 1`) fica em coluna própria.
+- **Taxa de sucesso:** sucessos ÷ (sucessos + quebras), na primeira tentativa. Cancelados, skipped e sem conclusão ficam fora.
+- **Taxa de merge de PR:** mergeados ÷ (mergeados + fechados sem merge). Abertos ficam fora.
+- **Defeito de produto (proxy por PR):** correção de comportamento em `src/` de runtime, sem mocks nem testes. Classificação revisada em `dashboard/config/defeitos_revisados.csv`.
+- **Release implantada:** só conta com SHA comprovado. Documentação sem SHA é categoria separada. A R3 é planejada, sem tag.
+- **Cobertura unitária:** Quiz-Service com registro em `coletas-r3/` (commit feb9996). Demais repositórios e níveis aparecem como lacuna.
+- **Resultado de sistema:** 9 aprovados, 2 falhas, 2 bloqueados, de 21 a 23/10/2026. Não é cobertura.
+- **Hierarquia Q-Rapids:** provisória. Mapeamento do time, baseado na ISO/IEC 25010. Aguarda validação do professor.
+- **Armazenamento:** saídas do R3 ficam em `coletas-r3/`. `analytics-raw-data/` é só para capturas brutas automáticas, lidas pelo R2 e pelo R3.
+
+## Pendências registradas
+
+- Validação da hierarquia Q-Rapids pelo professor.
+- Confirmação de que `mockAuthService` rodava em produção (PR 29 do Web).
+- Confirmação de que a mudança do fundo do avatar é correção, não funcionalidade nova (PR 53 do Web).
+- Captura de cobertura para BFF, Usuario-Service e Web na janela da R3.
+- Horas reais por integrante (para AC e CPI do EVM).
+- Commit das capturas de Runs de CI/CD, com a janela de 27/11 registrada.
+
+## Contratos
+
+Os formatos de dados ficam em `dashboard/r3/CONTRATOS.md`. Este README registra as decisões; o contrato registra os formatos.
