@@ -32,6 +32,64 @@ flowchart TB
 
 **Fora do diagrama de domínio:** `database` (cliente Prisma) e `responses` (tipos compartilhados).
 
+## Usuario-Service
+
+Legenda: seta sólida = dependência de lógica entre módulos; seta tracejada = contrato (tipo ou DTO). Sub-módulos de `auth` aparecem dentro do grupo.
+
+```mermaid
+flowchart TB
+    subgraph Autenticação e sessão
+        sessao["auth / sessao"]
+        aluno["auth / aluno"]
+        professor["auth / professor"]
+        recuperar["auth / recuperar-senha"]
+    end
+
+    subgraph Gestão de usuários
+        usuarios["usuarios"]
+        amizade["amizade"]
+        admin["admin"]
+    end
+
+    amizade -->|"a confirmar: função ou tipo"| usuarios
+    admin -.->|"a confirmar"| usuarios
+
+    exemplo["exemplo (módulo de exemplo)"]
+```
+
+**Ponto de atenção:** a relação `admin → usuarios` não foi encontrada por alias nem por caminho relativo na busca. Ela só aparece se o admin usar o módulo `usuarios` por outro caminho. Não desenhe até confirmar.
+
+**Fora do diagrama de domínio:** `exemplo` é módulo de exemplo do template, e não deve aparecer como domínio do sistema. Confirme se é usado em produção antes de mantê-lo.
+
+## Usuario-Service
+
+Legenda: seta sólida = dependência de execução entre módulos (instância ou chamada); seta tracejada = contrato (tipo). Sub-módulos de `auth` aparecem dentro do grupo.
+
+```mermaid
+flowchart TB
+    subgraph Autenticação
+        sessao["auth / sessao"]
+        aluno["auth / aluno"]
+        professor["auth / professor"]
+        recuperar["auth / recuperar-senha"]
+    end
+
+    subgraph Gestão de usuários
+        usuarios["usuarios"]
+        amizade["amizade"]
+        admin["admin"]
+    end
+
+    amizade -->|"UsuariosRepository (instância em routes)"| usuarios
+    amizade -.->|"UsuariosRepository (tipo no service)"| usuarios
+```
+
+**Ponto de atenção 1:** `admin` acessa o banco diretamente pelo próprio repositório, sem reutilizar o módulo `usuarios`. Há duplicação de consultas de usuário entre `admin` e `usuarios`. Não é erro de build, mas é um ponto de design a discutir.
+
+**Ponto de atenção 2:** os módulos de `auth` são isolados dos demais por importação de módulo. Não há dependência de `auth` para `usuarios` no código de domínio verificado.
+
+**Fora do diagrama de domínio:** `exemplo` é módulo de template, sem uso em rotas de produção.
+
 ## Histórico de Versão
 
 | Data | Versão | Descrição | Autor(es) | Revisor(es) |
