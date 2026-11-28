@@ -59,8 +59,50 @@ flowchart TB
 
 **Fora do diagrama de domínio:** `exemplo` é módulo de template, sem uso em rotas de produção.
 
+## BFF
+
+Legenda: seta sólida = proxy (repasse direto da requisição); seta tracejada = agregação (consulta a mais de um serviço para compor uma única resposta). A camada de borda (autenticação e proxy) é usada pelas rotas, e não aparece como dependência de domínio.
+
+```mermaid
+flowchart TB
+    subgraph Borda
+        auth["middleware autenticação"]
+        proxy["middleware proxy"]
+    end
+
+    subgraph Agregações
+        ranking["ranking"]
+        perfilSocial["perfil-social"]
+    end
+
+    subgraph Proxies por domínio
+        pQuiz["rotas de quiz, questões,<br/>turmas, listas, loja, conquistas"]
+        pUsuario["rotas de auth, usuários,<br/>admin, amizade"]
+        pIA["rotas /ia"]
+    end
+
+    ranking -.->|"consulta pontuação"| quizSrv["Quiz-Service"]
+    ranking -.->|"consulta nome e avatar"| usrSrv["Usuario-Service"]
+    perfilSocial -.->|"consulta perfil"| usrSrv
+    perfilSocial -.->|"consulta conquistas e avatar"| quizSrv
+
+    pQuiz --> quizSrv
+    pUsuario --> usrSrv
+    pIA -->|"/ia/osce/*"| osce["ChatbotOSCE"]
+    pIA -->|"/ia/dica, /ia/perguntar"| gemini["Gemini API"]
+
+    auth --> proxy
+    proxy --> pQuiz
+    proxy --> pUsuario
+    proxy --> pIA
+```
+
+**Nota de nomenclatura:** o cliente `backend` no código do BFF (`backendClient`) aponta para `BACKEND_URL`, que tem o valor padrão da porta do Usuario-Service (3333). O nome é histórico; no diagrama, o destino é o Usuario-Service.
+
+**Ponto de atenção:** as rotas `/ranking/*` e `/perfis/:id/social` são as únicas que compõem dados de dois serviços. Todas as demais são proxies de um único destino. Por isso são as únicas representadas como agregação.
+
 ## Histórico de Versão
 
 | Data | Versão | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- |
-| 27/11/2026 | 1.0 | Criação do documento de Visão Lógica | [Carlos Eduardo](https://github.com/dudupaz) | [Leticia Martins](https://github.com/leticiatmartins) |
+| 27/11/2026 | 1.0 | Criação da visão lógica do Quiz-Service, Usuario-Service e BFF| [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) | 
