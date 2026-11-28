@@ -13,7 +13,7 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 | D3 | Data de corte: 30/11/2026, 06h (horário de Brasília) | Aprender 3, cronograma, semana 17 | Carlos e Brenno | 27/11/2026 |
 | D4 | Metas de cobertura: 85% para R1 e R2, 90% para R3 | Critérios de avaliação do cronograma | Carlos e Brenno | 27/11/2026 |
 | D5 | Horas reais: registro e consolidação do esforço individual para apuração do Custo Real (AC) | Planilha plano-de-custos-anatoquizup.xlsx, aba Horas, comunicado ao grupo em 28/11/2026 | Cada integrante, a própria linha | até 29/11/2026, 12h |
-| D6 | Orçamento de referência da R3 = BAC baseline (13 pessoas): R$ 19.676,14. Equipe efetiva para o AC: 10 integrantes informados pelo grupo, planilha ainda com 11 (correção pendente na célula "Equipe efetiva atual") | docs/assets/plano-de-custos-anatoquizup.xlsx, abas Orçamento e Parâmetros | Carlos e Brenno | 28/11/2026 |
+| D6 | Orçamento de referência da R3 = BAC baseline (13 pessoas): R$ 19.676,14. Equipe efetiva para o AC: 10 integrantes, conforme célula "Equipe efetiva atual" da aba Parâmetros da planilha salva em c56b4f0 | docs/assets/plano-de-custos-anatoquizup.xlsx, abas Orçamento e Parâmetros | Carlos e Brenno | 28/11/2026 |
 
 ## Decisões de implementação já tomadas
 
@@ -26,6 +26,9 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 - **Resultado de sistema:** 9 aprovados, 2 falhas, 2 bloqueados, de 21 a 23/10/2026. Não é cobertura.
 - **Hierarquia Q-Rapids:** provisória. Mapeamento do time, baseado na ISO/IEC 25010. Aguarda validação do professor.
 - **Armazenamento:** saídas do R3 ficam em `coletas-r3/`. `analytics-raw-data/` é só para capturas brutas automáticas, lidas pelo R2 e pelo R3.
+- **Origem do horas.csv (EVM):** gerado a partir da aba AgileEVM da planilha `docs/assets/plano-de-custos-anatoquizup.xlsx` (valores calculados), em 28/11/2026. Planilha no commit c56b4f0; CSV gerado no commit 003dee1. Fonte única: a planilha; o CSV não é editado à mão.
+- **Janela de atuação da R3:** S12 a S15 (02/11 a 29/11/2026), conforme a planilha. Antes de S12 não há horas nem pontos registrados. S11 aparece zerado e fica fora do cálculo da R3.
+- **Ressalva do CPI (EVM):** o CPI de S15 é 5,57. O valor é efeito de metodologia: o EV usa o PV calculado com a baseline de 13 pessoas, e o AC usa a equipe efetiva de 10 pessoas. Com menos pessoas no custo real, o CPI sobe. Não é medida de produtividade e não deve ser lido como eficiência do time.
 
 ## Pendências registradas
 
