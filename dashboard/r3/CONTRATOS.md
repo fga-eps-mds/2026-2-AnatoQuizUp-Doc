@@ -51,3 +51,14 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
   1. Confirmar a referência oficial do Q-Rapids com o professor (o DOI da bibliografia do plano de ensino não corresponde a um artigo do ICSE; conferir).
   2. Validar o mapeamento com o professor antes de tratá-lo como decisão.
   3. Conferir as características e subcaracterísticas na ISO/IEC 25010.
+
+## Captura de cobertura unitária (Jest)
+
+- Repositório: Quiz-Service
+- Arquivo: analytics-raw-data/Quiz-Service/jest-coverage-2026-2-AnatoQuizUp-Quiz-Service-11-28-2026-14-17-30.json
+- Data da execução: 28/11/2026, 14h17
+- Node: 24.22.3 (exigido pelo engines do package.json)
+- Comando: npm run test:ci (jest --coverage --runInBand)
+- Banco de testes: anatoquizup_quiz_test, recriado (DROP e CREATE), com migrate deploy, sem seed
+- Resultado: 88 suítes e 960 testes passando
+- Estado da rodada anterior: 16 suítes com falha em banco com seed; 14 com falha em banco parado. Essas capturas não foram usadas.
