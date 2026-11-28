@@ -1,4 +1,4 @@
-# Contratos do Dashboard R3
+# Contratos de dados da R3
 
 Contratos em dashboard/config, conforme o guia da equipe.
 
@@ -36,9 +36,18 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
 
 ## qrapids.csv (E3)
 
-- Data de criação: 27/11/2026
+- Data: 27/11/2026
 - Responsável: Carlos e Brenno
-- Status: provisório, formato validado (9 linhas, 6 colunas, sem células vazias)
-- Métricas: coverage, duplicated_lines_density, complexity, security_rating, tests, test_failures, test_errors, test_execution_time, comment_lines_density (todas presentes na captura de 27/11/2026, Quiz-Service)
-- Pendência: as colunas aspecto e caracteristica têm valores idênticos nesta versão. Aguarda consulta ao artigo do Q-Rapids (Fernández-Sáez et al., ICSE 2018) e validação do professor antes de ser tratado como decisão.
-- Não cobertos: confiabilidade e manutenibilidade como rating (o Sonar desta captura não fornece reliability_rating nem sqale_rating); desempenho e usabilidade (sem métrica).
+- Status: provisório. Formato validado: 9 linhas, 5 colunas (metrica, medida, fator, caracteristica, subcaracteristica), sem células vazias.
+- Mudança de contrato (27/11/2026): a coluna `aspecto` foi removida. Motivo: no artigo consultado (Franch et al., TOOLS 2019, versão em PDF disponível ao time), não foi localizada a definição de aspecto como nível de hierarquia, e a coluna repetia a característica. A versão anterior, com 6 colunas, não é versionada.
+- Fator: adaptação do time, baseada na ISO/IEC 25010. Não é a hierarquia oficial do Q-Rapids.
+- Características e subcaracterísticas: ISO/IEC 25010. Conferir na norma antes de validar.
+- Métricas cobertas: coverage, duplicated_lines_density, complexity, security_rating, tests, test_failures, test_errors, test_execution_time, comment_lines_density. Verificadas na captura de 27/11/2026 do Quiz-Service (`fga-eps-mds-2026_2_UNB-AnatoQuizUp-QUIZ-SERVICE-11-27-2026-12-46-00-v0.0.4.json`).
+- Não cobertas (lacunas explícitas):
+  - confiabilidade e manutenibilidade como rating: a captura não traz reliability_rating nem sqale_rating;
+  - desempenho e usabilidade: sem métrica Sonar;
+  - Q-Rapids como hierarquia oficial: pendente de referência e de validação do professor.
+- Pendências:
+  1. Confirmar a referência oficial do Q-Rapids com o professor (o DOI da bibliografia do plano de ensino não corresponde a um artigo do ICSE; conferir).
+  2. Validar o mapeamento com o professor antes de tratá-lo como decisão.
+  3. Conferir as características e subcaracterísticas na ISO/IEC 25010.
