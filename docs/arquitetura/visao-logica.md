@@ -101,8 +101,43 @@ flowchart TB
 
 **Ponto de atenção:** as rotas `/ranking/*` e `/perfis/:id/social` são as únicas que compõem dados de dois serviços. Todas as demais são proxies de um único destino. Por isso são as únicas representadas como agregação.
 
+## ChatbotOSCE
+
+Legenda: seta sólida = dependência de execução entre módulos internos; seta tracejada = dependência externa (serviço ou API). Utilidades e configuração compartilhadas aparecem agrupadas.
+
+```mermaid
+flowchart TB
+    subgraph Rotas
+        osce["osce.routes<br/>GET /cenarios, POST /:id/mensagem,<br/>POST /:id/finalizar, POST /melhorar-texto"]
+    end
+
+    subgraph Núcleo de simulação
+        simulacao["utils / simulacao-paciente"]
+        pontuacao["utils / pontuacao-osce"]
+        cenarios["constants / cenarios-osce"]
+    end
+
+    subgraph Compartilhado
+        middlewares["middlewares<br/>autenticação, token interno,<br/>tratamento de erros"]
+        erros["errors"]
+        config["config<br/>env, logger, CORS"]
+    end
+
+    osce --> simulacao
+    osce --> pontuacao
+    osce --> cenarios
+    osce --> middlewares
+    osce --> erros
+    osce --> config
+    osce -.->|"chamada à Gemini"| gemini["Gemini API"]
+```
+
+**Ponto de atenção:** o serviço não depende de nenhum outro serviço do sistema. Só é alcançado pelo BFF (proxy em `/ia/osce/*`), e a única dependência externa é a Gemini.
+
+**Estado:** o serviço não persiste dados. O histórico da conversa é enviado pelo cliente a cada chamada, e a avaliação final (`/finalizar`) não grava resultado.
+
 ## Histórico de Versão
 
 | Data | Versão | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- |
-| 27/11/2026 | 1.0 | Criação da visão lógica do Quiz-Service, Usuario-Service e BFF| [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) | 
+| 27/11/2026 | 1.0 | Criação da visão lógica do Quiz-Service, Usuario-Service,  BFF e ChatbotOSCE| [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) | 
