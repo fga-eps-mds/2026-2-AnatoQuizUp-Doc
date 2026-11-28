@@ -1,0 +1,10 @@
+metrica,medida,fator,caracteristica,subcaracteristica
+coverage,Cobertura de testes combinada,Testabilidade,Manutenibilidade,Testabilidade
+duplicated_lines_density,Densidade de linhas duplicadas,Modificabilidade,Manutenibilidade,Modificabilidade
+complexity,Complexidade ciclomática total,Analisabilidade,Manutenibilidade,Analisabilidade
+security_rating,Nota de segurança (A-E convertida),Confidencialidade,Segurança,Confidencialidade
+tests,Quantidade de testes,Testabilidade,Manutenibilidade,Testabilidade
+test_failures,Falhas de teste,Maturidade,Confiabilidade,Maturidade
+test_errors,Erros de teste,Recuperabilidade,Confiabilidade,Recuperabilidade
+test_execution_time,Tempo de execução da suíte,Testabilidade,Manutenibilidade,Testabilidade
+comment_lines_density,Densidade de comentários (contexto),Analisabilidade,Manutenibilidade,Analisabilidade

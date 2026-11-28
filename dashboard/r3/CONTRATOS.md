@@ -33,3 +33,12 @@ Contratos em dashboard/config, conforme o guia da equipe.
 | 28/11/2026 | Acréscimo do campo `observacao` em `releases.csv`. | Explicar lacunas ou particularidades dos registros de deploy, conforme a regra A4 do guia. |
 
 Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os valores de horas foram reconstruídos aproximadamente: 7 h por integrante/semana na R1 e R2 e 12 h na R3; Leonardo participou somente da R1. Em sequenciador.csv, issue_vinculada contém URLs completas de issues do GitHub separadas por ponto e vírgula. Em aceites.csv, cada linha registra uma issue aprovada pelos POs, com a URL do GitHub em issue e a referência de aprovação em evidencia_link. Data e release ficam vazias quando desconhecidas.
+
+## qrapids.csv (E3)
+
+- Data de criação: 27/11/2026
+- Responsável: Carlos e Brenno
+- Status: provisório, formato validado (9 linhas, 6 colunas, sem células vazias)
+- Métricas: coverage, duplicated_lines_density, complexity, security_rating, tests, test_failures, test_errors, test_execution_time, comment_lines_density (todas presentes na captura de 27/11/2026, Quiz-Service)
+- Pendência: as colunas aspecto e caracteristica têm valores idênticos nesta versão. Aguarda consulta ao artigo do Q-Rapids (Fernández-Sáez et al., ICSE 2018) e validação do professor antes de ser tratado como decisão.
+- Não cobertos: confiabilidade e manutenibilidade como rating (o Sonar desta captura não fornece reliability_rating nem sqale_rating); desempenho e usabilidade (sem métrica).
