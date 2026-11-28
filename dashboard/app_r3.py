@@ -1,150 +1,199 @@
-import streamlit as st
+"""Dashboard Analítico R3 — AnatoQuizUp.
+
+Lê apenas os contratos da pasta dashboard/config/ e as capturas em
+analytics-raw-data/. Não altera o app do R2 (dashboard/app.py).
+"""
+
 import sys
-import os
+from pathlib import Path
+import json
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]  # pasta do Doc
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+
 import pandas as pd
+import streamlit as st
 
-# Adiciona o diretório raiz ao path para importar os módulos
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from dashboard.r3.ci import ler_ci, ler_prs
+from dashboard.r3.qualidade import defeitos
 
-from r3.ci import ler_prs, ler_ci
-from r3.paineis_brenno import ler_csv, mostrar_decisoes, mostrar_evm, mostrar_riscos_pessoas
-from r3.escopo.painel import mostrar
 
 st.set_page_config(page_title="AnatoQuizUp · Dashboard R3", layout="wide")
-st.html("""
-<style>
-[data-testid="stMainBlockContainer"] { max-width: 78rem; padding-top: 3rem; }
-.r3-cabecalho { border-inline-start: .3rem solid #28a994; padding-inline-start: 1rem; margin-bottom: .75rem; }
-.r3-cabecalho h1 { margin: 0; padding: 0; font-size: clamp(1.8rem, 4vw, 2.65rem); }
-.r3-cabecalho p { margin: .35rem 0 0; font-size: .95rem; }
-[data-testid="stMarkdownContainer"] table { width: 100%; }
-[data-testid="stMarkdownContainer"] thead th { text-align: left; }
-</style>
-<div class="r3-cabecalho"><h1>AnatoQuizUp</h1><p>Dashboard analítico da Release 3</p></div>
-""")
+st.title("AnatoQuizUp · Dashboard Analítico R3")
+st.caption(
+    "Horário de Brasília. Cada número traz a fonte e a data da captura. "
+    "Lacunas aparecem como 'indisponível' com o motivo."
+)
 
-def mostrar_prs():
-    st.header("Pull requests")
-    st.caption("PR = pull request, uma proposta de alteração para revisão e integração no GitHub.")
-    prs = ler_prs.tabela()
-    if prs.empty:
-        st.info("Nenhuma captura de PRs encontrada.")
-    else:
-        st.dataframe(prs, hide_index=True, width="stretch")
+# ---------------------------------------------------------------- CI/CD
+st.header("Pipelines de CI/CD")
+st.caption(
+    "Captura de 27/11/2026, primeira tentativa. CI na main = push em main; "
+    "CD na main = workflow_run em main (implantação após CI concluído); "
+    "PR = validação antes do merge. Taxa = sucessos ÷ (sucessos + quebras)."
+)
 
-def mostrar_ci():
-    st.header("Pipelines do GitHub Actions")
-    st.caption("CI = integração contínua. CD = entrega contínua, que pode incluir a publicação em homologação.")
-    ci = ler_ci.tabela()
-    if ci.empty:
-        st.info("Nenhuma captura de CI/CD encontrada.")
-    else:
-        ci = ci.rename(columns={
-            "repositorio": "Repositório",
-            "coleta": "Coleta",
-            "total_execucoes": "Execuções",
-            "sucessos": "Sucessos",
-            "falhas": "Falhas",
-            "cancelados": "Canceladas",
-            "ignorados": "Ignoradas",
-            "taxa_sucesso_%": "Taxa de sucesso (%)",
-        })
-        st.dataframe(ci, hide_index=True, width="stretch")
-        st.caption(
-            "Taxa de sucesso = sucessos ÷ (sucessos + falhas). Execuções canceladas ou "
-            "ignoradas são exibidas separadamente e não entram no denominador. Cada execução "
-            "de workflow do GitHub Actions é contabilizada uma vez."
-        )
-
-def mostrar_releases():
-    st.header("Repositórios e releases da R3")
-    pasta_config = os.path.join(os.path.dirname(__file__), "config")
-
-    st.subheader("Repositório criado na R3")
-    caminho_repositorios = os.path.join(pasta_config, "repositorios-r3.csv")
-    try:
-        repositorios = pd.read_csv(caminho_repositorios)
-        inventario = repositorios.rename(columns={
-            "repositorio": "Repositório",
-            "finalidade": "Finalidade",
-            "criado_em": "Criado em",
-            "commits_main": "Commits na main",
-            "ultimo_commit": "Último commit",
-            "prs": "PRs",
-            "prs_mergeados": "PRs mergeados",
-            "prs_revisados": "PRs revisados",
-            "execucoes_actions": "Actions",
-            "sucessos_actions": "Sucessos",
-            "falhas_actions": "Falhas",
-            "releases_publicadas": "Releases publicadas",
-            "repo_url": "Repositório no GitHub",
-            "actions_url": "GitHub Actions",
-            "metricas_url": "Artefato de métricas",
-        })
-        colunas = [
-            "Repositório", "Finalidade", "Criado em", "Commits na main",
-            "Último commit", "PRs", "PRs mergeados", "PRs revisados",
-            "Actions", "Sucessos", "Falhas", "Releases publicadas",
-            "Repositório no GitHub", "GitHub Actions", "Artefato de métricas",
-        ]
-        st.dataframe(
-            inventario[colunas],
-            hide_index=True,
-            width="stretch",
-            column_config={
-                "Repositório no GitHub": st.column_config.LinkColumn(display_text="Abrir repositório"),
-                "GitHub Actions": st.column_config.LinkColumn(display_text="Abrir execuções"),
-                "Artefato de métricas": st.column_config.LinkColumn(display_text="Abrir execução"),
-            },
-        )
-        st.caption(
-            "O ChatbotOSCE possui pipeline de CI e exportação de métricas, mas não possui "
-            "GitHub Release ou tag publicada na coleta. A versão do package.json não foi "
-            "contabilizada como release. O artefato existe no Actions; seus valores internos "
-            "não foram importados porque o conteúdo do arquivo não estava disponível na coleta."
-        )
-    except FileNotFoundError:
-        st.warning("Arquivo repositorios-r3.csv não encontrado na pasta config.")
-
-    st.subheader("Inventário de releases")
-    caminho_csv = os.path.join(pasta_config, "releases.csv")
-    try:
-        releases = pd.read_csv(caminho_csv)
-        st.dataframe(releases, hide_index=True, width="stretch")
-    except FileNotFoundError:
-        st.warning("Arquivo releases.csv não encontrado na pasta config.")
-
-def mostrar_inicio():
-    st.header("Visão geral")
-    destinos = [
-        ("Escopo e hipóteses", "Sequenciador, aceites dos POs e hipóteses do Canvas."),
-        ("Orçamento", "Custos previstos e indicadores de valor agregado."),
-        ("Riscos e pessoas", "Matriz de riscos, equipes e cadência semanal."),
-        ("Decisões", "Causa, análise, decisão, resultado e evidências gerenciais."),
-        ("Pull requests", "Propostas de alteração e revisão por repositório."),
-        ("Pipelines", "Execuções automatizadas no GitHub Actions."),
-        ("Releases", "Versões registradas e situação da homologação."),
+ci = ler_ci.tabela()
+if ci.empty:
+    st.info("Indisponível: nenhuma captura de runs encontrada.")
+else:
+    colunas_ci = [
+        "repositorio", "coleta", "execucoes", "sucessos", "quebras", "cancelados",
+        "reexecucoes", "taxa_sucesso_%",
     ]
-    for i in range(0, len(destinos), 2):
-        for coluna, (titulo, descricao) in zip(st.columns(2), destinos[i:i+2]):
-            with coluna.container(border=True):
-                st.subheader(titulo)
-                st.caption(descricao)
-                st.page_link(paginas[titulo], label=f"Abrir {titulo.lower()}")
+    st.subheader("Total de execuções (Opção A)")
+    st.dataframe(ci[colunas_ci], hide_index=True, width="stretch")
 
+    st.subheader("Integração contínua na main (Opção B) e implantação")
+    colunas_main = [
+        "repositorio", "ci_main_execucoes", "ci_main_quebras", "ci_main_taxa_%",
+        "cd_main_execucoes", "cd_main_quebras", "cd_main_taxa_%",
+    ]
+    st.dataframe(ci[colunas_main], hide_index=True, width="stretch")
+    st.caption(
+        "CD na main é tentativa de implantação, não commit implantado. "
+        "O commit implantado é verificado na seção de releases."
+    )
 
-paginas = {
-    "Escopo e hipóteses": st.Page(lambda: mostrar(ler_csv("sequenciador.csv"), ler_csv("aceites.csv"), ler_csv("hipoteses.csv")), title="Escopo e hipóteses", url_path="escopo"),
-    "Orçamento": st.Page(lambda: mostrar_evm(ler_csv("horas.csv")), title="Orçamento", url_path="orcamento"),
-    "Riscos e pessoas": st.Page(mostrar_riscos_pessoas, title="Riscos e pessoas", url_path="riscos"),
-    "Decisões": st.Page(mostrar_decisoes, title="Decisões", url_path="decisoes"),
-    "Pull requests": st.Page(mostrar_prs, title="Pull requests", url_path="pull-requests"),
-    "Pipelines": st.Page(mostrar_ci, title="Pipelines", url_path="pipelines"),
-    "Releases": st.Page(mostrar_releases, title="Releases", url_path="releases"),
-}
-pagina = st.navigation({
-    "Painel": [st.Page(mostrar_inicio, title="Visão geral", default=True)],
-    "Gestão": [paginas[nome] for nome in ("Escopo e hipóteses", "Orçamento", "Riscos e pessoas", "Decisões")],
-    "Engenharia": [paginas[nome] for nome in ("Pull requests", "Pipelines", "Releases")],
-})
-pagina.run()
+    manuais = ci[ci["cd_manual_execucoes"].fillna(0) > 0]
+    if not manuais.empty:
+        st.subheader("CD manual (workflow_dispatch)")
+        st.dataframe(
+            manuais[["repositorio", "cd_manual_execucoes", "cd_manual_taxa_%"]],
+            hide_index=True, width="stretch",
+        )
+
+    st.subheader("Validação em Pull Request")
+    colunas_pr = ["repositorio", "pr_execucoes", "pr_quebras", "pr_taxa_%"]
+    st.dataframe(ci[colunas_pr], hide_index=True, width="stretch")
+    st.caption(
+        "PR tem taxa menor que a da main porque o código ainda está em revisão. "
+        "Não é leitura de qualidade isolada."
+    )
+
+# ---------------------------------------------------------------- PRs
+st.header("Pull requests")
+st.caption(
+    "Captura por repositório, com data. Taxa de merge = mergeados ÷ (mergeados + fechados sem merge). "
+    "Abertos ficam fora da taxa."
+)
+prs = ler_prs.tabela()
+if prs.empty:
+    st.info("Indisponível: nenhuma captura de PRs encontrada.")
+else:
+    colunas_prs = {
+        "repositorio": "Repositório",
+        "coleta": "Coleta",
+        "total": "Total",
+        "abertos": "Abertos",
+        "mergeados": "Mergeados",
+        "fechados_sem_merge": "Fechados sem merge",
+        "com_revisao": "Com revisão",
+        "taxa_merge_%": "Taxa de merge (%)",
+    }
+    tabela_prs = prs[list(colunas_prs)].rename(columns=colunas_prs)
+    st.dataframe(tabela_prs, hide_index=True, width="stretch")
+
+# ---------------------------------------------------------------- Releases
+st.header("Releases e implantação")
+st.caption(
+    "Fonte: dashboard/config/releases.csv (tags verificadas com git tag e GitHub) e "
+    "dashboard/config/metas.json (orçamento). A situação do deploy distingue comprovação "
+    "por SHA e documentação em ambiente de homologação sem SHA registrado."
+)
+
+try:
+    releases = pd.read_csv("dashboard/config/releases.csv")
+except FileNotFoundError:
+    releases = None
+
+try:
+    metas_json = json.loads(Path("dashboard/config/metas.json").read_text(encoding="utf-8"))
+    orcamentos = {k: v.get("orcamento") for k, v in metas_json.get("releases", {}).items()}
+except (FileNotFoundError, json.JSONDecodeError):
+    orcamentos = {}
+
+if releases is None or releases.empty:
+    st.info("Indisponível: dashboard/config/releases.csv não encontrado ou vazio.")
+else:
+    # Releases do produto (tags do Doc)
+    st.subheader("Releases do produto (Doc)")
+    produto = releases[releases["repo"] == "Doc"].copy()
+    produto["orcamento"] = produto["tag"].map(orcamentos)
+    st.dataframe(
+        produto[["tag", "tipo", "data", "commit", "escopo", "deploy_homologacao", "orcamento"]],
+        hide_index=True, width="stretch",
+    )
+
+    deploy = releases["deploy_homologacao"].astype("string")
+    shas = deploy.str.extract(r"(?i)\bsim\b.*?\bsha\s+([0-9a-f]{7,40})\b")[0]
+    commits = releases["commit"].astype("string").str.lower().str.strip()
+    prefix_confere = pd.Series(
+        [
+            bool(sha and commit and (sha.lower().startswith(commit) or commit.startswith(sha.lower())))
+            for sha, commit in zip(shas.fillna(""), commits.fillna(""))
+        ],
+        index=releases.index,
+    )
+    sha_verificavel = (
+        shas.notna()
+        & commits.notna()
+        & prefix_confere
+    )
+    documentadas = deploy.str.contains(r"\bdocumentado\b", case=False, na=False)
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Realizadas (R1/R2)", int(produto["tag"].isin(["R1", "R2"]).sum()))
+    c2.metric("Planejadas (R3)", int(produto["tag"].eq("R3").sum()))
+    c3.metric("Comprovadas por SHA", int(sha_verificavel.sum()))
+    c4.metric("Documentadas (sem SHA)", int(documentadas.sum()))
+
+    # Versões técnicas dos serviços
+    st.subheader("Versões técnicas dos serviços")
+    st.caption(
+        "Tags 0.0.x apontam para commits que se repetem entre tags (criadas em lote). "
+        "Não contam como releases distintas."
+    )
+    tecnicas = releases[releases["repo"] != "Doc"]
+    observacoes = [
+        f"{linha.repo} {linha.tag}: {linha.observacao}"
+        for linha in tecnicas[["repo", "tag", "observacao"]].dropna(subset=["observacao"]).itertuples()
+    ]
+    if observacoes:
+        st.caption("Observações: " + " · ".join(observacoes))
+    st.dataframe(
+        tecnicas[["repo", "tag", "commit", "deploy_homologacao"]],
+        hide_index=True, width="stretch",
+    )
+
+# ---------------------------------------------------------------- Defeitos e mudanças (E1)
+
+st.header("Defeitos e mudanças (proxy por PR)")
+st.caption(
+    "Classificação revisada de PRs de correção (dashboard/config/defeitos_revisados.csv). "
+    "Defeito de produto = correção de comportamento percebido pelo usuário, em src/ de runtime, "
+    "sem mocks nem testes. Não é contagem de issues: não existem issues de defeito nos "
+    "repositórios de código; o backlog de defeitos está no ZenHub e no Doc."
+)
+
+resumo_defeitos = defeitos.resumo()
+if resumo_defeitos.empty:
+    st.info("Indisponível: dashboard/config/defeitos_revisados.csv não encontrado ou vazio.")
+else:
+    st.dataframe(resumo_defeitos, hide_index=True, width="stretch")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Defeitos de produto", int(resumo_defeitos["defeito_produto"].sum()))
+    c2.metric("Melhorias de produto", int(resumo_defeitos["melhoria_produto"].sum()))
+    c3.metric("DevOps / dependências", int(resumo_defeitos["devops"].sum()))
+
+    st.subheader("PRs classificados como defeito de produto")
+    st.dataframe(
+        defeitos.prs_de_defeito()[["repositorio", "pr", "data_merge", "titulo", "motivo"]],
+        hide_index=True, width="stretch",
+    )
+    st.caption(
+        "Ressalvas: PR 29 (Web) depende de confirmar se o mockAuthService rodava em produção; "
+        "PR 53 (Web) depende de a mudança do fundo do avatar ser correção, não funcionalidade nova."
+    )

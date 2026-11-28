@@ -1,7 +1,9 @@
-repo,tag,tipo,data,escopo,deploy_homologacao,observacao
-Geral,R1,major,2026-09-28,Planejamento e MVP inicial,Sim,Primeira entrega major
-Geral,R2,major,2026-10-26,Gamificacao e Qualidade,Sim,Segunda entrega major
-Geral,R3,major,2026-11-30,OSCE e Dashboard Final,Sim,Entrega final do semestre
-Web,web-v1.0.0,minor,2026-10-15,Melhorias visuais,Sim,Release minor da Web
-Quiz-Service,quiz-v0.0.4,minor,2026-10-27,Lista de quizzes e XP,Sim,Release minor do Quiz
-ChatbotOSCE,Sem release publicada,não se aplica,,Microserviço do chatbot OSCE,Não confirmado,Repositório sem GitHub Release ou tag publicada na coleta de 28/11; main no commit 4fd2977
+repo,tag,tipo,data,commit,escopo,deploy_homologacao,observacao
+Doc,R1,major,2026-09-28,00b7ee3,Planejamento e primeiro incremento,documentado em ambiente-homologacao.md (28/09),
+Doc,R2,major,2026-10-26,3723279,Incremento funcional e qualidade,indisponivel,sem homologacao documentada para R2
+Doc,R3,major (planejada),,,Entrega final MVP e Dashboard,indisponivel,tag sera criada na entrega final; sem commit definido
+Web,0.0.7,minor,2026-09-28,a435361,Versao tecnica,indisponivel,tag no commit a435361; Netlify documentado sem SHA na API
+Web,0.0.5,minor,2026-09-28,2f138db,Versao tecnica,indisponivel,mesmo commit de 0.0.1 a 0.0.4
+BFF,0.0.3,minor,2026-09-27,f0051b8,Versao tecnica,indisponivel,mesmo commit de 0.0.1 e 0.0.2
+Quiz-Service,0.0.4,minor,2026-09-28,d462018,Versao tecnica,sim (deployment SHA d4620182 em Homolog),mesmo commit de 0.0.1 a 0.0.3
+Usuario-Service,0.0.2,minor,2026-09-27,4b99f3a,Versao tecnica,indisponivel,mesmo commit de 0.0.1
