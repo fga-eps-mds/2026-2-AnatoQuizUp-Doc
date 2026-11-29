@@ -176,13 +176,13 @@ st.caption(
 )
 
 try:
-    releases = pd.read_csv("dashboard/config/releases.csv")
+    releases = pd.read_csv(RAIZ / "dashboard" / "config" / "releases.csv")
 except FileNotFoundError:
     releases = None
 
 try:
     metas_json = {}
-    metas_json = json.loads(Path("dashboard/config/metas.json").read_text(encoding="utf-8"))
+    metas_json = json.loads((RAIZ / "dashboard" / "config" / "metas.json").read_text(encoding="utf-8"))
     orcamentos = {k: v.get("orcamento") for k, v in metas_json.get("releases", {}).items()}
 except (FileNotFoundError, json.JSONDecodeError):
     orcamentos = {}
@@ -388,3 +388,11 @@ from dashboard.r3.paineis_brenno import mostrar_paineis_brenno
 
 st.divider()
 mostrar_paineis_brenno()
+
+from dashboard.r3.canvas import linha_r3_escopo, linha_r3_custo, linha_qualidade
+
+st.header("Canvas Analytics")
+aceites_df = pd.read_csv(RAIZ / "dashboard" / "config" / "aceites.csv")
+canvas_r3 = {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade()}
+st.dataframe(pd.DataFrame([canvas_r3]), hide_index=True, width="stretch")
+st.caption("R1 e R2 sem dado de escopo e custo no mesmo formato; ver as seções de origem. R3 lida das funções de origem, sem recálculo.")

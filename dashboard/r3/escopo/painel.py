@@ -35,6 +35,16 @@ def numero_issue(url):
     correspondencia = NUMERO_ISSUE.search(str(url))
     return correspondencia.group(1) if correspondencia else None
 
+def contar_us_r3(aceites):
+    """Devolve (planejadas, aprovadas, implementadas) da R3, sem exibir nada."""
+    escopo = json.loads((CONFIG / "evm-escopo.json").read_text(encoding="utf-8-sig"))["R3"]
+    planejadas = list(escopo["itens"])
+    aceites_r3 = aceites.loc[aceites["release"] == "R3"].copy()
+    aceites_r3["numero_issue"] = aceites_r3["issue"].map(numero_issue)
+    por_issue = aceites_r3.set_index("numero_issue")
+    aprovadas = sum(numero in por_issue.index for numero in planejadas)
+    implementadas = int(escopo.get("implementadas", 0))
+    return len(planejadas), aprovadas, implementadas
 
 def mostrar_execucao_r3(aceites):
     escopo = json.loads((CONFIG / "evm-escopo.json").read_text(encoding="utf-8-sig"))["R3"]
