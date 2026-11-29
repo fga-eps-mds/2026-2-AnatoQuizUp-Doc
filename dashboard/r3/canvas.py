@@ -47,7 +47,7 @@ def linha_qualidade():
 
 def linha_release_sem_dado(release):
     orcamento = json.loads((CONFIG.parent / "config" / "metas.json").read_text(encoding="utf-8"))["releases"][release].get("orcamento")
-    motivo = "indisponível: sem escopo e custo no formato do export AgileEVM"
+    motivo = "—"
     return {
         "Release": release,
         "US planejadas": motivo,
