@@ -1,0 +1,2540 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AnatoQuizUp é uma plataforma gameficada para aprendizado de anatomia radiológica e de casos clínicos.">
+      
+      
+      
+      
+        <link rel="prev" href="../dashboard-r2/">
+      
+      
+        <link rel="next" href="../metodologia/quadro-conhecimento/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>Dashboard Analítico R3 - AnatoQuizUp</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dashboard-analitico-r3" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="AnatoQuizUp" class="md-header__button md-logo" aria-label="AnatoQuizUp" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AnatoQuizUp
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dashboard Analítico R3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../produto/visao/" class="md-tabs__link">
+          
+  
+  Produto
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../arquitetura/visao-geral/" class="md-tabs__link">
+          
+  
+  Arquitetura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../metodologia/metodologia/" class="md-tabs__link">
+          
+  
+  Gestão
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../qualidade/roteiro-testes/" class="md-tabs__link">
+          
+  
+  Qualidade
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../operacao/ambiente-homologacao/" class="md-tabs__link">
+          
+  
+  Operação
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../contribuicao/branches/" class="md-tabs__link">
+          
+  
+  Contribuição
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reunioes/modelo-ata-reuniao/" class="md-tabs__link">
+          
+  
+  Reuniões
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="AnatoQuizUp" class="md-nav__button md-logo" aria-label="AnatoQuizUp" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AnatoQuizUp
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Início
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Produto
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Produto
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/visao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão do Produto
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/lean_inception/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lean Inception
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/EAP/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    EAP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/plano-de-custos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plano de Gerenciamento de Custos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/plano-de-riscos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plano de Gerenciamento de Riscos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/roadmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/plano-gamificacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plano de Gamificação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/missoes-diarias/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Missões Diárias
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/missoes-semanais/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Missões Semanais
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/revisao-erros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revisão de Erros
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Backlog
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            Backlog
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backlog/visao-geral/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão Geral
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backlog/release-major-1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release Major 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backlog/release-2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Arquitetura
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Arquitetura
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/visao-geral/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão Geral
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/tecnologias/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tecnologias
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/decisoes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decisões Arquiteturais
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/banco-de-dados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Banco de Dados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/endpoints/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Endpoints
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/chatbot-osce/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Chatbot de Simulação OSCE
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/diagrama-microsservicos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diagrama de Microsserviços
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/visao-logica/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão Lógica
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/visao-processos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão de Processos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/visao-dados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão de Dados (DER e MER)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/visao-implantacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão de Implantação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Gestão
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Gestão
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metodologia/metodologia/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Metodologia
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MD_Template/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Registro individual de decisões R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dashboards R1 e R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas-produto-r2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Métricas de Produto R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard-r2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Análise do dashboard R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Dashboard Analítico R3
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Dashboard Analítico R3
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#decisoes-gerenciais" class="md-nav__link">
+    <span class="md-ellipsis">
+      Decisões gerenciais
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidencias-de-aceite-do-bloco-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evidências de aceite do Bloco B
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidências de aceite do Bloco B">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xp" class="md-nav__link">
+    <span class="md-ellipsis">
+      XP
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      OSCE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#itens-de-avatar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Itens de avatar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aprovacoes-de-recortes-e-registros-complementares" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aprovações de recortes e registros complementares
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evidencias-complementares-de-reunioes-com-os-pos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evidências complementares de reuniões com os POs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirmacao-complementar-da-equipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Confirmação complementar da equipe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missoes-diarias-e-semanais" class="md-nav__link">
+    <span class="md-ellipsis">
+      Missões diárias e semanais
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidencias-de-homologacao-para-o-bloco-b3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evidências de homologação para o Bloco B3
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidências de homologação para o Bloco B3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repositorio-chatbotosce-criado-na-r3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Repositório ChatbotOSCE criado na R3
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aprovacao-do-sequenciador-na-lean-inception" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aprovação do Sequenciador na Lean Inception
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bloco-b3-protocolo-de-coleta-das-hipoteses" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bloco B3 — Protocolo de coleta das hipóteses
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bloco B3 — Protocolo de coleta das hipóteses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conferencia-complementar-de-aceites" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conferência complementar de aceites
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonte-agregada-ja-implementada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fonte agregada já implementada
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-da-amostra-local-controlada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resultado da amostra local controlada
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado da amostra local controlada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registro-de-decisao-b3-uso-de-amostra-controlada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Registro de decisão B3 — uso de amostra controlada
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deploy-mais-recente-da-web-informado-pela-equipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deploy mais recente da Web informado pela equipe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aceites-por-issue-e-vinculos-do-sequenciador" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aceites por issue e vínculos do Sequenciador
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metodologia/quadro-conhecimento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quadro de Conhecimento
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Qualidade
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Qualidade
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qualidade/roteiro-testes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roteiro de Testes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qualidade/resultados-testes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resultados dos Testes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qualidade/validacao-r2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validação da R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Operação
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Operação
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operacao/ambiente-homologacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ambiente de Homologação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Contribuição
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Contribuição
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribuicao/branches/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Branches
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribuicao/commits/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Commits
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribuicao/pull_requests/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Pull Requests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribuicao/issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Issues
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Reuniões
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reuniões
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/modelo-ata-reuniao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Template de ata de reunião
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/reuniao-06-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    06-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/reuniao-16-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    16-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/reuniao-19-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    19-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/reuniao-26-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    26-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/reuniao%20%E2%80%94%2010-11-2026/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    10-11-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#decisoes-gerenciais" class="md-nav__link">
+    <span class="md-ellipsis">
+      Decisões gerenciais
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidencias-de-aceite-do-bloco-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evidências de aceite do Bloco B
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidências de aceite do Bloco B">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xp" class="md-nav__link">
+    <span class="md-ellipsis">
+      XP
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      OSCE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#itens-de-avatar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Itens de avatar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aprovacoes-de-recortes-e-registros-complementares" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aprovações de recortes e registros complementares
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evidencias-complementares-de-reunioes-com-os-pos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evidências complementares de reuniões com os POs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirmacao-complementar-da-equipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Confirmação complementar da equipe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missoes-diarias-e-semanais" class="md-nav__link">
+    <span class="md-ellipsis">
+      Missões diárias e semanais
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidencias-de-homologacao-para-o-bloco-b3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evidências de homologação para o Bloco B3
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidências de homologação para o Bloco B3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repositorio-chatbotosce-criado-na-r3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Repositório ChatbotOSCE criado na R3
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aprovacao-do-sequenciador-na-lean-inception" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aprovação do Sequenciador na Lean Inception
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bloco-b3-protocolo-de-coleta-das-hipoteses" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bloco B3 — Protocolo de coleta das hipóteses
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bloco B3 — Protocolo de coleta das hipóteses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conferencia-complementar-de-aceites" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conferência complementar de aceites
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonte-agregada-ja-implementada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fonte agregada já implementada
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-da-amostra-local-controlada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resultado da amostra local controlada
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado da amostra local controlada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registro-de-decisao-b3-uso-de-amostra-controlada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Registro de decisão B3 — uso de amostra controlada
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deploy-mais-recente-da-web-informado-pela-equipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deploy mais recente da Web informado pela equipe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aceites-por-issue-e-vinculos-do-sequenciador" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aceites por issue e vínculos do Sequenciador
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="dashboard-analitico-r3">Dashboard Analítico R3</h1>
+<h2 id="decisoes-gerenciais">Decisões gerenciais</h2>
+<p>As cinco decisões verificadas também alimentam a página <strong>Decisões</strong> do Streamlit por meio de <code>dashboard/config/decisoes.csv</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Causa observada</th>
+<th>Análise</th>
+<th>Decisão adotada</th>
+<th>Resultado</th>
+<th>Evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1-D01</td>
+<td>Leonardo participou somente da R1, reduzindo a equipe de 11 para 10 integrantes.</td>
+<td>Manter a capacidade anterior superestimaria o esforço disponível. A composição das squads foi confirmada separadamente.</td>
+<td>Atualizar a baseline para 10 integrantes na R2 e na R3.</td>
+<td>Capacidade aproximada corrigida para 280 h na R2 e 600 h na R3; as 13 US da R3 foram implementadas.</td>
+<td><code>dashboard/r3/validacao-riscos-pessoas.md</code></td>
+</tr>
+<tr>
+<td>G1-D02</td>
+<td>O ZenHub apresentava cinco agrupamentos na R3.</td>
+<td>Dois agrupamentos continham somente documentação e aumentariam artificialmente o escopo funcional.</td>
+<td>Usar somente EP05, EP06 e EP07, totalizando 13 US planejadas.</td>
+<td>O painel passou a comparar 13 implementadas com 13 planejadas, sem tarefas documentais.</td>
+<td><code>dashboard/r3/validacao-evm.md</code></td>
+</tr>
+<tr>
+<td>G1-D03</td>
+<td>As 13 US estavam implementadas, enquanto a validação final dos POs ainda não havia sido realizada.</td>
+<td>Implementação e aceite final representam eventos diferentes.</td>
+<td>Medir implementação e aceite final separadamente.</td>
+<td>O painel mostra 13/13 implementadas e aceite final em aberto.</td>
+<td><code>dashboard/r3/validacao-riscos-pessoas.md</code></td>
+</tr>
+<tr>
+<td>G1-D04</td>
+<td>Não houve apontamento semanal exato de horas.</td>
+<td>Sem esforço informado, AC, CPI e CV ficariam indisponíveis; uma aproximação não poderia ser apresentada como medição exata.</td>
+<td>Usar estimativa retrospectiva explicitamente aproximada: 7 h semanais na R1/R2 e 12 h na R3.</td>
+<td>Capacidade e indicadores de custo foram calculados com aviso explícito de aproximação.</td>
+<td><code>dashboard/r3/validacao-evm.md</code></td>
+</tr>
+<tr>
+<td>G1-D05</td>
+<td>A ajuda por IA prevista na US11 não permaneceu no escopo atual.</td>
+<td>O banco já possuía o campo Saiba mais, enquanto contabilizar o chatbot representaria uma entrega não mantida nessa história.</td>
+<td>Retirar a ajuda por IA da US11 e manter somente Saiba mais.</td>
+<td>O escopo documentado passou a refletir o produto efetivamente mantido.</td>
+<td><code>docs/backlog/visao-geral.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>As três propostas da <a href="../dashboard-r2/">R2</a> foram revisadas separadamente em <code>dashboard/config/revisao-decisoes-r2.csv</code>. Nenhuma foi contabilizada automaticamente: as duas primeiras tiveram adoção apenas parcial e a proposta de segurança depende das evidências finais do bloco de qualidade.</p>
+<h2 id="evidencias-de-aceite-do-bloco-b">Evidências de aceite do Bloco B</h2>
+<p>Fonte: capturas fornecidas do <a href="https://discord.com/channels/1534181734655070248/1534181735703777372">canal de validação no Discord</a>. Os horários são os exibidos nas capturas. O link aponta para o canal, pois os IDs das mensagens não foram fornecidos. Os aceites abaixo se referem às histórias e propostas apresentadas ao PO.</p>
+<h3 id="xp">XP</h3>
+<p>Em 19/10/2026, às 01:23, Hugo de Verson respondeu “Validado!” à solicitação de Henrique de 13/10 sobre receber XP e evoluir de nível ao concluir quizzes (US04).</p>
+<h3 id="osce">OSCE</h3>
+<p>Em 16/11/2026, às 00:24, Hugo respondeu “Aprovado” à mensagem de Gabriel de 11/11 que lista as issues #195, #196, #197 e #198 dos casos OSCE.</p>
+<h3 id="itens-de-avatar">Itens de avatar</h3>
+<p>Em 16/11/2026, às 00:25, Hugo respondeu “Aprovado!” à mensagem de Arthur de 11/11 com #199, #202 e #203. A #199 corresponde à compra de novos itens de avatar.</p>
+<p>A US39 (<a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/281">#281</a>) foi registrada como aprovada por Hugo no Discord em 16/11/2026. A evidência aponta para o canal de validação do projeto.</p>
+<h3 id="aprovacoes-de-recortes-e-registros-complementares">Aprovações de recortes e registros complementares</h3>
+<ul>
+<li>27/09, 13:52: Hugo aprovou a história #27 de avatar padrão, enviada por Leticia em 23/09. O cartão também inclui personalização (#26).</li>
+<li>19/10, 01:22: Hugo validou as missões diárias (#84), em resposta a Matuda. O aceite do formato semanal está registrado na ata de 16/10.</li>
+<li>16/11, 00:27: Hugo aprovou as histórias #205–#209 de acompanhamento de alunos e listas. O lote é evidência de aceite dessas histórias específicas. A cobertura integral dos cartões de relatório e resultados ainda precisa ser conferida.</li>
+<li>08/10 e 30/10: há confirmação de que os formulários da R1 e da R2 foram respondidos. As capturas não mostram as respostas por história.</li>
+<li>As demais US foram registradas pela equipe como aprovadas em reuniões pelo Teams. Como as gravações expiraram, essa confirmação permanece declaratória.</li>
+</ul>
+<h3 id="evidencias-complementares-de-reunioes-com-os-pos">Evidências complementares de reuniões com os POs</h3>
+<table>
+<thead>
+<tr>
+<th>Reunião</th>
+<th>O que a ata confirma</th>
+<th>Aplicação no indicador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../reunioes/reuniao-16-10-26/">16/10 — XP, elos e missões</a></td>
+<td>Aprovação dos formatos diário e semanal. Proposta de quiz e XP condicionada à revisão das US e critérios de progressão ainda em revisão.</td>
+<td>Complementa a evidência de missões diárias. A ata cobre os dois formatos do cartão, diário e semanal. O XP conserva o aceite posterior de 19/10 no Discord.</td>
+</tr>
+<tr>
+<td><a href="../reunioes/reuniao-19-10-26/">19/10 — Gamificação</a></td>
+<td>Sinalização de elo em risco aos 7 dias e início da perda aos 9. Aprovação conceitual das ofensivas, validação anterior das missões diárias e demanda de visibilidade do avatar.</td>
+<td>Registra a decisão sobre inatividade e confirma o recorte diário. A história de ofensivas ainda seria formalizada e enviada para validação. Visibilidade do avatar aparece como encaminhamento.</td>
+</tr>
+<tr>
+<td><a href="../reunioes/reuniao-26-10-26/">26/10 — Simulador OSCE</a></td>
+<td>Alinhamento de escopo e arquitetura do simulador com os POs, incluindo casos estruturados e avaliação por rubricas.</td>
+<td>Complementa o aceite explícito do lote #195–#198 no Discord em 16/11. O cartão OSCE entra uma vez no indicador.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="confirmacao-complementar-da-equipe">Confirmação complementar da equipe</h3>
+<p>O escopo aprovado pelos POs no Teams foi confirmado pela equipe. Os aceites individuais identificados no Discord estão associados às respectivas issues no CSV. A ajuda por IA da US11 saiu do escopo atual; permanece apenas o campo Saiba mais, que já existe no banco. A aprovação das histórias do simulador OSCE segue registrada no escopo correspondente.</p>
+<h3 id="missoes-diarias-e-semanais">Missões diárias e semanais</h3>
+<p>O recorte do cartão considera missões diárias e semanais. A <a href="../reunioes/reuniao-16-10-26/">ata de 16/10</a> registra a aprovação dos dois formatos com Hugo. Em 19/10, Hugo validou a US das missões diárias (#84) no Discord, data registrada no CSV para a issue correspondente. A <a href="../produto/missoes-semanais/">especificação das missões semanais</a> registra a confirmação da equipe em 26/10 sobre a aprovação do escopo, das metas e das recompensas pelos POs.</p>
+<h2 id="evidencias-de-homologacao-para-o-bloco-b3">Evidências de homologação para o Bloco B3</h2>
+<p>Conforme o processo registrado pela equipe, a versão do sistema é disponibilizada em ambiente de homologação restrito, com publicação das US aprovadas ao final de cada release. As notas da release documentam o escopo e a tag; a execução de CD e o commit publicado permitem verificar a versão por serviço.</p>
+<p>Em 26/10/2026, no horário de Brasília, o GitHub Actions registrou os seguintes jobs bem-sucedidos. Os logs confirmam o checkout dos commits abaixo. Os jobs também registram publicação e a checagem da versão da Web ou da saúde do serviço. São exemplos de execuções na janela da R2.</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Execução de homologação</th>
+<th>Commit publicado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web</td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Web/actions/runs/40438923712">Actions 40438923712</a></td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Web/commit/a7520cfd067a86e85f257f4347fbf2ba1d2088c9">a7520cf</a></td>
+</tr>
+<tr>
+<td>BFF</td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-BFF/actions/runs/40438709575">Actions 40438709575</a></td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-BFF/commit/5cc7d750849427912c2d99c10429799229bb6834">5cc7d75</a></td>
+</tr>
+<tr>
+<td>Quiz-Service</td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Quiz-Service/actions/runs/40438835575">Actions 40438835575</a></td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Quiz-Service/commit/4cd331c95dcee0014fac1ded405155a51c3b436a">4cd331c</a></td>
+</tr>
+<tr>
+<td>Usuario-Service</td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Usuario-Service/actions/runs/40438894100">Actions 40438894100</a></td>
+<td><a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Usuario-Service/commit/fc4aad0255a1c0f32751edf844c56957ff062c63">fc4aad0</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="repositorio-chatbotosce-criado-na-r3">Repositório ChatbotOSCE criado na R3</h3>
+<p>O <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-ChatbotOSCE">ChatbotOSCE</a> foi criado em 13/11/2026 para acomodar o microserviço de simulação dos casos clínicos OSCE. Na coleta de 28/11, a <code>main</code> possuía 22 commits e terminava no commit <code>4fd2977</code>. Os sete PRs encontrados estavam mergeados e possuíam revisão. O GitHub Actions registrava 23 execuções: 18 sucessos e 5 falhas, taxa de sucesso de 78,3%.</p>
+<p>A <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-ChatbotOSCE/actions/runs/45740154920">execução de exportação de métricas</a> gerou um artefato para o commit <code>4fd2977</code>. A cobertura Jest desse commit foi registrada separadamente em <code>coletas-r3/jest/ChatbotOSCE/</code>, com 5 suítes e 84 testes passando. O repositório não possuía GitHub Release ou tag publicada; por isso a versão do <code>package.json</code> não foi contabilizada como release. Também não foi encontrada evidência de publicação desse serviço em homologação nessa coleta.</p>
+<p><strong>Exemplo de rastreabilidade da US04 (XP).</strong> A comparação de ancestralidade confirmou que os commits de implementação da Web (d765703), do BFF (8244c15) e do Quiz-Service (647464f) estão contidos nos commits publicados acima. Isso comprova a inclusão técnica da US04 nessas publicações. Ainda falta conciliar a tag e os commits de cada release e obter resultados agregados ou relatórios de validação da versão com período e amostra para preencher as hipóteses.</p>
+<h3 id="aprovacao-do-sequenciador-na-lean-inception">Aprovação do Sequenciador na Lean Inception</h3>
+<p>Conforme confirmação da equipe em 27/11/2026, os 12 cartões presentes no Sequenciador da Lean Inception compõem o escopo aprovado pelos POs em reuniões pelo Teams. As gravações expiraram. As atas disponíveis e as capturas do Discord são referências complementares para cartões e histórias específicas. Esse registro se refere ao planejamento original. No escopo atual da US11, permanece o campo Saiba mais e a ajuda por IA foi retirada. A US42 integra o lote de acompanhamento docente aprovado por Hugo no Discord em 16/11, junto das US41, US43, US44 e US45.</p>
+<h2 id="bloco-b3-protocolo-de-coleta-das-hipoteses">Bloco B3 — Protocolo de coleta das hipóteses</h2>
+<p>As oito métricas seguem a seção B3 do guia. Os critérios do CSV são propostas registradas em 27/11/2026, antes da coleta de uso para este painel. Confirmar os limiares com a equipe e os POs. Quando a definição efetiva ocorrer depois da primeira consulta aos dados, marcar “Limiar posterior à coleta” e explicar o motivo no resultado.</p>
+<ol>
+<li>Pelo inventário A4, identificar a última versão homologada dos serviços relevantes e guardar tag/SHA, link do deploy confirmado e horário de Brasília. As execuções de outubro são evidências históricas. A linha da R3 datada de 30/11 no inventário preliminar precisa de registro de deploy para servir de evidência da versão.</li>
+<li>Definir início, fim exclusivo e corte em horário de Brasília. Registrar a população e separar testes controlados de uso real. Em retorno, incluir apenas pessoas com a janela completa de observação.</li>
+<li>Extrair os agregados na homologação com acesso autorizado de leitura. A documentação da R2 especifica uma consulta administrativa para conclusão, acerto e retorno. Conferir se está disponível na versão publicada antes de usá-la. Exportar apenas agregados, sem identificadores de estudantes.</li>
+<li>Preencher fonte, versão, período, amostra e resultado no CSV. Usar “Validada — …” ou “Não validada — …” com o valor observado e a comparação. Sem dado verificável ou com denominador ausente, registrar “Indisponível — …” e o motivo.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Como obter o dado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quizzes concluídos</td>
+<td>Contar tentativas iniciadas na janela e quantas concluíram até o corte. Dividir concluídas por iniciadas.</td>
+</tr>
+<tr>
+<td>Acerto após revisão</td>
+<td>Parear respostas do mesmo estudante e da mesma questão antes e depois de uma revisão registrada. O schema contém horário e alternativa; a revisão exige evidência adicional.</td>
+</tr>
+<tr>
+<td>Atividade e retorno semanal</td>
+<td>Agrupar usuários distintos com quiz concluído em cada semana completa. Dividir quem aparece nas duas semanas pela coorte da primeira.</td>
+</tr>
+<tr>
+<td>Retorno após primeira atividade</td>
+<td>Contar quem concluiu outro quiz entre 24 horas e 7 dias após a primeira conclusão. Exigir sete dias completos de observação. Informar se o histórico cobre somente a primeira atividade observada.</td>
+</tr>
+<tr>
+<td>Listas atribuídas e concluídas</td>
+<td>Contar pares aluno–lista da população elegível na atribuição e as submissões até o prazo. Reportar listas sem prazo em separado.</td>
+</tr>
+<tr>
+<td>Temas com maior incidência de erro</td>
+<td>Agrupar respostas de listas submetidas por tema. Dividir erros por respostas e conferir os três primeiros com um professor. Registrar o volume por tema.</td>
+</tr>
+<tr>
+<td>Conteúdos aprovados e rejeitados</td>
+<td>Consultar decisões editoriais com data e responsável, ou executar roteiro controlado. O status ativo/inativo não registra essa decisão.</td>
+</tr>
+<tr>
+<td>Uso da gamificação</td>
+<td>Contar usuários distintos por evento de uso de cada recurso. Transações e missões cobrem parte da coleta. Conferir telemetria de ranking e histórico de alterações do avatar.</td>
+</tr>
+</tbody>
+</table>
+<p>Fontes: <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Quiz-Service/blob/main/prisma/schema.prisma">schema do Quiz-Service</a> · <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Usuario-Service/blob/main/prisma/schema.prisma">schema do Usuario-Service</a> · <a href="../metricas-produto-r2/">Métricas de produto da R2</a>.</p>
+<h3 id="conferencia-complementar-de-aceites">Conferência complementar de aceites</h3>
+<p>As atas de 06/10 e 10/11 registram alinhamentos técnicos e de escopo. A segunda cita a validação anterior da abordagem gamificada de missões e registra que as novas histórias do painel docente e da loja ainda exigiam confirmação naquela data. Os aceites no Discord são posteriores. A busca nos comentários das issues identificou referência complementar para o avatar padrão na <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/27#issuecomment-5798154612">#27</a>. A aprovação coletiva pelo Teams segue registrada conforme confirmação da equipe. Nos aceites confirmados sem data exata, a data fica em branco no CSV.</p>
+<h3 id="fonte-agregada-ja-implementada">Fonte agregada já implementada</h3>
+<p>O <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Quiz-Service/blob/4cd331c95dcee0014fac1ded405155a51c3b436a/src/modules/quiz/quiz.routes.ts">commit do Quiz-Service publicado pelo Actions na janela da R2</a> contém a rota administrativa de métricas. Pelo BFF de homologação, consultar com uma conta autorizada:</p>
+<pre><code>GET /api/v1/quiz/metricas-r2?inicio=&lt;ISO-8601-com-offset&gt;&amp;fim=&lt;ISO-8601-com-offset&gt;
+</code></pre>
+<p>O retorno contém quizzes iniciados e concluídos, total de acertos e questões, e usuários elegíveis e retornados em sete dias. Guardar a resposta agregada, a versão, a janela e o instante da coleta. A taxa de conclusão usa o estado no instante da consulta para as rodadas iniciadas na janela; se o corte histórico for anterior à coleta, aplicar também o filtro de data de conclusão no extrato. O retorno da rota começa na primeira conclusão dentro da janela, e a taxa de acerto é geral. Para a hipótese de primeira atividade real ou de antes/depois da revisão, são necessários o histórico correspondente ou um extrato complementar.</p>
+<p>O código e a publicação histórica estão confirmados. A resposta da homologação restrita e a disponibilidade dessa rota na última versão ainda precisam ser verificadas com acesso autorizado.</p>
+<h3 id="resultado-da-amostra-local-controlada">Resultado da amostra local controlada</h3>
+<p>Em 28/11/2026 foi criada uma fixture sintética compatível com os campos dos schemas consultados. O cálculo é reproduzível por <code>dashboard/r3/hipoteses_amostra.py</code>, e o resultado versionado está em <code>dashboard/config/hipoteses-amostra-controlada.json</code>. O teste unitário oficial de <code>metricas-r2.ts</code> também foi executado localmente: <strong>3 testes aprovados</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Hipóteses/métricas</th>
+<th>Resultado técnico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amostra controlada</td>
+<td>Quizzes concluídos</td>
+<td>80% (8/10).</td>
+</tr>
+<tr>
+<td>Amostra controlada</td>
+<td>Retorno semanal</td>
+<td>40% (2/5).</td>
+</tr>
+<tr>
+<td>Amostra controlada</td>
+<td>Retorno em sete dias</td>
+<td>40% (2/5).</td>
+</tr>
+<tr>
+<td>Amostra controlada</td>
+<td>Listas entregues até o prazo</td>
+<td>75% (15/20).</td>
+</tr>
+<tr>
+<td>Parcial</td>
+<td>Temas com mais erros</td>
+<td>Osteologia 60%, Anatomia 40% e Neurologia 20%; falta a interpretação registrada de professor.</td>
+</tr>
+<tr>
+<td>Parcial</td>
+<td>Gamificação</td>
+<td>XP, moedas, missões e loja foram calculados; ranking e avatar não possuem telemetria agregável.</td>
+</tr>
+<tr>
+<td>Indisponível</td>
+<td>Melhora após revisão</td>
+<td>O sistema não registra o evento de revisão.</td>
+</tr>
+<tr>
+<td>Indisponível</td>
+<td>Aprovação e rejeição editorial</td>
+<td>O sistema não registra decisão, responsável e data.</td>
+</tr>
+</tbody>
+</table>
+<p>Os quatro limiares atingidos demonstram apenas que as fórmulas e fontes conseguem produzir os indicadores no cenário controlado. Eles <strong>não validam comportamento real</strong>, pois a aplicação não ficou disponível ao público e os dados são sintéticos.</p>
+<h4 id="registro-de-decisao-b3-uso-de-amostra-controlada">Registro de decisão B3 — uso de amostra controlada</h4>
+<p><strong>Causa:</strong> não havia base de uso público nem acesso de leitura à base restrita de homologação para calcular as hipóteses com usuários reais.</p>
+<p><strong>Análise:</strong> manter tudo como indisponível ocultaria que parte das fórmulas e fontes já pode ser verificada. Tratar fixtures como usuários reais produziria uma conclusão enganosa.</p>
+<p><strong>Decisão:</strong> executar o teste existente da consulta agregada e criar uma fixture local determinística, identificando os resultados como “Amostra controlada” ou “Parcial”. Manter como “Indisponível” o que não possui evento rastreável no schema.</p>
+<p><strong>Resultado:</strong> quatro cálculos completos, dois parciais e dois indisponíveis, todos com versão, período, amostra, fonte e limitação explícitos. A validação das hipóteses de negócio continua pendente de dados reais.</p>
+<h3 id="deploy-mais-recente-da-web-informado-pela-equipe">Deploy mais recente da Web informado pela equipe</h3>
+<p>Em <strong>27/11/2026 às 16:31 (Brasília)</strong>, o <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Web/actions/runs/46057057220/job/140702018704">job de homologação da Web</a> publicou no Netlify o <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Web/commit/c1ba8d5caf0f5b828534383c964ea52ee4e87483">commit c1ba8d5</a>, correspondente ao merge do <a href="https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Web/pull/53">PR #53</a>. A etapa pós-deploy conferiu o SHA retornado por version.json e a resposta HTTP com a aplicação nas rotas /aluno/perfil e /aluno/perfil/avatar. A main da Web correspondia ao mesmo SHA na conferência.</p>
+<p>O job comprova a versão publicada do frontend e a entrega do HTML nas duas rotas. A execução autenticada dos fluxos e os dados agregados das hipóteses do Canvas ainda não foram observados nessa versão. O SHA do frontend foi registrado aqui como referência de homologação; as colunas de versão avaliada do CSV ficam reservadas a medições efetivamente realizadas.</p>
+<h3 id="aceites-por-issue-e-vinculos-do-sequenciador">Aceites por issue e vínculos do Sequenciador</h3>
+<p>Os 18 registros em dashboard/config/aceites.csv identificam as histórias e issues cuja aprovação pelo Hugo no <a href="https://discord.com/channels/1534181734655070248/1534181735703777372">canal do Discord</a> foi confirmada pela equipe. A equipe também relata aprovações pela Neysa. Os registros individuais abaixo atribuem a aprovação ao Hugo conforme a identificação fornecida para esses envios. Os três lotes de novembro contêm uma resposta do PO a cada envio.</p>
+<table>
+<thead>
+<tr>
+<th>Envio</th>
+<th>Issues aprovadas</th>
+<th>Data registrada do aceite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carlos, acompanhamento de alunos e listas</td>
+<td>#205, #206, #207, #208, #209</td>
+<td>16/11/2026</td>
+</tr>
+<tr>
+<td>Arthur, loja e itens de avatar</td>
+<td>#199, #202, #203</td>
+<td>16/11/2026</td>
+</tr>
+<tr>
+<td>Gabriel, casos OSCE</td>
+<td>#195, #196, #197, #198</td>
+<td>16/11/2026</td>
+</tr>
+<tr>
+<td>Visibilidade da personalização do avatar; evolução e inatividade</td>
+<td>#92, #82, #89</td>
+<td>Aprovações confirmadas pela equipe, sem data exata nas evidências consultadas</td>
+</tr>
+<tr>
+<td>Henrique, XP; Matuda, missões diárias</td>
+<td>#63, #84</td>
+<td>19/10/2026</td>
+</tr>
+<tr>
+<td>Leticia, avatar padrão</td>
+<td>#27</td>
+<td>27/09/2026</td>
+</tr>
+</tbody>
+</table>
+<p>As referências apontam para o canal porque os links das mensagens de resposta não foram fornecidos. Os IDs, títulos e destinos foram validados no GitHub. O <a href="https://app.zenhub.com/workspaces/2026-2-anatoquizup-62c22d94edb2f3001765c363/board">quadro do ZenHub</a> não pôde ser carregado nesta sessão. O estado das issues no GitHub indica andamento de implementação e o aceite dos POs vem das evidências de produto.</p>
+<p>Cada cartão do Sequenciador lista links separados para suas issues. A extensão semanal da US18 segue na <a href="../produto/missoes-semanais/">especificação das missões semanais</a>, com #83 e #84 para o recorte diário. Os vínculos dos cartões de relatórios e de resultados apontam para histórias relacionadas de acompanhamento, consulta e análise.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.tabs"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>
