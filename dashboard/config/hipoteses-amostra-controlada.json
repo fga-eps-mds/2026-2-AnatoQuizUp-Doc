@@ -1,0 +1,87 @@
+{
+  "metadados": {
+    "natureza": "amostra local controlada e sintética; não representa uso real",
+    "gerada_em": "2026-11-28",
+    "janela_eventos": "2026-09-28T00:00:00Z/2026-10-26T00:00:00Z",
+    "quiz_service_sha": "180f16a1807ead4a393fc21ea80c8853f4f9e898",
+    "web_homologacao_referencia_sha": "c1ba8d5caf0f5b828534383c964ea52ee4e87483"
+  },
+  "metricas": {
+    "quizzes_concluidos": {
+      "iniciados": 10,
+      "concluidos": 8,
+      "taxa_percentual": 80.0
+    },
+    "retorno_semanal": {
+      "ativos_semana_inicial": 5,
+      "retornaram_na_semana_seguinte": 2,
+      "taxa_percentual": 40.0
+    },
+    "retorno_sete_dias": {
+      "elegiveis": 5,
+      "retornaram": 2,
+      "taxa_percentual": 40.0
+    },
+    "listas_no_prazo": {
+      "atribuicoes_elegiveis": 20,
+      "entregues_no_prazo": 15,
+      "taxa_percentual": 75.0
+    },
+    "topicos_maior_erro": [
+      {
+        "tema": "Osteologia",
+        "respostas": 20,
+        "erros": 12,
+        "taxa_erro_percentual": 60.0
+      },
+      {
+        "tema": "Anatomia",
+        "respostas": 20,
+        "erros": 8,
+        "taxa_erro_percentual": 40.0
+      },
+      {
+        "tema": "Neurologia",
+        "respostas": 20,
+        "erros": 4,
+        "taxa_erro_percentual": 20.0
+      }
+    ],
+    "gamificacao": {
+      "estudantes_ativos": 6,
+      "recursos": {
+        "xp": {
+          "usuarios": 6,
+          "taxa_percentual": 100.0
+        },
+        "moedas": {
+          "usuarios": 5,
+          "taxa_percentual": 83.33
+        },
+        "missoes": {
+          "usuarios": 4,
+          "taxa_percentual": 66.67
+        },
+        "loja": {
+          "usuarios": 3,
+          "taxa_percentual": 50.0
+        },
+        "ranking": {
+          "usuarios": null,
+          "taxa_percentual": null
+        },
+        "avatar": {
+          "usuarios": null,
+          "taxa_percentual": null
+        }
+      },
+      "cobertura_completa": false
+    }
+  },
+  "lacunas": [
+    "Não existe evento que identifique uma revisão de questão.",
+    "Não existe histórico editorial com decisão, responsável e data.",
+    "Ranking e alteração de avatar não possuem telemetria de uso no schema consultado.",
+    "A ordenação de temas não substitui a confirmação de interpretação por um professor."
+  ]
+}
