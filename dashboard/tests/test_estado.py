@@ -16,6 +16,16 @@ class EstadoTests(unittest.TestCase):
         linha = t[t["Indicador"] == "Jest completo — Quiz-Service"]
         self.assertEqual(linha["Estado"].iloc[0], "Medido")
 
+    def test_lacunas_aparecem_como_indisponiveis_e_com_motivo(self):
+        t = tabela_estado()
+        lacunas = t[t["Estado"] == "Indisponível"]
+        self.assertFalse(lacunas.empty)
+        self.assertTrue((lacunas["Medida"].astype(str).str.contains(": ")).all())
+        self.assertFalse(t["Estado"].isin([
+            "Não medido", "Não disponível pela API", "Não realizado",
+            "Não calculado", "Parcial", "Provisória", "Proxy por PR",
+        ]).any())
+
 
 if __name__ == "__main__":
     unittest.main()

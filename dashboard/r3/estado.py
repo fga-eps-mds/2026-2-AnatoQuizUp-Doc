@@ -25,6 +25,13 @@ NOME_NIVEL = {
 }
 
 
+def _normalizar_lacuna(estado, medida):
+    """Exibe toda lacuna como indisponível, preservando a situação no motivo."""
+    if estado in {"Medido", "Não aplicável"}:
+        return estado, medida
+    return "Indisponível", f"{estado}: {medida}"
+
+
 def tabela_estado():
     ev = json.loads(EVIDENCIAS.read_text(encoding="utf-8"))
     registros = painel.registros_jest()
@@ -45,6 +52,7 @@ def tabela_estado():
                 })
             else:
                 estado, motivo = ev["jest_lacunas"].get(repo, {}).get(nivel, ["Não medido", "Sem registro de execução"])
+                estado, motivo = _normalizar_lacuna(estado, motivo)
                 linhas.append({
                     "Indicador": nome,
                     "Estado": estado,
@@ -52,10 +60,11 @@ def tabela_estado():
                     "Evidência": "coletas-r3/jest/",
                 })
     for item in ev["outros"]:
+        estado, medida = _normalizar_lacuna(item["estado"], item["medida"])
         linhas.append({
             "Indicador": item["indicador"],
-            "Estado": item["estado"],
-            "Medida": item["medida"],
+            "Estado": estado,
+            "Medida": medida,
             "Evidência": item["evidencia"],
         })
     return pd.DataFrame(linhas, columns=["Indicador", "Estado", "Medida", "Evidência"])
