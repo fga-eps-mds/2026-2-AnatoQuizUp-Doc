@@ -18,14 +18,6 @@ import streamlit as st
 from dashboard.r3.ci import ler_ci, ler_prs
 from dashboard.r3.qualidade import defeitos
 
-from dashboard.r3.lacunas import LACUNAS
-
-st.header("Estado dos indicadores")
-st.dataframe(
-    pd.DataFrame(LACUNAS, columns=["Indicador", "Motivo", "Estado"]),
-    hide_index=True, width="stretch",
-)
-
 @st.cache_data(show_spinner=False)
 def carregar_ci(assinatura: tuple[tuple[str, int, int], ...]) -> pd.DataFrame:
     return ler_ci.tabela()
@@ -395,3 +387,8 @@ st.dataframe(pd.DataFrame(linhas_canvas).astype("string").fillna("—"), hide_in
 
 
 st.caption("R1 e R2: só BAC do plano; demais células sem fonte no export AgileEVM (ver tabela de estado). R3 lida das funções de origem, sem recálculo.")
+
+from dashboard.r3.estado import mostrar_estado
+
+st.divider()
+mostrar_estado()
