@@ -68,7 +68,7 @@ class QualidadeTests(unittest.TestCase):
         self.assertEqual(coverage["meta"], "90% (R3)")
         self.assertEqual(coverage["status"], "Meta atingida")
         self.assertEqual(coverage["contribuicao"], "A favor (+5.0 p.p.)")
-        self.assertEqual(complexity["meta"], "Indisponível: não definida")
+        self.assertEqual(complexity["meta"], "—")
         self.assertEqual(complexity["status"], "Sem meta aprovada")
 
 
