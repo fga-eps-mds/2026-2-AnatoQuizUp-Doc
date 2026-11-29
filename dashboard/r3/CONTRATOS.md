@@ -37,10 +37,10 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
 
 ## qrapids.csv (E3)
 
-- Data: 27/11/2026
-- Responsável: Carlos e Brenno
-- Status: provisório. Formato validado: 9 linhas, 5 colunas (metrica, medida, fator, caracteristica, subcaracteristica), sem células vazias.
-- Mudança de contrato (27/11/2026): a coluna `aspecto` foi removida. Motivo: no artigo consultado (Franch et al., TOOLS 2019, versão em PDF disponível ao time), não foi localizada a definição de aspecto como nível de hierarquia, e a coluna repetia a característica. A versão anterior, com 6 colunas, não é versionada.
+- Data: 28/11/2026
+- Responsável: Carlos
+- Status: provisório. Formato: 9 linhas, 6 colunas (`metrica`, `medida`, `fator`, `aspecto`, `caracteristica`, `subcaracteristica`), sem células vazias.
+- Mudança de contrato (28/11/2026): a coluna `aspecto`, exigida pelo guia, foi restaurada. Os valores ficam como `Indisponível (aguarda validação do professor)` para não inventar o nível da hierarquia antes da validação.
 - Fator: adaptação do time, baseada na ISO/IEC 25010. Não é a hierarquia oficial do Q-Rapids.
 - Características e subcaracterísticas: ISO/IEC 25010. Conferir na norma antes de validar.
 - Métricas cobertas: coverage, duplicated_lines_density, complexity, security_rating, tests, test_failures, test_errors, test_execution_time, comment_lines_density. Verificadas na captura de 27/11/2026 do Quiz-Service (`fga-eps-mds-2026_2_UNB-AnatoQuizUp-QUIZ-SERVICE-11-27-2026-12-46-00-v0.0.4.json`).
@@ -52,6 +52,14 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
   1. Confirmar a referência oficial do Q-Rapids com o professor (o DOI da bibliografia do plano de ensino não corresponde a um artigo do ICSE; conferir).
   2. Validar o mapeamento com o professor antes de tratá-lo como decisão.
   3. Conferir as características e subcaracterísticas na ISO/IEC 25010.
+
+## Métricas SonarCloud (E4)
+
+- O painel lê a captura `fga-eps-mds-*.json` mais recente por repositório, com timestamp e commit da própria captura.
+- A hierarquia `qrapids.csv` associa cada métrica à característica, subcaracterística e aspecto (provisório).
+- A única meta atualmente definida para comparação é a cobertura da R3, 90% em `metas.json`.
+- Para as outras métricas, meta e contribuição ficam indisponíveis até o time aprovar limiares e pesos. O painel não calcula índice composto sem essa regra.
+- Capturas que não tragam uma métrica são mostradas como indisponíveis; não são tratadas como zero.
 
 ## Captura de cobertura unitária (Jest)
 
@@ -81,7 +89,19 @@ Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os val
 - Arquivos: analytics-raw-data/<repo>/GitHub_API-Runs-fga-eps-mds-2026-2-AnatoQuizUp-<repo>-11-27-2026-16-*.json
 - Janela de coleta: 27/11/2026, entre 16h38 e 16h40 (horário de Brasília), cinco repositórios.
 - Formato: objeto com a chave `workflow_runs`, gerado por `gh api .../actions/runs --paginate` com `jq -s`.
-- Definições usadas pelo painel: execução = run distinto, primeira tentativa; quebra = conclusão failure; reexecução = run_attempt > 1 (coluna própria); taxa = sucessos ÷ (sucessos + quebras).
-- Totais de primeira tentativa desta janela: BFF 132, ChatbotOSCE 22, Quiz-Service 258, Usuario-Service 62, web 414.
-- Atenção: o arquivo tem mais linhas que execuções. Total de linhas (BFF 142, ChatbotOSCE 23, Quiz-Service 265, Usuario-Service 69, web 440) inclui reexecuções (run_attempt > 1). O painel mostra só a primeira tentativa (132, 22, 258, 62, 414).
+- Definições usadas pelo painel: execução = ID de run distinto, contado uma vez; reexecução = run cujo `run_attempt > 1`, informado em coluna própria; quebra e taxa usam a primeira tentativa disponível.
+- Totais de IDs distintos desta janela: BFF 142, ChatbotOSCE 23, Quiz-Service 265, Usuario-Service 69, Web 440. Runs com `run_attempt > 1`: 10, 1, 7, 7 e 26, respectivamente.
+- O export contém apenas o estado atual do run reexecutado e não traz a conclusão da tentativa inicial. Sem dado da primeira tentativa: 10, 1, 7, 7 e 26, respectivamente; esses IDs não são removidos da contagem de execuções e os resultados iniciais não são inferidos.
 - Normalização: `web` e `Web` são o mesmo repositório; `Export de metricas` e `Export de métricas` são o mesmo workflow.
+
+## Conferência manual de PR (E2)
+
+- Em 28/11/2026, Web PR 42 foi conferido contra o snapshot de 27/11.
+- `state=MERGED`, `mergedAt=2026-11-23T15:49:38Z` e zero revisões estavam iguais na captura e no GitHub.
+
+## Issues de defeitos e mudanças (E1)
+
+- A fonte exigida são issues dos quatro repositórios de código com rótulos `bug`/`enhancement` ou equivalentes, associadas a uma release.
+- As capturas atuais sob `analytics-raw-data/` identificam o repositório Doc, não os quatro repositórios de código. Não são usadas como evidência para E1.
+- Consulta paginada à API GitHub em 28/11/2026, filtrando PRs, retornou zero issues reais nos quatro repositórios de código. Não há captura arquivada nem issues a associar a rótulos/releases; o painel informa E1 como indisponível, sem interpretar ausência de issue como ausência de defeito.
+- A classificação manual de PRs permanece apenas como análise auxiliar e não substitui a métrica de issues.

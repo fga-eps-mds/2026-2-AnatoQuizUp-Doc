@@ -17,10 +17,11 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 
 ## Decisões de implementação já tomadas
 
-- **Regra de reexecução (CI/CD):** execução conta uma vez, com resultado final. Reexecução manual (`run_attempt > 1`) fica em coluna própria.
-- **Taxa de sucesso:** sucessos ÷ (sucessos + quebras), na primeira tentativa. Cancelados, skipped e sem conclusão ficam fora.
+- **Regra de reexecução (CI/CD):** cada ID de run conta uma vez; `run_attempt > 1` não adiciona execução e aparece em coluna própria.
+- **Taxa de sucesso:** sucessos ÷ (sucessos + quebras), na primeira tentativa disponível. O export não contém o resultado inicial dos runs reexecutados; essa lacuna aparece em coluna própria e não é inferida.
 - **Taxa de merge de PR:** mergeados ÷ (mergeados + fechados sem merge). Abertos ficam fora.
 - **Defeito de produto (proxy por PR):** correção de comportamento em `src/` de runtime, sem mocks nem testes. Classificação revisada em `dashboard/config/defeitos_revisados.csv`.
+- **E1 por issues:** a consulta paginada à API GitHub em 28/11, filtrando PRs, não encontrou issues reais nos quatro repositórios de código. Sem issues com rótulos/releases e sem captura arquivada, o painel informa a métrica exigida como indisponível; o proxy por PR fica separado.
 - **Release implantada:** só conta com SHA comprovado. Documentação sem SHA é categoria separada. A R3 é planejada, sem tag.
 - **Cobertura unitária:** Quiz-Service com registro em `coletas-r3/` (commit feb9996). Demais repositórios e níveis aparecem como lacuna.
 - **Resultado de sistema:** 9 aprovados, 2 falhas, 2 bloqueados, de 21 a 23/10/2026. Não é cobertura.
@@ -33,6 +34,7 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 ## Pendências registradas
 
 - Validação da hierarquia Q-Rapids pelo professor.
+- Capturas de issues com rótulos `bug`/`enhancement` e release atribuída nos quatro repositórios de código (E1).
 - Confirmação de que `mockAuthService` rodava em produção (PR 29 do Web).
 - Confirmação de que a mudança do fundo do avatar é correção, não funcionalidade nova (PR 53 do Web).
 - Captura de cobertura para BFF, Usuario-Service e Web na janela da R3.

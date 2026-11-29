@@ -1,13 +1,12 @@
 """Dashboard Analítico R3 — AnatoQuizUp.
 
-Lê apenas os contratos da pasta dashboard/config/ e as capturas em
-analytics-raw-data/. Não altera o app do R2 (dashboard/app.py).
+Lê contratos, capturas de analytics-raw-data/ e registros de coletas-r3/.
+Não altera o app do R2 (dashboard/app.py).
 """
 
 import sys
 from pathlib import Path
 import json
-from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]  # pasta do Doc
 if str(RAIZ) not in sys.path:
@@ -20,6 +19,11 @@ from dashboard.r3.ci import ler_ci, ler_prs
 from dashboard.r3.qualidade import defeitos
 
 
+@st.cache_data(show_spinner=False)
+def carregar_ci(assinatura: tuple[tuple[str, int, int], ...]) -> pd.DataFrame:
+    return ler_ci.tabela()
+
+
 st.set_page_config(page_title="AnatoQuizUp · Dashboard R3", layout="wide")
 st.title("AnatoQuizUp · Dashboard Analítico R3")
 st.caption(
@@ -30,28 +34,58 @@ st.caption(
 # ---------------------------------------------------------------- CI/CD
 st.header("Pipelines de CI/CD")
 st.caption(
-    "Captura de 27/11/2026, primeira tentativa. CI na main = push em main; "
+    "Captura de 27/11/2026. Cada id de run conta uma vez; reexecuções não somam "
+    "execuções e aparecem em coluna própria. As quebras e taxas usam a primeira tentativa "
+    "disponível; o export não traz a tentativa inicial de runs reexecutados. "
+    "CI na main = push em main; "
     "CD na main = workflow_run em main (implantação após CI concluído); "
     "PR = validação antes do merge. Taxa = sucessos ÷ (sucessos + quebras)."
 )
 
-ci = ler_ci.tabela()
+ci = carregar_ci(ler_ci.assinatura_fontes())
 if ci.empty:
     st.info("Indisponível: nenhuma captura de runs encontrada.")
 else:
     colunas_ci = [
         "repositorio", "coleta", "execucoes", "sucessos", "quebras", "cancelados",
-        "reexecucoes", "taxa_sucesso_%",
+        "reexecucoes", "sem_dado_1a_tentativa", "taxa_sucesso_%",
     ]
     st.subheader("Total de execuções (Opção A)")
-    st.dataframe(ci[colunas_ci], hide_index=True, width="stretch")
+    st.dataframe(
+        ci[colunas_ci].rename(columns={
+            "repositorio": "Repositório",
+            "coleta": "Coleta",
+            "execucoes": "Execuções (IDs únicos)",
+            "sucessos": "Sucessos na 1ª tentativa",
+            "quebras": "Quebras na 1ª tentativa",
+            "cancelados": "Cancelados na 1ª tentativa",
+            "reexecucoes": "Runs reexecutados",
+            "sem_dado_1a_tentativa": "Sem dado da 1ª tentativa",
+            "taxa_sucesso_%": "Taxa de sucesso (%)",
+        }),
+        hide_index=True, width="stretch",
+    )
 
     st.subheader("Integração contínua na main (Opção B) e implantação")
     colunas_main = [
         "repositorio", "ci_main_execucoes", "ci_main_quebras", "ci_main_taxa_%",
-        "cd_main_execucoes", "cd_main_quebras", "cd_main_taxa_%",
+        "ci_main_sem_1a_tentativa", "cd_main_execucoes", "cd_main_quebras",
+        "cd_main_taxa_%", "cd_main_sem_1a_tentativa",
     ]
-    st.dataframe(ci[colunas_main], hide_index=True, width="stretch")
+    st.dataframe(
+        ci[colunas_main].rename(columns={
+            "repositorio": "Repositório",
+            "ci_main_execucoes": "CI main: execuções",
+            "ci_main_quebras": "CI main: quebras 1ª tentativa",
+            "ci_main_taxa_%": "CI main: taxa (%)",
+            "ci_main_sem_1a_tentativa": "CI main: sem dado 1ª tentativa",
+            "cd_main_execucoes": "CD main: execuções",
+            "cd_main_quebras": "CD main: quebras 1ª tentativa",
+            "cd_main_taxa_%": "CD main: taxa (%)",
+            "cd_main_sem_1a_tentativa": "CD main: sem dado 1ª tentativa",
+        }),
+        hide_index=True, width="stretch",
+    )
     st.caption(
         "CD na main é tentativa de implantação, não commit implantado. "
         "O commit implantado é verificado na seção de releases."
@@ -65,9 +99,46 @@ else:
             hide_index=True, width="stretch",
         )
 
+    st.subheader("Distribuição por workflow")
+    workflows = pd.DataFrame([
+        {"repositorio": linha.repositorio, **workflow}
+        for linha in ci.itertuples()
+        for workflow in linha.detalhe_workflows
+    ])
+    if workflows.empty:
+        st.info("Indisponível: as capturas não contêm workflows.")
+    else:
+        st.dataframe(
+            workflows[[
+                "repositorio", "workflow", "execucoes", "reexecucoes",
+                "sucessos", "quebras", "sem_dado_1a_tentativa",
+            ]].rename(columns={
+                "repositorio": "Repositório",
+                "workflow": "Workflow",
+                "execucoes": "Execuções (IDs únicos)",
+                "reexecucoes": "Runs reexecutados",
+                "sucessos": "Sucessos na 1ª tentativa",
+                "quebras": "Quebras na 1ª tentativa",
+                "sem_dado_1a_tentativa": "Sem dado da 1ª tentativa",
+            }),
+            hide_index=True, width="stretch",
+        )
+
     st.subheader("Validação em Pull Request")
-    colunas_pr = ["repositorio", "pr_execucoes", "pr_quebras", "pr_taxa_%"]
-    st.dataframe(ci[colunas_pr], hide_index=True, width="stretch")
+    colunas_pr = [
+        "repositorio", "pr_execucoes", "pr_quebras", "pr_taxa_%",
+        "pr_sem_1a_tentativa",
+    ]
+    st.dataframe(
+        ci[colunas_pr].rename(columns={
+            "repositorio": "Repositório",
+            "pr_execucoes": "Execuções de PR (IDs únicos)",
+            "pr_quebras": "Quebras na 1ª tentativa",
+            "pr_taxa_%": "Taxa de sucesso (%)",
+            "pr_sem_1a_tentativa": "Sem dado da 1ª tentativa",
+        }),
+        hide_index=True, width="stretch",
+    )
     st.caption(
         "PR tem taxa menor que a da main porque o código ainda está em revisão. "
         "Não é leitura de qualidade isolada."
@@ -110,6 +181,7 @@ except FileNotFoundError:
     releases = None
 
 try:
+    metas_json = {}
     metas_json = json.loads(Path("dashboard/config/metas.json").read_text(encoding="utf-8"))
     orcamentos = {k: v.get("orcamento") for k, v in metas_json.get("releases", {}).items()}
 except (FileNotFoundError, json.JSONDecodeError):
@@ -150,6 +222,20 @@ else:
     c3.metric("Comprovadas por SHA", int(sha_verificavel.sum()))
     c4.metric("Documentadas (sem SHA)", int(documentadas.sum()))
 
+    st.subheader("Contagem de releases")
+    contagem = st.columns(4)
+    major_realizadas = produto["tag"].isin(["R1", "R2"]) & produto["tipo"].str.startswith("major", na=False)
+    major_planejadas = produto["tag"].eq("R3") & produto["tipo"].str.startswith("major", na=False)
+    minor_tags = releases["tipo"].astype("string").str.fullmatch("minor", case=False, na=False)
+    contagem[0].metric("Major realizadas", int(major_realizadas.sum()))
+    contagem[1].metric("Major planejadas", int(major_planejadas.sum()))
+    contagem[2].metric("Tags minor técnicas", int(minor_tags.sum()))
+    contagem[3].metric("Deploys registrados", int((sha_verificavel | documentadas).sum()))
+    st.caption(
+        "Deploy registrado com SHA ou documentação. Tags minor que apontam para o mesmo commit "
+        "não representam releases distintas."
+    )
+
     # Versões técnicas dos serviços
     st.subheader("Versões técnicas dos serviços")
     st.caption(
@@ -170,32 +256,53 @@ else:
 
 # ---------------------------------------------------------------- Defeitos e mudanças (E1)
 
-st.header("Defeitos e mudanças (proxy por PR)")
+st.header("Defeitos e mudanças (E1)")
+issues_faltantes = defeitos.capturas_issues_faltantes()
+if issues_faltantes:
+    st.info(
+        "Indisponível: faltam capturas GitHub_API-Issues dos repositórios "
+        f"{', '.join(issues_faltantes)}. Capturas cujo nome identifica o repositório Doc "
+        "não são usadas como fonte dos quatro repositórios de código. A consulta paginada "
+        "de 28/11 não encontrou issues reais (excluídos PRs); isso não prova ausência de defeitos."
+    )
+else:
+    st.info(
+        "Indisponível: as capturas existentes ainda não fornecem, em conjunto, "
+        "release atribuída e evidência de PR vinculado/mergeado para calcular identificados × corrigidos."
+    )
 st.caption(
-    "Classificação revisada de PRs de correção (dashboard/config/defeitos_revisados.csv). "
-    "Defeito de produto = correção de comportamento percebido pelo usuário, em src/ de runtime, "
-    "sem mocks nem testes. Não é contagem de issues: não existem issues de defeito nos "
-    "repositórios de código; o backlog de defeitos está no ZenHub e no Doc."
+    "A métrica exigida é issue identificada × corrigida e mudança identificada × implementada, "
+    "por release. A classificação manual de PRs abaixo é somente uma análise auxiliar e não "
+    "substitui essa fonte."
 )
 
 resumo_defeitos = defeitos.resumo()
+st.subheader("Revisão auxiliar de PRs (proxy; não é a métrica E1)")
 if resumo_defeitos.empty:
     st.info("Indisponível: dashboard/config/defeitos_revisados.csv não encontrado ou vazio.")
 else:
     st.dataframe(resumo_defeitos, hide_index=True, width="stretch")
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
     c1.metric("Defeitos de produto", int(resumo_defeitos["defeito_produto"].sum()))
     c2.metric("Melhorias de produto", int(resumo_defeitos["melhoria_produto"].sum()))
     c3.metric("DevOps / dependências", int(resumo_defeitos["devops"].sum()))
+    c4.metric("Pendentes de confirmação", int(resumo_defeitos["pendente_confirmacao"].sum()))
 
     st.subheader("PRs classificados como defeito de produto")
     st.dataframe(
         defeitos.prs_de_defeito()[["repositorio", "pr", "data_merge", "titulo", "motivo"]],
         hide_index=True, width="stretch",
     )
+    pendentes = defeitos.prs_pendentes()
+    if not pendentes.empty:
+        st.subheader("PRs sem classificação confirmada")
+        st.dataframe(
+            pendentes[["repositorio", "pr", "data_merge", "titulo", "motivo"]],
+            hide_index=True, width="stretch",
+        )
     st.caption(
-        "Ressalvas: PR 29 (Web) depende de confirmar se o mockAuthService rodava em produção; "
-        "PR 53 (Web) depende de a mudança do fundo do avatar ser correção, não funcionalidade nova."
+        "PRs 29 e 53 do Web ficam fora da contagem confirmada até resolver as respectivas "
+        "dúvidas de classificação."
     )
 
 # ---------------------------------------------------------------- Qualidade (E4)
@@ -203,10 +310,37 @@ from dashboard.r3.qualidade import painel
 
 st.header("Qualidade do produto")
 st.caption(
-    "Cobertura unitária do Quiz-Service: registro em coletas-r3/ (commit feb9996, branch main). "
-    "Demais repositórios e níveis sem captura na janela da R3 aparecem como indisponível."
+    "Métricas SonarCloud usam a captura mais recente disponível por repositório, com data e commit. "
+    "A meta de cobertura vem de metas.json. Não há pesos aprovados para compor um índice geral."
 )
 
+st.subheader("Métricas SonarCloud")
+meta_cobertura_r3 = metas_json.get("releases", {}).get("R3", {}).get("meta_cobertura")
+sonar = painel.sonar_metricas(meta_cobertura_r3)
+if sonar.empty:
+    st.info("Indisponível: nenhuma captura SonarCloud compatível encontrada.")
+else:
+    st.dataframe(sonar, hide_index=True, width="stretch")
+    contribuicoes = sonar[sonar["status"].isin(["Meta atingida", "Abaixo da meta"])]
+    st.subheader("Fatores comparáveis com meta definida")
+    if contribuicoes.empty:
+        st.info("Indisponível: nenhuma métrica possui simultaneamente valor e meta definida.")
+    else:
+        st.dataframe(
+            contribuicoes[["repositorio", "metrica", "valor", "meta", "contribuicao"]],
+            hide_index=True, width="stretch",
+        )
+    st.caption(
+        "Somente a cobertura tem meta registrada (R3). Para as outras métricas, "
+        "meta e contribuição ficam indisponíveis até haver limiares/pesos aprovados; "
+        "não se calcula um índice composto sem essa regra."
+    )
+
+st.caption(
+    "Cobertura unitária por Jest: registro em coletas-r3/ (commit feb9996, branch main). "
+    "Coberturas Jest de outros repositórios e cobertura por nível sem relatório aparecem "
+    "como indisponíveis."
+)
 st.subheader("Cobertura unitária (Jest)")
 quiz = painel.cobertura_quiz()
 if quiz is None:
@@ -218,8 +352,8 @@ else:
     )
     st.dataframe(pd.DataFrame(quiz["tipos"]), hide_index=True, width="stretch")
 
-for repo in ["BFF", "Usuario-Service", "Web"]:
-    st.info(f"Indisponível para {repo}: sem captura de cobertura na janela da R3.")
+for repo in ["BFF", "ChatbotOSCE", "Usuario-Service", "Web"]:
+    st.info(f"Indisponível para {repo}: sem relatório de cobertura Jest na janela da R3.")
 
 st.subheader("Cobertura por nível de teste")
 st.info(

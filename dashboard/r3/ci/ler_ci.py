@@ -1,12 +1,5 @@
-"""Leitor de CI/CD (A2). Lê GitHub_API-Runs-*.json de analytics-raw-data/<repo>/.
-
-Regras (registrar em dashboard/r3/CONTRATOS.md):
-- Captura: a mais recente pelo timestamp do nome do arquivo (não pelo mtime).
-- Execução: run distinto identificado por "id"; conta a primeira tentativa.
-- Quebra: conclusion == "failure" na primeira tentativa.
-- Reexecução: run_attempt > 1, em coluna própria.
-- Taxa de sucesso: sucessos / (sucessos + falhas), cancelados fora da base.
-"""
+"""Leitor de CI/CD (A2) para capturas GitHub Actions."""
+from datetime import datetime
 import json
 import re
 from pathlib import Path
@@ -34,10 +27,9 @@ def ultima_captura(repo_dir: Path):
     for arq in repo_dir.glob("GitHub_API-Runs-*.json"):
         m = PADRAO.search(arq.name)
         if m:
-            candidatos.append((m.group(1), arq))
+            candidatos.append((datetime.strptime(m.group(1), "%m-%d-%Y-%H-%M-%S"), arq))
     if not candidatos:
         return None
-    # ordena pelo timestamp do nome (MM-DD-YYYY-HH-MM-SS)
     return max(candidatos, key=lambda c: c[0])
 
 
@@ -45,24 +37,75 @@ def carregar_runs(arquivo: Path) -> list[dict]:
     dados = json.loads(arquivo.read_text(encoding="utf-8"))
     return dados if isinstance(dados, list) else dados.get("workflow_runs", [])
 
+
+def assinatura_fontes() -> tuple[tuple[str, int, int], ...]:
+    """Fingerprinta as capturas para invalidar o cache quando arquivos mudarem."""
+    if not PASTA.exists():
+        return ()
+    return tuple(
+        (str(arq.relative_to(PASTA)), arq.stat().st_mtime_ns, arq.stat().st_size)
+        for arq in sorted(PASTA.glob("**/GitHub_API-Runs-*.json"))
+    )
+
+
+def _tentativa(run: dict) -> int:
+    try:
+        tentativa = int(run.get("run_attempt") or 1)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"run_attempt inválido no run {run.get('id')!r}") from exc
+    if tentativa < 1:
+        raise ValueError(f"run_attempt inválido no run {run.get('id')!r}")
+    return tentativa
+
+
+def _agrupar_runs(runs: list[dict]) -> list[dict]:
+    por_id: dict[str, list[dict]] = {}
+    for run in runs:
+        run_id = run.get("id")
+        if run_id is None:
+            raise ValueError("Captura de GitHub Actions contém run sem id")
+        por_id.setdefault(str(run_id), []).append(run)
+
+    grupos = []
+    for run_id, tentativas in por_id.items():
+        primeira = next((r for r in tentativas if _tentativa(r) == 1), None)
+        atual = max(tentativas, key=_tentativa)
+        grupos.append({
+            "id": run_id,
+            "primeira": primeira,
+            "atual": atual,
+            "tentativa_atual": _tentativa(atual),
+        })
+    return grupos
+
+
+def _resumir_grupos(grupos: list[dict]) -> dict:
+    primeiras = [grupo["primeira"] for grupo in grupos if grupo["primeira"] is not None]
+    sucessos = sum(r.get("conclusion") == "success" for r in primeiras)
+    quebras = sum(r.get("conclusion") == "failure" for r in primeiras)
+    cancelados = sum(r.get("conclusion") == "cancelled" for r in primeiras)
+    base = sucessos + quebras
+    return {
+        "execucoes": len(grupos),
+        "sucessos": sucessos,
+        "quebras": quebras,
+        "cancelados": cancelados,
+        "reexecucoes": sum(g["tentativa_atual"] > 1 for g in grupos),
+        "sem_dado_1a_tentativa": len(grupos) - len(primeiras),
+        "taxa_%": round(sucessos / base * 100, 1) if base else None,
+    }
+
+
 def resumir(repo_dir: Path) -> dict | None:
     captura = ultima_captura(repo_dir)
     if captura is None:
         return None
 
-    coleta, arquivo = captura
+    timestamp, arquivo = captura
+    coleta = timestamp.strftime("%m-%d-%Y-%H-%M-%S")
     runs = carregar_runs(arquivo)
+    grupos = _agrupar_runs(runs)
 
-    primeira = [r for r in runs if int(r.get("run_attempt") or 1) == 1]
-    reexec = [r for r in runs if int(r.get("run_attempt") or 1) > 1]
-
-    sucesso = sum(r.get("conclusion") == "success" for r in primeira)
-    falha = sum(r.get("conclusion") == "failure" for r in primeira)
-    cancelado = sum(r.get("conclusion") == "cancelled" for r in primeira)
-    base = sucesso + falha
-
-    # --- INÍCIO DA NOVA SEÇÃO (SEGREGAÇÃO POR PAPEL E BRANCH) ---
-    
     def papel(r):
         nome = (r.get("name") or "").strip()
         if nome.startswith("CI -"):
@@ -75,35 +118,33 @@ def resumir(repo_dir: Path) -> dict | None:
             return "Export"
         return "Outros"
 
+    def grupos_com(predicado):
+        return [g for g in grupos if predicado(g["atual"])]
+
     def na_main(r):
-        # Agora captura push na main e o workflow_run (que roda após a CI terminar)
         return r.get("head_branch") == "main" and r.get("event") in ("push", "workflow_run")
 
     def cd_manual(r):
-        # Captura o CD que foi disparado manualmente (botão "Run workflow" no GitHub)
         return papel(r) == "CD" and r.get("event") == "workflow_dispatch"
 
-    def taxa(lista):
-        s = sum(r.get("conclusion") == "success" for r in lista)
-        f = sum(r.get("conclusion") == "failure" for r in lista)
-        return {
-            "execucoes": len(lista),
-            "sucessos": s,
-            "quebras": f,
-            "taxa_%": round(s / (s + f) * 100, 1) if (s + f) else None,
-        }
+    ci_main = _resumir_grupos(grupos_com(lambda r: papel(r) == "CI" and na_main(r)))
+    cd_main = _resumir_grupos(grupos_com(lambda r: papel(r) == "CD" and na_main(r)))
+    cd_man = _resumir_grupos(grupos_com(cd_manual))
+    pr = _resumir_grupos(grupos_com(lambda r: r.get("event") == "pull_request"))
 
-    ci_main = taxa([r for r in primeira if papel(r) == "CI" and na_main(r)])
-    cd_main = taxa([r for r in primeira if papel(r) == "CD" and na_main(r)])
-    cd_man = taxa([r for r in primeira if cd_manual(r)])
-    pr = taxa([r for r in primeira if r.get("event") == "pull_request"])
+    por_workflow: dict[str, list[dict]] = {}
+    for grupo in grupos:
+        workflow = (grupo["atual"].get("name") or "").strip() or "Workflow sem nome"
+        por_workflow.setdefault(workflow, []).append(grupo)
+    detalhe_workflows = [
+        {"workflow": workflow, **_resumir_grupos(workflow_grupos)}
+        for workflow, workflow_grupos in sorted(por_workflow.items())
+    ]
 
-    # Detalhamento por evento
     por_evento = {}
-    for r in primeira:
+    for grupo in grupos:
+        r = grupo["atual"]
         ev = r.get("event") or "desconhecido"
-        concl = r.get("conclusion")
-
         if ev == "push":
             ref = r.get("head_branch") or r.get("ref") or ""
             branch = ref.replace("refs/heads/", "") if ref else "desconhecido"
@@ -111,47 +152,41 @@ def resumir(repo_dir: Path) -> dict | None:
         else:
             chave = ev
 
-        por_evento.setdefault(chave, {"execucoes": 0, "sucessos": 0, "quebras": 0, "taxa_sucesso_%": None})
+        por_evento.setdefault(chave, []).append(grupo)
+    detalhe_eventos = [
+        {"evento": evento, **_resumir_grupos(evento_grupos)}
+        for evento, evento_grupos in sorted(por_evento.items())
+    ]
 
-        por_evento[chave]["execucoes"] += 1
-        if concl == "success":
-            por_evento[chave]["sucessos"] += 1
-        elif concl == "failure":
-            por_evento[chave]["quebras"] += 1
-
-        ev_base = por_evento[chave]["sucessos"] + por_evento[chave]["quebras"]
-        if ev_base > 0:
-            por_evento[chave]["taxa_sucesso_%"] = round((por_evento[chave]["sucessos"] / ev_base) * 100, 1)
-
-    # --- FIM DA NOVA SEÇÃO ---
-
+    total = _resumir_grupos(grupos)
     return {
         "repositorio": nome_repo(repo_dir),
         "coleta": coleta,
-        "execucoes": len(primeira),
-        "sucessos": sucesso,
-        "quebras": falha,
-        "cancelados": cancelado,
-        "reexecucoes": len(reexec),
-        "taxa_sucesso_%": round(sucesso / base * 100, 1) if base else None,
-
-        # Novas chaves de detalhamento
+        **total,
+        "taxa_sucesso_%": total["taxa_%"],
         "ci_main_execucoes": ci_main["execucoes"],
         "ci_main_quebras": ci_main["quebras"],
         "ci_main_taxa_%": ci_main["taxa_%"],
+        "ci_main_sem_1a_tentativa": ci_main["sem_dado_1a_tentativa"],
         "cd_main_execucoes": cd_main["execucoes"],
         "cd_main_quebras": cd_main["quebras"],
         "cd_main_taxa_%": cd_main["taxa_%"],
+        "cd_main_sem_1a_tentativa": cd_main["sem_dado_1a_tentativa"],
         "cd_manual_execucoes": cd_man["execucoes"],
+        "cd_manual_sem_1a_tentativa": cd_man["sem_dado_1a_tentativa"],
         "cd_manual_taxa_%": cd_man["taxa_%"],
         "pr_execucoes": pr["execucoes"],
         "pr_quebras": pr["quebras"],
+        "pr_sem_1a_tentativa": pr["sem_dado_1a_tentativa"],
         "pr_taxa_%": pr["taxa_%"],
-
-        "detalhe_eventos": por_evento
+        "detalhe_workflows": detalhe_workflows,
+        "detalhe_eventos": detalhe_eventos,
     }
 
+
 def tabela() -> pd.DataFrame:
+    if not PASTA.exists():
+        return pd.DataFrame()
     linhas = [r for r in (resumir(d) for d in sorted(PASTA.iterdir()) if d.is_dir()) if r]
     return pd.DataFrame(linhas)
 
