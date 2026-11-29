@@ -264,19 +264,7 @@ else:
 # ---------------------------------------------------------------- Defeitos e mudanças (E1)
 
 st.header("Defeitos e mudanças (E1)")
-issues_faltantes = defeitos.capturas_issues_faltantes()
-if issues_faltantes:
-    st.info(
-        "Indisponível: faltam capturas GitHub_API-Issues dos repositórios "
-        f"{', '.join(issues_faltantes)}. Capturas cujo nome identifica o repositório Doc "
-        "não são usadas como fonte dos quatro repositórios de código. A consulta paginada "
-        "de 28/11 não encontrou issues reais (excluídos PRs); isso não prova ausência de defeitos."
-    )
-else:
-    st.info(
-        "Indisponível: as capturas existentes ainda não fornecem, em conjunto, "
-        "release atribuída e evidência de PR vinculado/mergeado para calcular identificados × corrigidos."
-    )
+st.info("E1 oficial: issues desabilitadas nos repositórios de código; a classificação por PR é o proxy (ver tabela de estado).")
 st.caption(
     "A métrica exigida é issue identificada × corrigida e mudança identificada × implementada, "
     "por release. A classificação manual de PRs abaixo é somente uma análise auxiliar e não "
@@ -327,13 +315,13 @@ st.subheader("Métricas SonarCloud")
 meta_cobertura_r3 = metas_json.get("releases", {}).get("R3", {}).get("meta_cobertura")
 sonar = painel.sonar_metricas(meta_cobertura_r3)
 if sonar.empty:
-    st.info("Indisponível: nenhuma captura SonarCloud compatível encontrada.")
+    st.caption("Indisponível: nenhuma captura SonarCloud compatível encontrada.")
 else:
     st.dataframe(sonar, hide_index=True, width="stretch")
     contribuicoes = sonar[sonar["status"].isin(["Meta atingida", "Abaixo da meta"])]
     st.subheader("Fatores comparáveis com meta definida")
     if contribuicoes.empty:
-        st.info("Indisponível: nenhuma métrica possui simultaneamente valor e meta definida.")
+        st.caption("Indisponível: nenhuma métrica possui simultaneamente valor e meta definida.")
     else:
         st.dataframe(
             contribuicoes[["repositorio", "metrica", "valor", "meta", "contribuicao"]],
@@ -361,13 +349,9 @@ else:
     )
     st.dataframe(pd.DataFrame(quiz["tipos"]), hide_index=True, width="stretch")
 
-    st.info("Indisponível para BFF: 6 testes do proxy ChatbotOSCE vermelhos na main; cobertura não registrada até a suíte passar.")
+    st.caption("Indisponível para BFF: 6 testes do proxy ChatbotOSCE vermelhos na main; cobertura não registrada até a suíte passar.")
 
-st.subheader("Cobertura por nível de teste")
-st.info(
-    "Indisponível: integração, GUI e sistema como cobertura. O repositório não tem relatório de cobertura por nível. "
-    "O resultado de teste de sistema aparece abaixo, separado."
-)
+st.caption("Cobertura por nível de teste: sem relatório por nível no repositório (ver tabela de estado).")
 
 st.subheader("Resultado de teste de sistema (não é cobertura)")
 sis = painel.sistema_resultados()
@@ -387,7 +371,7 @@ st.caption(
 st.dataframe(painel.qrapids(), hide_index=True, width="stretch")
 
 st.subheader("Não cobertos")
-st.info(
+st.caption(
     "Confiabilidade e manutenibilidade como rating: a captura não traz reliability_rating nem sqale_rating. "
     "Desempenho e usabilidade: sem métrica no SonarCloud."
 )

@@ -113,3 +113,11 @@ Datas em ISO 8601. Em `horas.csv`, semana é a segunda-feira em AAAA-MM-DD, e va
 - Totais: 7 PRs, 0 abertos, 0 fechados sem merge, 7 mergeados, 7 com revisão.
 - Janela: diferente da janela de 27/11 dos outros quatro repositórios. Registrada aqui para que a tabela de PRs não misture janelas sem aviso.
 - Efeito: com o ChatbotOSCE, o total de PRs de código passa a 124 e com revisão a 90.
+
+## Verificações de cálculo (29/11/2026)
+
+- **V1 (EVM × planilha):** R3, sprint S15. Planilha salva em `docs/assets/plano-de-custos-anatoquizup.xlsx`, aba AgileEVM. Painel e planilha batem: SPI 0,97; AC R$ 9.483,69 (376,5 h × R$ 25,19); CPI 6,05. R1 e R2 não têm export de pontos, por isso não há comparação.
+- **V2 (runs × API GitHub):** conferido em 29/11/2026. BFF 142, Quiz-Service 265, Usuario-Service 69, ChatbotOSCE 23 batem com a captura. Web: captura 440, API 441. A diferença é de um run criado depois da captura de 27/11; não foi forçada a igualdade.
+- **V3 (PRs × leitor):** Web 52, BFF 20, Quiz-Service 35, Usuario-Service 10 batem com `ler_prs`. ChatbotOSCE: 7 PRs (captura de 28/11).
+- **V4 (índice composto):** indisponível: não há pesos nem limiares aprovados pelo time. Não se calcula índice.
+- **V5 (aceites × comentário de origem):** pendente do Brenno (ação do grupo).

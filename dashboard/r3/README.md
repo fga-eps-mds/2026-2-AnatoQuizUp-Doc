@@ -42,3 +42,13 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 ## Contratos
 
 Os formatos de dados ficam em `dashboard/r3/CONTRATOS.md`. Este README registra as decisões, o contrato registra os formatos.
+
+## Verificações
+
+- V1 (EVM × planilha): confere (SPI 0,97; AC R$ 9.483,69; CPI 6,05).
+- V2 (runs × API): confere, com diferença explicada no Web (440 na captura, 441 na API).
+- V3 (PRs × leitor): confere.
+- V4 (índice composto): indisponível por falta de pesos aprovados.
+- V5 (aceites): pendente do grupo.
+
+Detalhes em `CONTRATOS.md`, seção "Verificações de cálculo".
