@@ -38,8 +38,6 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 - Confirmação de que `mockAuthService` rodava em produção (PR 29 do Web).
 - Confirmação de que a mudança do fundo do avatar é correção, não funcionalidade nova (PR 53 do Web).
 - Captura de cobertura para BFF, Usuario-Service e Web na janela da R3.
-- Horas reais por integrante (para AC e CPI do EVM).
-- Commit das capturas de Runs de CI/CD, com a janela de 27/11 registrada.
 
 ## Contratos
 
