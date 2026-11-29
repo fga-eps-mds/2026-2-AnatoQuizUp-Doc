@@ -31,7 +31,7 @@ def mostrar_evm(horas):
             "**EVM** — gestão do valor agregado. **BAC** — orçamento total. "
             "**PPC** — percentual planejado. **APC** — percentual concluído. "
             "**PV** — valor planejado. **EV** — valor agregado pelo trabalho concluído. "
-            "**AC** - custo realizado aproximado (horas estimadas retrospectivamente × R$ 25,19). "
+            "**AC** - custo realizado: R3 pelas horas informadas na aba Horas (× R$ 25,19); R1 e R2 por estimativa retrospectiva (estimativas-horas.json). "
             "**SPI** — índice de desempenho de prazo (EV/PV). "
             "**CPI** - índice aproximado de desempenho de custo (EV/AC). "
             "**SV** - desvio de prazo em valor (EV - PV). **CV** - desvio aproximado de custo (EV - AC)."
@@ -110,7 +110,7 @@ def mostrar_evm(horas):
     st.dataframe(dados.round(2).astype("string").fillna("Indisponível"), width="stretch")
     st.caption(
         "O cálculo de R2 e R3 é uma estimativa para o recorte identificado, com itens de peso igual. "
-        "AC, CPI e CV usam uma estimativa retrospectiva aproximada de horas e não apontamentos exatos."
+        "R3: AC usa as horas informadas na aba Horas da planilha (apontamento aproximado, sem registro diário). R1 e R2: horas estimadas, conforme estimativas-horas.json."
     )
     with st.expander("Issues e cortes usados no cálculo"):
         for nome, escopo in escopos.items():
@@ -122,7 +122,7 @@ def mostrar_evm(horas):
     with st.expander("Estimativa retrospectiva de esforço e custo"):
         st.caption(
             "R1: 11 integrantes × 7 h semanais. R2: 10 integrantes × 7 h semanais. "
-            "R3: 10 integrantes × 12 h semanais. Leonardo participou somente da R1. "
+            "R3: horas informadas na aba Horas (não estimadas). Leonardo participou somente da R1. "
             "Os valores são aproximados e foram reconstruídos retrospectivamente; não são apontamentos exatos. "
             "Custo aproximado usa R$ 25,19 por hora."
         )
