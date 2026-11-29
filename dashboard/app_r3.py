@@ -276,6 +276,8 @@ st.caption(
     "substitui essa fonte."
 )
 
+st.caption("Reteste: pendente. Nenhum reteste de defeito está registrado em docs/qualidade/resultados-testes.md para as issues de PR.")
+
 resumo_defeitos = defeitos.resumo()
 st.subheader("Revisão auxiliar de PRs (proxy; não é a métrica E1)")
 if resumo_defeitos.empty:
@@ -394,5 +396,15 @@ from dashboard.r3.canvas import linha_r3_escopo, linha_r3_custo, linha_qualidade
 st.header("Canvas Analytics")
 aceites_df = pd.read_csv(RAIZ / "dashboard" / "config" / "aceites.csv")
 canvas_r3 = {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade()}
-st.dataframe(pd.DataFrame([canvas_r3]), hide_index=True, width="stretch")
+
+from dashboard.r3.canvas import linha_release_sem_dado
+linhas_canvas = [
+    linha_release_sem_dado("R1"),
+    linha_release_sem_dado("R2"),
+    {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade(), "Release": "R3"},
+]
+
+st.dataframe(pd.DataFrame(linhas_canvas).astype("string").fillna("indisponível"), hide_index=True, width="stretch")
+
+
 st.caption("R1 e R2 sem dado de escopo e custo no mesmo formato; ver as seções de origem. R3 lida das funções de origem, sem recálculo.")

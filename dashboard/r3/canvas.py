@@ -44,3 +44,19 @@ def linha_qualidade():
         "Commit": cobertura["commit"],
         "Data da execução": "28/11/2026, 14h17",
     }
+
+def linha_release_sem_dado(release):
+    orcamento = json.loads((CONFIG.parent / "config" / "metas.json").read_text(encoding="utf-8"))["releases"][release].get("orcamento")
+    motivo = "indisponível: sem escopo e custo no formato do export AgileEVM"
+    return {
+        "Release": release,
+        "US planejadas": motivo,
+        "US aprovadas": motivo,
+        "US implementadas": motivo,
+        "PV (R$)": motivo,
+        "EV (R$)": motivo,
+        "AC (R$)": motivo,
+        "SPI": motivo,
+        "CPI": motivo,
+        "BAC (R$)": orcamento,
+    }
