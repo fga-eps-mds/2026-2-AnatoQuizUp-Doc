@@ -18,6 +18,13 @@ import streamlit as st
 from dashboard.r3.ci import ler_ci, ler_prs
 from dashboard.r3.qualidade import defeitos
 
+from dashboard.r3.lacunas import LACUNAS
+
+st.header("Estado dos indicadores")
+st.dataframe(
+    pd.DataFrame(LACUNAS, columns=["Indicador", "Motivo", "Estado"]),
+    hide_index=True, width="stretch",
+)
 
 @st.cache_data(show_spinner=False)
 def carregar_ci(assinatura: tuple[tuple[str, int, int], ...]) -> pd.DataFrame:
@@ -354,7 +361,7 @@ else:
     )
     st.dataframe(pd.DataFrame(quiz["tipos"]), hide_index=True, width="stretch")
 
-for repo in ["BFF", "ChatbotOSCE", "Usuario-Service", "Web"]:
+for repo in ["BFF", "ChatbotOSCE", "Usuario-Service"]:
     st.info(f"Indisponível para {repo}: sem relatório de cobertura Jest na janela da R3.")
 
 st.subheader("Cobertura por nível de teste")
