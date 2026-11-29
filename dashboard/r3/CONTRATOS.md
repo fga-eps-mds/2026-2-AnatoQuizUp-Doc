@@ -8,13 +8,13 @@ Contratos em dashboard/config, conforme o guia da equipe.
 | sequenciador.csv | etapa, item, esforco, valor, issue_vinculada |
 | aceites.csv | historia, release, data_aceite, po, evidencia_link, issue |
 | hipoteses.csv | hipotese, metrica, limiar, data_definicao, fonte, versao_avaliada, periodo, amostra, resultado |
-| releases.csv | repo, tag, tipo, data, escopo, deploy_homologacao |
+| releases.csv | repo, tag, tipo, data, commit, escopo, deploy_homologacao, observacao |
 | riscos.json | id, risco, categoria, probabilidade, impacto, situacao, ocorrencia, resposta, efeito e evidencia |
 | pessoas.csv | squad, integrante, papel, capacidade_prevista, capacidade_realizada, periodo |
 | decisoes.csv | id, data_registro, area, titulo, causa, analise, decisao, resultado, evidencia, status |
 | revisao-decisoes-r2.csv | id, proposta_r2, evidencia_de_adocao, resultado_verificado, avaliacao, contabilizada_na_g1 |
-| horas.csv | integrante, semana, horas |
-| evm-agil.csv | resultados acumulados do AgileEVM por release e sprint |
+| horas.csv | integrante, semana (segunda-feira, AAAA-MM-DD), horas (vazio quando não há registro) |
+| evm-agil.csv | export do AgileEVM por release e sprint; não é fonte de horas |
 | estimativas-horas.json | data_definicao, natureza, custo_hora e premissas por release |
 | evm-escopo.json | recorte de US por release, implementadas, datas de fechamento e corte da coleta |
 | qrapids.csv | metrica, medida, fator, aspecto, caracteristica, subcaracteristica |
@@ -24,16 +24,17 @@ Contratos em dashboard/config, conforme o guia da equipe.
 | Data | Mudanca | Motivo |
 | --- | --- | --- |
 | 28/11/2026 | Nova coleta resumida de Actions e PRs para os cinco repositórios de código. | Corrigir a seleção indevida das capturas antigas e registrar os totais atuais sem editar os arquivos automáticos históricos. Os resumos guardam fonte, data e contagens verificadas diretamente no GitHub. |
-| 28/11/2026 | Inclusão de `estimativas-horas.json`. | Registrar as premissas da reconstrução retrospectiva. As horas aproximadas alimentam AC, CPI e CV, que são identificados no painel como estimativas, não medições exatas. |
-| 28/11/2026 | Datas e BACs de R1, R2 e R3 consolidados em `metas.json`. | Eliminar a divergencia entre os contratos e usar a versao 2.1 do plano de custos como fonte unica do EVM. |
+| 28/11/2026 | Inclusão de `estimativas-horas.json`. | Registrar as premissas da reconstrução retrospectiva de R1 e R2 (7 h por integrante/semana) e de R3 (12 h). Esses valores alimentam apenas estimativas de AC, CPI e CV, sinalizadas como estimativas. |
+| 28/11/2026 | Datas e BACs de R1, R2 e R3 consolidados em `metas.json`. | Eliminar a divergência entre os contratos e usar a versão 2.1 do plano de custos como fonte única do EVM. |
 | 28/11/2026 | Riscos RN01-RN09 atualizados com situação, ocorrência, resposta, efeito e evidência. | Diferenciar risco previsto de ocorrência confirmada e permitir análise do tratamento aplicado. |
-| 28/11/2026 | `pessoas.csv` e `horas.csv` preenchidos por release. | Consolidar squads e capacidade; os valores realizados são uma estimativa retrospectiva aproximada, pois não houve apontamento exato de horas. |
+| 28/11/2026 | `pessoas.csv` preenchido por release. A capacidade realizada é estimativa retrospectiva aproximada. | Consolidar squads e capacidade. Não houve apontamento exato de horas por integrante antes da R3. |
+| 28/11/2026 | `horas.csv` regenerado a partir da aba `Horas` da planilha, com `semana` convertida para segunda-feira. O export do AgileEVM foi preservado em `evm-agil.csv`. | O guia define `horas.csv` como `integrante, semana, horas`. Os valores vêm de apontamentos informados pelos integrantes, não de estimativa. |
 | 28/11/2026 | Inclusão de `decisoes.csv`. | Atender à G1 com cinco decisões rastreáveis no formato causa, análise, decisão e resultado. |
 | 28/11/2026 | Inclusão de `revisao-decisoes-r2.csv`. | Revisar as três propostas da R2 sem contabilizá-las antes de comprovar adoção e resultado, conforme o guia. |
-| 28/11/2026 | Acréscimo do campo `issue` em `aceites.csv`. | Permitir rastreabilidade e cruzamento automático entre a aprovação e a US planejada. |
-| 28/11/2026 | Acréscimo do campo `observacao` em `releases.csv`. | Explicar lacunas ou particularidades dos registros de deploy, conforme a regra A4 do guia. |
+| 28/11/2026 | Acréscimo do campo `issue` em `aceites.csv`. | Permitir rastreabilidade entre a aprovação e a US planejada. |
+| 28/11/2026 | Acréscimo dos campos `commit` e `observacao` em `releases.csv`. | Registrar o commit de cada tag e explicar lacunas de deploy, conforme a regra A4 do guia. |
 
-Datas em ISO 8601. Em horas.csv, semana é a segunda-feira em AAAA-MM-DD. Os valores de horas foram reconstruídos aproximadamente: 7 h por integrante/semana na R1 e R2 e 12 h na R3; Leonardo participou somente da R1. Em sequenciador.csv, issue_vinculada contém URLs completas de issues do GitHub separadas por ponto e vírgula. Em aceites.csv, cada linha registra uma issue aprovada pelos POs, com a URL do GitHub em issue e a referência de aprovação em evidencia_link. Data e release ficam vazias quando desconhecidas.
+Datas em ISO 8601. Em `horas.csv`, semana é a segunda-feira em AAAA-MM-DD, e valor vazio significa ausência de registro, não zero. A equipe considerada é de 10 integrantes, conforme a aba `Horas`. As premissas aproximadas de R1 e R2 ficam em `estimativas-horas.json`, não em `horas.csv`. Em `sequenciador.csv`, `issue_vinculada` contém URLs completas de issues do GitHub separadas por ponto e vírgula. Em `aceites.csv`, cada linha registra uma issue aprovada pelos POs, com a URL do GitHub em `issue` e a referência de aprovação em `evidencia_link`. Data e release ficam vazias quando desconhecidas.
 
 ## qrapids.csv (E3)
 
