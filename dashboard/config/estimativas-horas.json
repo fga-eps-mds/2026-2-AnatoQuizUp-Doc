@@ -1,0 +1,24 @@
+{
+  "data_definicao": "2026-11-28",
+  "natureza": "estimativa_retrospectiva_aproximada_usada_como_horas_realizadas",
+  "custo_hora": 25.19,
+  "fonte_custo_hora": "docs/produto/plano-de-custos.md, versao 2.1",
+  "premissas": {
+    "R1": {
+      "integrantes": 11,
+      "horas_semanais_por_integrante": 7,
+      "fonte": "estimativa retrospectiva aproximada informada por Brenno; Leonardo participou apenas da R1"
+    },
+    "R2": {
+      "integrantes": 10,
+      "horas_semanais_por_integrante": 7,
+      "fonte": "estimativa retrospectiva aproximada informada por Brenno; equipe sem Leonardo"
+    },
+    "R3": {
+      "integrantes": 10,
+      "horas_semanais_por_integrante": 12,
+      "fonte": "estimativa retrospectiva aproximada informada por Brenno; equipe sem Leonardo"
+    }
+  },
+  "observacao": "Os valores de horas.csv nao sao apontamentos exatos por integrante. Foram reconstruidos em 28/11/2026 com a media aproximada de 7 h semanais na R1/R2 e 12 h semanais na R3."
+}
