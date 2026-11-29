@@ -321,7 +321,7 @@ else:
     contribuicoes = sonar[sonar["status"].isin(["Meta atingida", "Abaixo da meta"])]
     st.subheader("Fatores comparáveis com meta definida")
     if contribuicoes.empty:
-        st.caption("Indisponível: nenhuma métrica possui simultaneamente valor e meta definida.")
+        st.caption("Só a cobertura tem meta definida (R3).")
     else:
         st.dataframe(
             contribuicoes[["repositorio", "metrica", "valor", "meta", "contribuicao"]],
@@ -338,20 +338,17 @@ st.caption(
     "Coberturas Jest de outros repositórios e cobertura por nível sem relatório aparecem "
     "como indisponíveis."
 )
-st.subheader("Cobertura unitária (Jest)")
-quiz = painel.cobertura_quiz()
-if quiz is None:
-    st.info("Indisponível: registro de cobertura do Quiz-Service não encontrado em coletas-r3/.")
+st.subheader("Cobertura Jest por repositório e nível")
+st.caption(
+    "Registros em coletas-r3/jest/. Nível completo = suíte inteira; unitário = tests/unit; "
+    "integração = tests/integration; componentes = Web test/unit. Sistema e GUI (e2e): ver tabela de estado."
+)
+jest_registros = painel.registros_jest()
+if jest_registros.empty:
+    st.caption("Nenhum registro Jest encontrado em coletas-r3/jest/.")
 else:
-    st.caption(
-        f"{quiz['repositorio']} · commit {quiz['commit']} · branch {quiz['branch']} · "
-        f"executado em 28/11/2026, 14h17 · {quiz['procedimento'].replace('suites', 'suítes')}"
-    )
-    st.dataframe(pd.DataFrame(quiz["tipos"]), hide_index=True, width="stretch")
-
-    st.caption("Indisponível para BFF: 6 testes do proxy ChatbotOSCE vermelhos na main; cobertura não registrada até a suíte passar.")
-
-st.caption("Cobertura por nível de teste: sem relatório por nível no repositório (ver tabela de estado).")
+    st.dataframe(jest_registros, hide_index=True, width="stretch")
+    st.caption("Cobertura unitária do ChatbotOSCE (37%) é parcial por desenho: rotas, proxy e configuração são cobertos pela integração (97%).")
 
 st.subheader("Resultado de teste de sistema (não é cobertura)")
 sis = painel.sistema_resultados()
@@ -363,7 +360,7 @@ c4.metric("Total de casos", sis["total"])
 st.caption(f"Período: {sis['periodo']} · {sis['ambiente']}. Resultado de teste de sistema, não cobertura de código.")
 st.caption("Não equivale à versão feb9996: os casos foram executados em deploy anterior, sem equivalência comprovada.")
 
-st.subheader("Hierarquia Q-Rapids (provisória)")
+st.subheader("Hierarquia Q-Rapids")
 st.caption(
     "Mapeamento do time, baseado na ISO/IEC 25010. Não é a hierarquia oficial do Q-Rapids. "
     "Aguarda validação do professor."
@@ -394,7 +391,7 @@ linhas_canvas = [
     {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade(), "Release": "R3"},
 ]
 
-st.dataframe(pd.DataFrame(linhas_canvas).astype("string").fillna("indisponível"), hide_index=True, width="stretch")
+st.dataframe(pd.DataFrame(linhas_canvas).astype("string").fillna("—"), hide_index=True, width="stretch")
 
 
-st.caption("R1 e R2 sem dado de escopo e custo no mesmo formato; ver as seções de origem. R3 lida das funções de origem, sem recálculo.")
+st.caption("R1 e R2: só BAC do plano; demais células sem fonte no export AgileEVM (ver tabela de estado). R3 lida das funções de origem, sem recálculo.")

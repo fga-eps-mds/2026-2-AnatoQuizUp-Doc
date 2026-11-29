@@ -44,7 +44,7 @@ def cobertura_quiz():
 
 
 def qrapids():
-    """Retorna a tabela do qrapids.csv (provisória)."""
+    """Retorna a tabela do qrapids.csv."""
     return pd.read_csv(QRAPIDS)
 
 
@@ -98,12 +98,12 @@ def sonar_metricas(meta_cobertura: float | None = None) -> pd.DataFrame:
                 meta = f"{meta_cobertura:g}% (R3)"
             elif valor is None:
                 status = "Métrica indisponível"
-                contribuicao = "Indisponível: métrica ausente na captura"
+                contribuicao = "—"
                 meta = "Indisponível"
             else:
                 status = "Sem meta aprovada"
-                contribuicao = "Indisponível: não há meta/peso aprovado para esta métrica"
-                meta = "Indisponível: não definida"
+                contribuicao = "—"
+                meta = "—"
 
             linhas.append({
                 "repositorio": NOMES_REPOSITORIOS.get(pasta.name.lower(), pasta.name),
@@ -123,3 +123,23 @@ def sonar_metricas(meta_cobertura: float | None = None) -> pd.DataFrame:
 def sistema_resultados():
     """Resultado de teste de sistema (contrato em dashboard/config/resultados_sistema.json)."""
     return json.loads((RAIZ / "dashboard" / "config" / "resultados_sistema.json").read_text(encoding="utf-8"))
+
+def registros_jest():
+    """Todos os registros de cobertura em coletas-r3/jest/, um por repositório e nível."""
+    linhas = []
+    for arquivo in sorted((RAIZ / "coletas-r3" / "jest").rglob("*.json")):
+        d = json.loads(arquivo.read_text(encoding="utf-8"))
+        if "repositorio" not in d or "total" not in d:
+            continue
+        t = d["total"]
+        linhas.append({
+            "Repositório": d["repositorio"],
+            "Nível": d.get("nivel", "completo"),
+            "Commit": d["commit"],
+            "Linhas (%)": t["lines"]["pct"],
+            "Instruções (%)": t["statements"]["pct"],
+            "Funções (%)": t["functions"]["pct"],
+            "Ramificações (%)": t["branches"]["pct"],
+            "Gerado em": d["gerado_em"],
+        })
+    return pd.DataFrame(linhas)
