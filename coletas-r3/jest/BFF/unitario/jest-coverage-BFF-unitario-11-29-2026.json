@@ -1,0 +1,40 @@
+{
+  "repositorio": "BFF",
+  "nivel": "unitario",
+  "branch": "main",
+  "commit": "58ac05d",
+  "gerado_em": "2026-11-29T14:30:28-03:00",
+  "procedimento": "npx jest tests/unit --coverage; 14 suites e 94 testes passando; Node 24.22.3",
+  "total": {
+    "lines": {
+      "total": 625,
+      "covered": 579,
+      "skipped": 0,
+      "pct": 92.64
+    },
+    "statements": {
+      "total": 644,
+      "covered": 597,
+      "skipped": 0,
+      "pct": 92.7
+    },
+    "functions": {
+      "total": 94,
+      "covered": 78,
+      "skipped": 0,
+      "pct": 82.97
+    },
+    "branches": {
+      "total": 201,
+      "covered": 168,
+      "skipped": 0,
+      "pct": 83.58
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

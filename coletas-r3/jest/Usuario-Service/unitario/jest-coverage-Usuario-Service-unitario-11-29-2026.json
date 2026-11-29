@@ -1,0 +1,40 @@
+{
+  "repositorio": "Usuario-Service",
+  "nivel": "unitario",
+  "branch": "main",
+  "commit": "5b4966d",
+  "gerado_em": "2026-11-29T14:37:30-03:00",
+  "procedimento": "npx jest tests/unit; 44 suites e 434 testes passando",
+  "total": {
+    "lines": {
+      "total": 719,
+      "covered": 707,
+      "skipped": 0,
+      "pct": 98.33
+    },
+    "statements": {
+      "total": 723,
+      "covered": 710,
+      "skipped": 0,
+      "pct": 98.2
+    },
+    "functions": {
+      "total": 205,
+      "covered": 200,
+      "skipped": 0,
+      "pct": 97.56
+    },
+    "branches": {
+      "total": 387,
+      "covered": 368,
+      "skipped": 0,
+      "pct": 95.09
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "repositorio": "Web",
+  "nivel": "componentes",
+  "branch": "main",
+  "commit": "c1ba8d5",
+  "gerado_em": "2026-11-29T14:38:38-03:00",
+  "procedimento": "npx jest test/unit; 131 suites e 1040 testes passando (componentes de interface, não e2e)",
+  "total": {
+    "lines": {
+      "total": 6466,
+      "covered": 6026,
+      "skipped": 0,
+      "pct": 93.19
+    },
+    "statements": {
+      "total": 7375,
+      "covered": 6784,
+      "skipped": 0,
+      "pct": 91.98
+    },
+    "functions": {
+      "total": 1767,
+      "covered": 1580,
+      "skipped": 0,
+      "pct": 89.41
+    },
+    "branches": {
+      "total": 4575,
+      "covered": 3804,
+      "skipped": 0,
+      "pct": 83.14
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

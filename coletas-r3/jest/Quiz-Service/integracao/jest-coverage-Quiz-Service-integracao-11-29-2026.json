@@ -1,0 +1,40 @@
+{
+  "repositorio": "Quiz-Service",
+  "nivel": "integracao",
+  "branch": "main",
+  "commit": "feb9996",
+  "gerado_em": "2026-11-29T14:45:42-03:00",
+  "procedimento": "npx jest tests/integration --runInBand; banco anatoquizup_quiz_test recriado e migrado; 16 suites e 99 testes passando",
+  "total": {
+    "lines": {
+      "total": 2382,
+      "covered": 1566,
+      "skipped": 0,
+      "pct": 65.74
+    },
+    "statements": {
+      "total": 2486,
+      "covered": 1622,
+      "skipped": 0,
+      "pct": 65.24
+    },
+    "functions": {
+      "total": 598,
+      "covered": 416,
+      "skipped": 0,
+      "pct": 69.56
+    },
+    "branches": {
+      "total": 1180,
+      "covered": 575,
+      "skipped": 0,
+      "pct": 48.72
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}
