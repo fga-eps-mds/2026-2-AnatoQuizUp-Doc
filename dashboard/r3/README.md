@@ -27,7 +27,7 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 - **Resultado de sistema:** 9 aprovados, 2 falhas, 2 bloqueados, de 21 a 23/10/2026. Não é cobertura.
 - **Hierarquia Q-Rapids:** provisória. Mapeamento do time, baseado na ISO/IEC 25010. Aguarda validação do professor.
 - **Armazenamento:** saídas do R3 ficam em `coletas-r3/`. `analytics-raw-data/` é só para capturas brutas automáticas, lidas pelo R2 e pelo R3.
-- **Origem do horas.csv (EVM):** gerado a partir da aba AgileEVM da planilha `docs/assets/plano-de-custos-anatoquizup.xlsx` (valores calculados), em 28/11/2026. Planilha no commit c56b4f0; CSV gerado no commit 003dee1. Fonte única: a planilha; o CSV não é editado à mão.
+- **Origem do EVM:** `horas.csv` mantém as horas estimadas por integrante e semana usadas pelo painel. A matriz acumulada por release/sprint está em `evm-agil.csv`, exportada da aba AgileEVM da planilha `docs/assets/plano-de-custos-anatoquizup.xlsx` (valores calculados) em 28/11/2026; a planilha é a fonte única e a matriz não é editada à mão.
 - **Janela de atuação da R3:** S12 a S15 (02/11 a 29/11/2026), conforme a planilha. Antes de S12 não há horas nem pontos registrados. S11 aparece zerado e fica fora do cálculo da R3.
 - **Ressalva do CPI (EVM):** o CPI de S15 é 5,57. O valor é efeito de metodologia: o EV usa o PV calculado com a baseline de 13 pessoas, e o AC usa a equipe efetiva de 10 pessoas. Com menos pessoas no custo real, o CPI sobe. Não é medida de produtividade e não deve ser lido como eficiência do time.
 
