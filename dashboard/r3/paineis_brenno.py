@@ -69,11 +69,33 @@ def mostrar_evm(horas):
             "Horas estimadas": round(horas_estimadas, 2),
             "Custo estimado (R$)": round(horas_estimadas * custo_hora, 2),
         })
-        registro = {
-            "Release": nome, "Corte": corte_release.strftime("%d/%m/%Y"),
-            "US implementadas / US planejadas": f"{concluidos}/{total}" if total else "Indisponível",
-            **calcular(release, corte_release, concluidos, total, valores, custo_hora),
-        }
+        if nome == "R3":
+            exportado = pd.read_csv(CONFIG / "evm-agil.csv")
+            linha = exportado[(exportado["Release"] == "R3") & exportado["SPI"].notna()].iloc[-1]
+            registro = {
+                "Release": nome,
+                "Corte": corte_release.strftime("%d/%m/%Y"),
+                "US implementadas / US planejadas": f"{concluidos}/{total}" if total else "Indisponível",
+                "BAC": release.get("orcamento", "Indisponível"),
+                "PPC": "Indisponível (método do export)",
+                "APC": "Indisponível (método do export)",
+                "PV": float(linha["PV (R$)"]),
+                "EV": float(linha["EV (R$)"]),
+                "AC": float(linha["AC (R$)"]),
+                "SPI": round(float(linha["SPI"]), 2),
+                "CPI": round(float(linha["CPI"]), 2),
+                "SV": float(linha["SV (R$)"]),
+                "CV": float(linha["CV (R$)"]),
+                "Método": "AgileEVM (planilha)",
+            }
+        else:
+            registro = {
+                "Release": nome,
+                "Corte": corte_release.strftime("%d/%m/%Y"),
+                "US implementadas / US planejadas": f"{concluidos}/{total}" if total else "Indisponível",
+                **calcular(release, corte_release, concluidos, total, valores, custo_hora),
+                "Método": "US (método do R2)",
+            }
         totais.append(registro)
     dados = pd.DataFrame(totais).set_index("Release")
     st.caption("US = história de usuário. R2 e R3 usam as US vinculadas abaixo. Na R1, a fração vem do registro histórico de itens do escopo.")
