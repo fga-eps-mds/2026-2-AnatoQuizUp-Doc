@@ -9,7 +9,7 @@ O AnatoQuizUp mantém dois bancos PostgreSQL independentes, cada um sob responsa
 | Auth DB | Usuario-Service | `2026-2-AnatoQuizUp-Usuario-Service/prisma/schema.prisma` |
 | Quiz DB | Quiz-Service | `2026-2-AnatoQuizUp-Quiz-Service/prisma/schema.prisma` |
 
-O **DER** abaixo é uma visão física derivada dos modelos Prisma: mostra entidades, tipos Prisma das chaves primárias e estrangeiras, restrições únicas e relações declaradas no schema. Os demais atributos e seus tipos permanecem no schema de origem; não se trata de um dump de DDL PostgreSQL.
+O **DER** abaixo é uma visão física derivada dos modelos Prisma: mostra entidades, atributos, tipos de campo representados no diagrama, chaves primárias e estrangeiras, restrições únicas e relações declaradas no schema. Não se trata de um dump de DDL PostgreSQL.
 
 O **MER** é conceitual: privilegia entidades e relações do domínio, removendo chaves técnicas e tabelas de junção puramente estruturais. Os dois bancos permanecem separados também nesta visão. `Usuario` no Quiz DB é uma referência externa identificada por `usuarioId`, `alunoId` ou `professorId`; não há chave estrangeira entre os bancos.
 
@@ -39,7 +39,7 @@ O schema do Quiz-Service persiste `CasoOsce` e `ExameCasoOsce`; não contém ent
 
 - `PK` indica chave primária; `FK` indica chave estrangeira declarada com `@relation` no mesmo banco; `UQ` indica campo único.
 - As setas do DER partem da entidade que contém a FK para a entidade referenciada. Uma FK única indica relação 1:1; as demais indicam N:1. Campos opcionais permitem ausência da entidade referenciada.
-- Os tipos exibidos são os tipos escalares Prisma. Campos não chave, índices e detalhes de enumeração devem ser consultados nos schemas de origem.
+- Os tipos de campo e nomes de enumeração exibidos são derivados dos schemas Prisma. Índices, valores dos enums e detalhes específicos do PostgreSQL devem ser consultados nos schemas de origem.
 - Relações entre bancos não são desenhadas como FKs. A consistência desses IDs externos depende da aplicação e dos contratos entre serviços.
 - Os diagramas foram gerados a partir dos schemas Prisma dos repositórios vizinhos. Ao alterar modelos ou relações, atualize os DERs e revise o MER.
 
@@ -53,4 +53,4 @@ O schema do Quiz-Service persiste `CasoOsce` e `ExameCasoOsce`; não contém ent
 
 | Data | Versão | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- |
-| 28/11/2026 | 1.0 | Criação da Visão de Dados — DER e MER| [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) | 
+| 28/11/2026 | 1.0 | Criação da Visão de Dados — DER e MER | [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) |

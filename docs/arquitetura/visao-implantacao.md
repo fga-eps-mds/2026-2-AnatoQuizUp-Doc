@@ -85,4 +85,4 @@ Não publique valores de `.env`, URLs com credenciais, tokens ou segredos. A des
 
 | Data | Versão | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- |
-| 28/11/2026 | 1.0 | Criação da Visão de Implantação e Gerência de Configuração | [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) | 
+| 28/11/2026 | 1.0 | Criação da Visão de Implantação e Gerência de Configuração | [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) |

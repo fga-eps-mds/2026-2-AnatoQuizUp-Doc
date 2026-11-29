@@ -140,4 +140,4 @@ flowchart TB
 
 | Data | Versão | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- |
-| 27/11/2026 | 1.0 | Criação da visão lógica do Quiz-Service, Usuario-Service,  BFF e ChatbotOSCE| [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) | 
+| 27/11/2026 | 1.0 | Criação da visão lógica do Quiz-Service, Usuario-Service, BFF e ChatbotOSCE | [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) |

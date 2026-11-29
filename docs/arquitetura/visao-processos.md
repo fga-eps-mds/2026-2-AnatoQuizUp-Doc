@@ -80,4 +80,4 @@ Histórico de versão no fim, no mesmo padrão de `visao-logica.md`, com autor e
 
 | Data | Versão | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- |
-| 27/11/2026 | 1.0 | Criação da visão de processos| [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) | 
+| 27/11/2026 | 1.0 | Criação da visão de processos | [Carlos Eduardo](https://github.com/dudupaz) | [Letícia Martins](https://github.com/leticiatmartins) |
