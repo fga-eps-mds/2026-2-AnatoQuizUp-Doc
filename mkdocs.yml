@@ -50,6 +50,11 @@ nav:
     - Banco de Dados: arquitetura/banco-de-dados.md
     - Endpoints: arquitetura/endpoints.md
     - Chatbot de Simulação OSCE: arquitetura/chatbot-osce.md
+    - Diagrama de Microsserviços: arquitetura/diagrama-microsservicos.md
+    - Visão Lógica: arquitetura/visao-logica.md
+    - Visão de Processos: arquitetura/visao-processos.md
+    - Visão de Dados (DER e MER): arquitetura/visao-dados.md
+    - Visão de Implantação: arquitetura/visao-implantacao.md
 
   - Gestão:
     - Metodologia: metodologia/metodologia.md
