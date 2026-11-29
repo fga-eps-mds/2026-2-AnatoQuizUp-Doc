@@ -1,0 +1,39 @@
+{
+  "repositorio": "Usuario-Service",
+  "branch": "main",
+  "commit": "5b4966d",
+  "gerado_em": "2026-11-29T10:21:00-03:00",
+  "procedimento": "npm run test:ci (jest --coverage --runInBand); Node 24.22.3; banco anatoquizup_usuario_test recriado, migrate deploy, sem seed; 58 suites e 512 testes passando",
+  "total": {
+    "lines": {
+      "total": 719,
+      "covered": 718,
+      "skipped": 0,
+      "pct": 99.86
+    },
+    "statements": {
+      "total": 723,
+      "covered": 721,
+      "skipped": 0,
+      "pct": 99.72
+    },
+    "functions": {
+      "total": 205,
+      "covered": 204,
+      "skipped": 0,
+      "pct": 99.51
+    },
+    "branches": {
+      "total": 387,
+      "covered": 379,
+      "skipped": 0,
+      "pct": 97.93
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}
