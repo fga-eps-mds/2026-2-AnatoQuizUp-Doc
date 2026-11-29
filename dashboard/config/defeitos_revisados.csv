@@ -1,0 +1,17 @@
+repositorio,pr,data_merge,titulo,categoria,motivo,revisado_por,data_revisao
+Quiz-Service,36,2026-11-27,fix(loja): remove itens legados do avatar com reembolso do ATP,defeito_produto,altera src/modules/loja (regra de itens legados e reembolso); migration e seed sao apoio,Carlos,2026-11-27
+Quiz-Service,12,2026-10-21,fix(ci): restaura seeds compilados e valida artefatos do Quiz,devops,sem alteracao em src/,Carlos,2026-11-27
+Quiz-Service,11,2026-10-16,fix(sonar): configura relatorios de testes e coleta de metricas,devops,sem alteracao em src/,Carlos,2026-11-27
+Quiz-Service,9,2026-09-28,fix(homolog): limpa usos antes do reset da loja,devops,sem alteracao em src/; homologacao,Carlos,2026-11-27
+Quiz-Service,8,2026-09-28,fix(ci): atualiza chave do SonarCloud e repositorio de Doc,devops,sem alteracao em src/,Carlos,2026-11-27
+Web,42,2026-11-23,fix(avatar): valida dados antes de persistir no navegador,defeito_produto,altera src/ (validacao antes de persistir),Carlos,2026-11-27
+Web,53,2026-11-27,fix(avatar): remove itens legados e mostra o fundo atras do avatar,pendente_confirmacao,altera 13 arquivos em src/; confirmar se a mudanca do fundo corrige defeito ou adiciona funcionalidade,Carlos,2026-11-27
+Web,13,2026-10-15,Fix/sonar metrics,devops,sem alteracao em src/,Carlos,2026-11-27
+Web,29,2026-10-27,fix: remove senha fixa do mock de autenticacao,pendente_confirmacao,altera mockAuthService.ts; confirmar com a equipe se o mock rodava em producao,Carlos,2026-11-27
+Web,16,2026-10-21,fix(avatar): unifica exibicao da aparencia salva do aluno,defeito_produto,altera 17 arquivos em src/ (exibicao da aparencia),Carlos,2026-11-27
+Web,8,2026-09-28,fix(avatar): abre personalizacao pela canetinha,defeito_produto,altera src/ (fluxo de personalizacao),Carlos,2026-11-27
+Web,9,2026-09-28,fix(ci): atualiza chave do SonarCloud e repositorio de Doc,devops,sem alteracao em src/,Carlos,2026-11-27
+BFF,12,2026-10-23,fix(deps): corrige vulnerabilidades do follow-redirects,devops,dependencia; sem alteracao em src/,Carlos,2026-11-27
+BFF,5,2026-10-15,fix: configura relatorios de testes no Sonar e coleta de metricas,melhoria_produto,adiciona rate limit em src/config/app.ts e env.ts (protecao da API); teste de integracao incluido,Carlos,2026-11-27
+Usuario-Service,5,2026-10-21,fix(avatar): persiste aparencia completa por aluno,defeito_produto,obterMeuAvatar retornava valor fixo; agora busca e persiste aparencia do usuario,Carlos,2026-11-27
+Usuario-Service,4,2026-10-21,fix(sonar): configura testes CI e coleta de metricas,melhoria_produto,adiciona limite de tentativas de login em sessao.routes.ts (protecao contra forca bruta),Carlos,2026-11-27

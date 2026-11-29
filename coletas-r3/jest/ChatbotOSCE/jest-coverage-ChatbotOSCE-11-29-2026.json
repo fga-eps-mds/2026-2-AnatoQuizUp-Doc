@@ -1,0 +1,39 @@
+{
+  "repositorio": "ChatbotOSCE",
+  "branch": "main",
+  "commit": "4fd2977",
+  "gerado_em": "2026-11-29T10:38:00-03:00",
+  "procedimento": "npm run test:ci (jest --coverage --runInBand); Node 24.22.3; sem banco de dados; 5 suites e 84 testes passando",
+  "total": {
+    "lines": {
+      "total": 314,
+      "covered": 312,
+      "skipped": 0,
+      "pct": 99.36
+    },
+    "statements": {
+      "total": 330,
+      "covered": 327,
+      "skipped": 0,
+      "pct": 99.09
+    },
+    "functions": {
+      "total": 58,
+      "covered": 56,
+      "skipped": 0,
+      "pct": 96.55
+    },
+    "branches": {
+      "total": 136,
+      "covered": 128,
+      "skipped": 0,
+      "pct": 94.11
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

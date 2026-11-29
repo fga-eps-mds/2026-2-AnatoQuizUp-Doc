@@ -1,0 +1,39 @@
+{
+  "repositorio": "Web",
+  "branch": "main",
+  "commit": "c1ba8d5",
+  "gerado_em": "2026-11-29T10:11:00-03:00",
+  "procedimento": "npm run test:ci (jest --coverage --runInBand); Node 24.22.3; 139 suites e 1137 testes passando",
+  "total": {
+    "lines": {
+      "total": 6466,
+      "covered": 6208,
+      "skipped": 0,
+      "pct": 96
+    },
+    "statements": {
+      "total": 7375,
+      "covered": 6991,
+      "skipped": 0,
+      "pct": 94.79
+    },
+    "functions": {
+      "total": 1767,
+      "covered": 1632,
+      "skipped": 0,
+      "pct": 92.35
+    },
+    "branches": {
+      "total": 4575,
+      "covered": 3988,
+      "skipped": 0,
+      "pct": 87.16
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

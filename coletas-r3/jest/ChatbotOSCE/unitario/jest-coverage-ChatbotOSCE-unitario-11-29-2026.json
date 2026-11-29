@@ -1,0 +1,40 @@
+{
+  "repositorio": "ChatbotOSCE",
+  "nivel": "unitario",
+  "branch": "main",
+  "commit": "4fd2977",
+  "gerado_em": "2026-11-29T14:47:59-03:00",
+  "procedimento": "npx jest tests/unit; 3 suites e 32 testes passando; parte da lógica é coberta só em tests/integration",
+  "total": {
+    "lines": {
+      "total": 314,
+      "covered": 117,
+      "skipped": 0,
+      "pct": 37.26
+    },
+    "statements": {
+      "total": 330,
+      "covered": 129,
+      "skipped": 0,
+      "pct": 39.09
+    },
+    "functions": {
+      "total": 58,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 51.72
+    },
+    "branches": {
+      "total": 136,
+      "covered": 52,
+      "skipped": 0,
+      "pct": 38.23
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

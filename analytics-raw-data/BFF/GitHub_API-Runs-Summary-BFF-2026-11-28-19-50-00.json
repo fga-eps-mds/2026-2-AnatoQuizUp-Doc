@@ -1,0 +1,7 @@
+{
+  "capturado_em": "2026-11-28",
+  "fonte": "https://api.github.com/repos/fga-eps-mds/2026-2-AnatoQuizUp-BFF/actions/runs",
+  "criterio": "Todas as execuções retornadas pelo GitHub Actions",
+  "total_count": 142,
+  "conclusion_counts": {"success": 95, "failure": 44, "cancelled": 1, "skipped": 2}
+}

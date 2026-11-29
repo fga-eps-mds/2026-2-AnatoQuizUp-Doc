@@ -1,0 +1,9 @@
+[
+  {"number": 1, "title": "feat: estrutura o microservico ChatbotOSCE", "state": "MERGED", "createdAt": "2026-11-17T22:01:06Z", "mergedAt": "2026-11-21T13:09:11Z", "reviews": [{"state": "APPROVED"}]},
+  {"number": 2, "title": "Chore/sonar metrics", "state": "MERGED", "createdAt": "2026-11-20T00:09:31Z", "mergedAt": "2026-11-20T00:20:06Z", "reviews": [{"state": "APPROVED"}]},
+  {"number": 3, "title": "feat: contexto inicial dos casos e regra de encerramento do paciente (US24)", "state": "MERGED", "createdAt": "2026-11-21T14:32:47Z", "mergedAt": "2026-11-21T16:22:51Z", "reviews": [{"state": "APPROVED"}]},
+  {"number": 4, "title": "test: aumenta a cobertura de testes do ChatbotOSCE", "state": "MERGED", "createdAt": "2026-11-21T22:36:54Z", "mergedAt": "2026-11-25T00:39:55Z", "reviews": [{"state": "APPROVED"}]},
+  {"number": 5, "title": "feat(osce): adiciona POST /osce/melhorar-texto", "state": "MERGED", "createdAt": "2026-11-22T16:04:51Z", "mergedAt": "2026-11-25T00:42:14Z", "reviews": [{"state": "APPROVED"}]},
+  {"number": 6, "title": "Paciente restrito ao caso e entrega de exames cadastrados (US25)", "state": "MERGED", "createdAt": "2026-11-25T02:18:30Z", "mergedAt": "2026-11-25T02:35:54Z", "reviews": [{"state": "APPROVED"}]},
+  {"number": 7, "title": "fix(osce): títulos dos casos sem sugerir o diagnóstico (T1.8)", "state": "MERGED", "createdAt": "2026-11-25T04:24:35Z", "mergedAt": "2026-11-26T02:06:04Z", "reviews": [{"state": "APPROVED"}]}
+]

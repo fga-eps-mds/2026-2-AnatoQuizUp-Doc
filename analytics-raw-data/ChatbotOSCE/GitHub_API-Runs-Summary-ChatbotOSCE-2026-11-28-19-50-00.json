@@ -1,0 +1,7 @@
+{
+  "capturado_em": "2026-11-28",
+  "fonte": "https://api.github.com/repos/fga-eps-mds/2026-2-AnatoQuizUp-ChatbotOSCE/actions/runs",
+  "criterio": "Todas as execuções retornadas pelo GitHub Actions",
+  "total_count": 23,
+  "conclusion_counts": {"success": 18, "failure": 5, "cancelled": 0, "skipped": 0}
+}

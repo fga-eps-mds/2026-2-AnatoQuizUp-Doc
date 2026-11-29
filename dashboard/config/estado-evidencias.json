@@ -1,0 +1,23 @@
+{
+  "data_coleta": "2026-11-29",
+  "jest_lacunas": {
+    "BFF": {
+      "completo": ["Não medido", "6 testes do proxy ChatbotOSCE vermelhos: esperam 502, código responde 503 desde ac0775f"],
+      "integracao": ["Não medido", "Mesma causa: ia-osce.spec.ts vermelho"]
+    }
+  },
+  "outros": [
+    {"indicador": "Sistema e GUI (e2e, Web)", "estado": "Não medido", "medida": "Exige aplicação completa rodando (BFF, Quiz, Usuario e bancos)", "evidencia": "test/tests-e2e"},
+    {"indicador": "CD manual (workflow_dispatch)", "estado": "Medido", "medida": "BFF 4 · Quiz-Service 1 · Usuario-Service 1 · Web 4 · ChatbotOSCE 0", "evidencia": "gh run list --event workflow_dispatch (29/11)"},
+    {"indicador": "Commit implantado (último CD com sucesso)", "estado": "Medido", "medida": "BFF ac0775f · Quiz-Service feb9996 · Usuario-Service 5b4966d · Web c1ba8d5", "evidencia": "gh run list --branch main (29/11)"},
+    {"indicador": "CD na main — ChatbotOSCE", "estado": "Não aplicável", "medida": "Sem workflow de CD na main (há CI e Export de métricas)", "evidencia": "gh run list --branch main (29/11)"},
+    {"indicador": "Tentativa 1 de runs reexecutados", "estado": "Não disponível pela API", "medida": "API devolve 404 para attempts/1 de runs antigos", "evidencia": "gh api .../actions/runs/ID/attempts/1"},
+    {"indicador": "E1 defeitos (issues)", "estado": "Proxy por PR", "medida": "Issues desabilitadas nos repositórios de código; PRs classificados são o proxy", "evidencia": "gh issue list (desabilitadas)"},
+    {"indicador": "Reteste de defeitos", "estado": "Não realizado", "medida": "Nenhum reteste registrado", "evidencia": "docs/qualidade/resultados-testes.md"},
+    {"indicador": "Índice composto de qualidade", "estado": "Não calculado", "medida": "Sem pesos nem limiares aprovados pelo time", "evidencia": "dashboard/r3/CONTRATOS.md"},
+    {"indicador": "Hierarquia Q-Rapids", "estado": "Provisória", "medida": "Mapeamento do time (ISO/IEC 25010); aguarda validação do professor", "evidencia": "dashboard/config/qrapids.csv"},
+    {"indicador": "Histórias planejadas × aceitas", "estado": "Parcial", "medida": "13/13 aprovadas para desenvolvimento; aceite final em aberto", "evidencia": "dashboard/config/aceites.csv"},
+    {"indicador": "Teste de sistema (13 casos)", "estado": "Medido", "medida": "9 aprovados · 2 falhas · 2 bloqueados (21 a 23/10/2026; não é cobertura)", "evidencia": "docs/qualidade/resultados-testes.md"},
+    {"indicador": "Validação das hipóteses do Canvas MVP", "estado": "Parcial", "medida": "Matriz com 8 hipóteses; validação com dados de uso ainda não feita", "evidencia": "dashboard/config/hipoteses.csv"}
+  ]
+}

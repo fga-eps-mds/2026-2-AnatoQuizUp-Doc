@@ -1,0 +1,30 @@
+{
+  "capturado_em": "2026-11-28T19:30:00-03:00",
+  "fonte": "https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-ChatbotOSCE/actions",
+  "total_count": 23,
+  "workflow_runs": [
+    {"name": "Export de metricas", "event": "pull_request", "conclusion": "success"},
+    {"name": "Export de metricas", "event": "pull_request", "conclusion": "success"},
+    {"name": "Export de metricas", "event": "pull_request", "conclusion": "success"},
+    {"name": "Export de metricas", "event": "pull_request", "conclusion": "success"},
+    {"name": "Export de metricas", "event": "pull_request", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "push", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "push", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "push", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "push", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "push", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "success"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "success"},
+    {"name": "Export de metricas", "event": "schedule", "conclusion": "success"},
+    {"name": "Export de metricas", "event": "pull_request", "conclusion": "failure"},
+    {"name": "CI - ChatbotOSCE", "event": "push", "conclusion": "failure"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "failure"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "failure"},
+    {"name": "CI - ChatbotOSCE", "event": "pull_request", "conclusion": "failure"}
+  ]
+}

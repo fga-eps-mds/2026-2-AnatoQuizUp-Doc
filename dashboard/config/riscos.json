@@ -1,8 +1,9 @@
 {
+  "data_atualizacao": "2026-11-28",
   "fontes": {
-    "riscos": "docs/produto/plano-de-riscos.md, seção 3 (Identificação e Plano de Ação dos Riscos)",
-    "pesos": "docs/produto/plano-de-riscos.md, seções 2.1 (Probabilidade) e 2.2 (Impacto)",
-    "faixas": "docs/produto/plano-de-riscos.md, seção 2.3 (Faixas de Prioridade)"
+    "riscos": "docs/produto/plano-de-riscos.md, secao 3",
+    "pesos": "docs/produto/plano-de-riscos.md, secoes 2.1 e 2.2",
+    "faixas": "docs/produto/plano-de-riscos.md, secao 2.3"
   },
   "pesos_probabilidade": {
     "Muito Baixa": 1,
@@ -27,52 +28,111 @@
   "riscos": [
     {
       "id": "RN01",
-      "risco": "Integrantes podem não estar familiarizados com as tecnologias adotadas (IA, LLMs, Chatbots).",
+      "risco": "Integrantes podem não estar familiarizados com as tecnologias adotadas (IA, LLMs e chatbots).",
       "categoria": "Organizacional",
       "probabilidade": "Média",
-      "impacto": "Alto"
+      "impacto": "Alto",
+      "situacao": "Não ocorreu",
+      "ocorrencia": "A equipe não confirmou dificuldade técnica relevante com IA ou OSCE.",
+      "resposta": "Foram mantidos pareamentos por especialidade conforme o quadro de conhecimento.",
+      "efeito": "As 13 US funcionais da R3 foram implementadas.",
+      "evidencia": "Confirmação da equipe em 28/11/2026; quadro de conhecimento; ZenHub R3."
     },
     {
       "id": "RN02",
-      "risco": "Indisponibilidade do cliente para validação de requisitos ou envio de materiais (ex: planilhas e casos OSCE).",
+      "risco": "Indisponibilidade do cliente para validação de requisitos ou envio de materiais.",
       "categoria": "Externo",
       "probabilidade": "Alta",
-      "impacto": "Muito Alto"
+      "impacto": "Muito Alto",
+      "situacao": "Não ocorreu",
+      "ocorrencia": "A equipe não confirmou atraso relevante dos POs.",
+      "resposta": "A comunicação e as validações foram mantidas por reuniões e Discord.",
+      "efeito": "Não foi registrado impacto relevante no escopo funcional da R3.",
+      "evidencia": "Confirmação da equipe em 28/11/2026; atas e registros de aceite do Bloco B."
     },
     {
       "id": "RN03",
       "risco": "Vazamento de dados não anonimizados de pacientes nos casos clínicos de simulação.",
       "categoria": "Externo",
       "probabilidade": "Baixa",
-      "impacto": "Muito Alto"
+      "impacto": "Muito Alto",
+      "situacao": "Não ocorreu",
+      "ocorrencia": "Não há registro de incidente com dados de pacientes.",
+      "resposta": "Não foi necessária ação de contingência.",
+      "efeito": "Nenhum efeito observado.",
+      "evidencia": "Plano de riscos e atas disponíveis até 28/11/2026."
     },
     {
       "id": "RN04",
-      "risco": "Tarefas estimadas de forma equivocada, gerando atraso na execução da Sprint.",
+      "risco": "Tarefas estimadas de forma equivocada, gerando atraso na execução da sprint.",
       "categoria": "Gerenciamento",
       "probabilidade": "Alta",
-      "impacto": "Médio"
+      "impacto": "Médio",
+      "situacao": "Ocorreu",
+      "ocorrencia": "Na R2, 27 dos 33 fechamentos ocorreram na última sprint completa (81,8%).",
+      "resposta": "Na R3, o escopo funcional foi organizado em três épicos e 13 US com responsáveis definidos.",
+      "efeito": "As 13 US funcionais da R3 foram implementadas, embora o fechamento ainda siga o fluxo de aceite dos POs.",
+      "evidencia": "docs/dashboard-r2.md; ZenHub R3; confirmação da equipe em 28/11/2026."
     },
     {
       "id": "RN05",
-      "risco": "Complexidade inesperada na automatização e integração do modelo de IA (DevOps/Arquitetura).",
+      "risco": "Complexidade inesperada na automação e integração do modelo de IA.",
       "categoria": "Técnico",
       "probabilidade": "Baixa",
-      "impacto": "Muito Alto"
+      "impacto": "Muito Alto",
+      "situacao": "Não ocorreu",
+      "ocorrencia": "A equipe não confirmou dificuldade técnica relevante com IA ou OSCE.",
+      "resposta": "Não foi necessária a contingência de reduzir o fluxo a conversas fixas.",
+      "efeito": "Nenhum efeito relevante confirmado.",
+      "evidencia": "Confirmação da equipe em 28/11/2026."
     },
     {
       "id": "RN06",
       "risco": "A qualidade do software e dos quizzes não corresponder às expectativas educacionais do cliente.",
       "categoria": "Técnico",
       "probabilidade": "Média",
-      "impacto": "Muito Alto"
+      "impacto": "Muito Alto",
+      "situacao": "Sem evidência de ocorrência",
+      "ocorrencia": "Não foi identificado registro conclusivo de rejeição educacional do produto.",
+      "resposta": "O escopo e as regras foram validados continuamente com os POs.",
+      "efeito": "O resultado final depende da validação de encerramento pelos POs.",
+      "evidencia": "Atas de 16/10, 19/10 e 26/10; evidências do Bloco B."
     },
     {
       "id": "RN07",
       "risco": "Um ou mais membros desistirem da disciplina ou ficarem ausentes temporariamente.",
       "categoria": "Organizacional",
       "probabilidade": "Alta",
-      "impacto": "Alto"
+      "impacto": "Alto",
+      "situacao": "Ocorreu",
+      "ocorrencia": "Leonardo participou somente da R1; a partir da R2, a equipe passou de 11 para 10 integrantes.",
+      "resposta": "As atividades da R3 foram distribuídas entre as squads OSCE, Loja/Avatar e Dashboard/acompanhamento dos alunos.",
+      "efeito": "As três squads permaneceram cobertas e as 13 US funcionais foram implementadas.",
+      "evidencia": "Confirmação da equipe em 28/11/2026; quadro de conhecimento; responsáveis das US da R3."
+    },
+    {
+      "id": "RN08",
+      "risco": "Pareamento e revisão de código não serem realizados de forma efetiva ou comprovável.",
+      "categoria": "Organizacional",
+      "probabilidade": "Alta",
+      "impacto": "Alto",
+      "situacao": "Ocorreu",
+      "ocorrencia": "A falta de evidência suficiente de pareamento e revisão foi apontada no acompanhamento da R2.",
+      "resposta": "A equipe passou a exigir coautoria nos commits pareados e revisão por segundo integrante.",
+      "efeito": "A mitigação foi adotada; sua cobertura final deve ser conferida nos commits e PRs da R3.",
+      "evidencia": "Issue Doc #78; plano de riscos v1.1; política de commits e PRs."
+    },
+    {
+      "id": "RN09",
+      "risco": "Estimativa de custo e monitoramento via EVM ágil incorretos ou sem rastreabilidade.",
+      "categoria": "Gerenciamento",
+      "probabilidade": "Média",
+      "impacto": "Alto",
+      "situacao": "Ocorreu",
+      "ocorrencia": "R1 e R2 não possuíam horas reais completas e o EVM previsto anteriormente não estava aplicado de forma rastreável.",
+      "resposta": "Os BACs foram conferidos, o EVM foi recalculado e AC, CPI e CV passaram a usar horas retrospectivas explicitamente aproximadas.",
+      "efeito": "PV, EV, APC, SPI e SV passaram a ser auditáveis; AC, CPI e CV ficaram disponíveis como estimativas, não como medições exatas.",
+      "evidencia": "dashboard/r3/validacao-evm.md; docs/produto/plano-de-custos.md; dashboard/config/horas.csv."
     }
   ]
 }

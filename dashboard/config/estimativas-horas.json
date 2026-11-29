@@ -1,0 +1,24 @@
+{
+  "data_definicao": "2026-11-28",
+  "natureza": "estimativa_retrospectiva_nao_apontamento",
+  "custo_hora": 25.19,
+  "fonte_custo_hora": "docs/produto/plano-de-custos.md, versao 2.1",
+  "premissas": {
+    "R1": {
+      "integrantes": 11,
+      "horas_semanais_por_integrante": 7,
+      "fonte": "premissa retrospectiva aproximada registrada pela equipe; Leonardo participou apenas da R1"
+    },
+    "R2": {
+      "integrantes": 10,
+      "horas_semanais_por_integrante": 7,
+      "fonte": "premissa retrospectiva aproximada registrada pela equipe; equipe sem Leonardo"
+    },
+    "R3": {
+      "integrantes": 10,
+      "horas_semanais_por_integrante": 12,
+      "fonte": "referência de capacidade planejada registrada pela equipe; equipe sem Leonardo"
+    }
+  },
+  "observacao": "Os valores de estimativa não são apontamentos. Alimentam apenas estimativas de AC, CPI e CV, sinalizadas como tais no painel."
+}

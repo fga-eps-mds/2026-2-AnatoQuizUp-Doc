@@ -1,0 +1,27 @@
+{
+  "data_definicao": "2026-11-27",
+  "data_corte": "2026-11-30T06:00:00-03:00",
+  "releases": {
+    "R1": {
+      "inicio": "2026-08-17",
+      "fim": "2026-09-27",
+      "tipo": "major",
+      "meta_cobertura": 85,
+      "orcamento": 23611.37
+    },
+    "R2": {
+      "inicio": "2026-09-28",
+      "fim": "2026-10-25",
+      "tipo": "major",
+      "meta_cobertura": 85,
+      "orcamento": 15740.92
+    },
+    "R3": {
+      "inicio": "2026-10-26",
+      "fim": "2026-11-29",
+      "tipo": "major",
+      "meta_cobertura": 90,
+      "orcamento": 19676.14
+    }
+  }
+}

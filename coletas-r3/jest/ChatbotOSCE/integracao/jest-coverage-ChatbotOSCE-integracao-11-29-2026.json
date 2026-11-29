@@ -1,0 +1,40 @@
+{
+  "repositorio": "ChatbotOSCE",
+  "nivel": "integracao",
+  "branch": "main",
+  "commit": "4fd2977",
+  "gerado_em": "2026-11-29T14:49:11-03:00",
+  "procedimento": "npx jest tests/integration --runInBand; resumo no log",
+  "total": {
+    "lines": {
+      "total": 314,
+      "covered": 306,
+      "skipped": 0,
+      "pct": 97.45
+    },
+    "statements": {
+      "total": 330,
+      "covered": 319,
+      "skipped": 0,
+      "pct": 96.66
+    },
+    "functions": {
+      "total": 58,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 91.37
+    },
+    "branches": {
+      "total": 136,
+      "covered": 112,
+      "skipped": 0,
+      "pct": 82.35
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "repositorio": "Usuario-Service",
+  "nivel": "integracao",
+  "branch": "main",
+  "commit": "5b4966d",
+  "gerado_em": "2026-11-29T14:47:05-03:00",
+  "procedimento": "npx jest tests/integration --runInBand; banco anatoquizup_usuario_test; 12 suites e 69 testes passando",
+  "total": {
+    "lines": {
+      "total": 719,
+      "covered": 578,
+      "skipped": 0,
+      "pct": 80.38
+    },
+    "statements": {
+      "total": 723,
+      "covered": 581,
+      "skipped": 0,
+      "pct": 80.35
+    },
+    "functions": {
+      "total": 205,
+      "covered": 193,
+      "skipped": 0,
+      "pct": 94.14
+    },
+    "branches": {
+      "total": 387,
+      "covered": 223,
+      "skipped": 0,
+      "pct": 57.62
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

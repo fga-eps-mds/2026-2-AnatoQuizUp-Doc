@@ -1,0 +1,9 @@
+repo,tag,tipo,data,commit,escopo,deploy_homologacao,observacao
+Doc,R1,major,2026-09-28,00b7ee3,Planejamento e primeiro incremento,documentado em ambiente-homologacao.md (28/09),
+Doc,R2,major,2026-10-26,3723279,Incremento funcional e qualidade,indisponivel,sem homologacao documentada para R2
+Doc,R3,major (planejada),,,Entrega final MVP e Dashboard,indisponivel,tag sera criada na entrega final; sem commit definido
+Web,0.0.7,minor,2026-09-28,a435361,Versao tecnica,indisponivel,tag no commit a435361; Netlify documentado sem SHA na API
+Web,0.0.5,minor,2026-09-28,2f138db,Versao tecnica,indisponivel,mesmo commit de 0.0.1 a 0.0.4
+BFF,0.0.3,minor,2026-09-27,f0051b8,Versao tecnica,indisponivel,mesmo commit de 0.0.1 e 0.0.2
+Quiz-Service,0.0.4,minor,2026-09-28,d462018,Versao tecnica,sim (deployment SHA d4620182 em Homolog),mesmo commit de 0.0.1 a 0.0.3
+Usuario-Service,0.0.2,minor,2026-09-27,4b99f3a,Versao tecnica,indisponivel,mesmo commit de 0.0.1

@@ -1,0 +1,40 @@
+{
+  "repositorio": "Quiz-Service",
+  "nivel": "unitario",
+  "branch": "main",
+  "commit": "feb9996",
+  "gerado_em": "2026-11-29T14:47:29-03:00",
+  "procedimento": "npx jest tests/unit; resumo lido do log (ver /tmp/quiz-unit.log)",
+  "total": {
+    "lines": {
+      "total": 2382,
+      "covered": 2178,
+      "skipped": 0,
+      "pct": 91.43
+    },
+    "statements": {
+      "total": 2486,
+      "covered": 2264,
+      "skipped": 0,
+      "pct": 91.06
+    },
+    "functions": {
+      "total": 598,
+      "covered": 537,
+      "skipped": 0,
+      "pct": 89.79
+    },
+    "branches": {
+      "total": 1180,
+      "covered": 1030,
+      "skipped": 0,
+      "pct": 87.28
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

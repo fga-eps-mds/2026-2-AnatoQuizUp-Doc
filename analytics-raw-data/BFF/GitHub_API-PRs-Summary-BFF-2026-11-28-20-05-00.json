@@ -1,0 +1,5 @@
+{
+  "capturado_em": "2026-11-28",
+  "fonte": "https://api.github.com/repos/fga-eps-mds/2026-2-AnatoQuizUp-BFF/pulls?state=all",
+  "summary_counts": {"total": 20, "open": 1, "closed_without_merge": 1, "merged": 18, "with_review": 15}
+}

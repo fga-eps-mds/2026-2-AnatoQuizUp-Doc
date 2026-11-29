@@ -1,0 +1,33 @@
+{
+  "R2": {
+    "corte": "2026-10-25",
+    "itens": {
+      "63": "2026-10-15T18:19:21Z",
+      "82": "2026-10-22T20:03:20Z",
+      "84": "2026-10-27T00:39:04Z",
+      "89": "2026-10-27T00:47:19Z",
+      "92": "2026-10-21T18:25:44Z"
+    }
+  },
+  "R3": {
+    "corte": "2026-11-28",
+    "implementadas": 13,
+    "fonte_baseline": "ZenHub R3: EP05 (US24-US27), EP06 (US36-US39) e EP07 (US41-US45)",
+    "observacao": "Os dois outros agrupamentos da R3 sao tarefas de documentacao e nao entram no baseline funcional.",
+    "itens": {
+      "195": null,
+      "196": null,
+      "197": null,
+      "198": null,
+      "199": null,
+      "202": null,
+      "203": null,
+      "281": null,
+      "205": null,
+      "206": null,
+      "207": null,
+      "208": null,
+      "209": null
+    }
+  }
+}

@@ -1,0 +1,10 @@
+metrica,medida,fator,aspecto,caracteristica,subcaracteristica
+coverage,Cobertura de testes combinada,Testabilidade,Indisponível (aguarda validação do professor),Manutenibilidade,Testabilidade
+duplicated_lines_density,Densidade de linhas duplicadas,Modificabilidade,Indisponível (aguarda validação do professor),Manutenibilidade,Modificabilidade
+complexity,Complexidade ciclomática total,Analisabilidade,Indisponível (aguarda validação do professor),Manutenibilidade,Analisabilidade
+security_rating,Nota de segurança (A-E convertida),Confidencialidade,Indisponível (aguarda validação do professor),Segurança,Confidencialidade
+tests,Quantidade de testes,Testabilidade,Indisponível (aguarda validação do professor),Manutenibilidade,Testabilidade
+test_failures,Falhas de teste,Maturidade,Indisponível (aguarda validação do professor),Confiabilidade,Maturidade
+test_errors,Erros de teste,Recuperabilidade,Indisponível (aguarda validação do professor),Confiabilidade,Recuperabilidade
+test_execution_time,Tempo de execução da suíte,Testabilidade,Indisponível (aguarda validação do professor),Manutenibilidade,Testabilidade
+comment_lines_density,Densidade de comentários (contexto),Analisabilidade,Indisponível (aguarda validação do professor),Manutenibilidade,Analisabilidade
