@@ -24,7 +24,7 @@ Contratos em dashboard/config, conforme o guia da equipe.
 | Data | Mudanca | Motivo |
 | --- | --- | --- |
 | 28/11/2026 | Nova coleta resumida de Actions e PRs para os cinco repositórios de código. | Corrigir a seleção indevida das capturas antigas e registrar os totais atuais sem editar os arquivos automáticos históricos. Os resumos guardam fonte, data e contagens verificadas diretamente no GitHub. |
-| 28/11/2026 | Inclusão de `estimativas-horas.json`. | Registrar as premissas da reconstrução retrospectiva de R1 e R2 (7 h por integrante/semana) e de R3 (12 h). Esses valores alimentam apenas estimativas de AC, CPI e CV, sinalizadas como estimativas. |
+| 28/11/2026 | Inclusão de `estimativas-horas.json`. | Registrar as premissas da reconstrução retrospectiva de R1 e R2 (7 h por integrante/semana). A R3 não usa estimativa: as horas vêm da aba Horas. Esses valores alimentam apenas estimativas de AC, CPI e CV, sinalizadas como estimativas. |
 | 28/11/2026 | Datas e BACs de R1, R2 e R3 consolidados em `metas.json`. | Eliminar a divergência entre os contratos e usar a versão 2.1 do plano de custos como fonte única do EVM. |
 | 28/11/2026 | Riscos RN01-RN09 atualizados com situação, ocorrência, resposta, efeito e evidência. | Diferenciar risco previsto de ocorrência confirmada e permitir análise do tratamento aplicado. |
 | 28/11/2026 | `pessoas.csv` preenchido por release. A capacidade realizada é estimativa retrospectiva aproximada. | Consolidar squads e capacidade. Não houve apontamento exato de horas por integrante antes da R3. |
@@ -106,3 +106,10 @@ Datas em ISO 8601. Em `horas.csv`, semana é a segunda-feira em AAAA-MM-DD, e va
 - As capturas atuais sob `analytics-raw-data/` identificam o repositório Doc, não os quatro repositórios de código. Não são usadas como evidência para E1.
 - Consulta paginada à API GitHub em 28/11/2026, filtrando PRs, retornou zero issues reais nos quatro repositórios de código. Não há captura arquivada nem issues a associar a rótulos/releases; o painel informa E1 como indisponível, sem interpretar ausência de issue como ausência de defeito.
 - A classificação manual de PRs permanece apenas como análise auxiliar e não substitui a métrica de issues.
+
+## Captura de PRs do ChatbotOSCE (28/11/2026)
+
+- Arquivo: captura de `gh pr list` do ChatbotOSCE coletada em 28/11/2026, 19h30.
+- Totais: 7 PRs, 0 abertos, 0 fechados sem merge, 7 mergeados, 7 com revisão.
+- Janela: diferente da janela de 27/11 dos outros quatro repositórios. Registrada aqui para que a tabela de PRs não misture janelas sem aviso.
+- Efeito: com o ChatbotOSCE, o total de PRs de código passa a 124 e com revisão a 90.
