@@ -16,8 +16,8 @@ Data da validação: 28/11/2026.
 | Concentração dos fechamentos da R2 | `docs/dashboard-r2.md` |
 | Reavaliação de custos e riscos | Issue de documentação nº 78 |
 | Equipe inicial | `docs/metodologia/quadro-conhecimento.md` |
-| Equipe após a R1 | Confirmação de Brenno em 28/11/2026 |
-| Squads da R3 | Confirmação de Brenno e responsáveis dos épicos EP05, EP06 e EP07 |
+| Equipe após a R1 | Confirmação da equipe em 28/11/2026 |
+| Squads da R3 | Confirmação da equipe e responsáveis dos épicos EP05, EP06 e EP07 |
 | Cadência | Exportação das issues do GitHub e histórico do dashboard R2 |
 
 ## Decisões

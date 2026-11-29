@@ -15,7 +15,7 @@ Aprovação para desenvolvimento não é tratada como aceite final. As US perman
 
 ## US39
 
-A US39 corresponde à issue [#281](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/281). Brenno confirmou que Hugo aprovou a história no Discord em 16/11/2026. O contrato aponta para o canal de validação do projeto.
+A US39 corresponde à issue [#281](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/281). A equipe registrou a aprovação por Hugo no Discord em 16/11/2026. O contrato aponta para o canal de validação do projeto.
 
 ## Hipóteses do Canvas
 

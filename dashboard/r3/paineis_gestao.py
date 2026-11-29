@@ -283,7 +283,7 @@ def mostrar_decisoes():
     st.code(registro["evidencia"], language=None)
 
 
-def mostrar_paineis_brenno():
+def mostrar_paineis_gestao():
 
     mostrar(ler_csv("sequenciador.csv"), ler_csv("aceites.csv"), ler_csv("hipoteses.csv"))
     mostrar_evm(ler_csv("horas.csv"))

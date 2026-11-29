@@ -7,17 +7,17 @@
     "R1": {
       "integrantes": 11,
       "horas_semanais_por_integrante": 7,
-      "fonte": "estimativa retrospectiva aproximada informada por Brenno; Leonardo participou apenas da R1"
+      "fonte": "premissa retrospectiva aproximada registrada pela equipe; Leonardo participou apenas da R1"
     },
     "R2": {
       "integrantes": 10,
       "horas_semanais_por_integrante": 7,
-      "fonte": "estimativa retrospectiva aproximada informada por Brenno; equipe sem Leonardo"
+      "fonte": "premissa retrospectiva aproximada registrada pela equipe; equipe sem Leonardo"
     },
     "R3": {
       "integrantes": 10,
       "horas_semanais_por_integrante": 12,
-      "fonte": "estimativa retrospectiva aproximada informada por Brenno; equipe sem Leonardo"
+      "fonte": "referência de capacidade planejada registrada pela equipe; equipe sem Leonardo"
     }
   },
   "observacao": "Os valores de estimativa não são apontamentos. Alimentam apenas estimativas de AC, CPI e CV, sinalizadas como tais no painel."

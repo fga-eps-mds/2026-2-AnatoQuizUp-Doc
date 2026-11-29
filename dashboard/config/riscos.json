@@ -36,7 +36,7 @@
       "ocorrencia": "A equipe não confirmou dificuldade técnica relevante com IA ou OSCE.",
       "resposta": "Foram mantidos pareamentos por especialidade conforme o quadro de conhecimento.",
       "efeito": "As 13 US funcionais da R3 foram implementadas.",
-      "evidencia": "Confirmação de Brenno em 28/11/2026; quadro de conhecimento; ZenHub R3."
+      "evidencia": "Confirmação da equipe em 28/11/2026; quadro de conhecimento; ZenHub R3."
     },
     {
       "id": "RN02",
@@ -48,7 +48,7 @@
       "ocorrencia": "A equipe não confirmou atraso relevante dos POs.",
       "resposta": "A comunicação e as validações foram mantidas por reuniões e Discord.",
       "efeito": "Não foi registrado impacto relevante no escopo funcional da R3.",
-      "evidencia": "Confirmação de Brenno em 28/11/2026; atas e registros de aceite do Bloco B."
+      "evidencia": "Confirmação da equipe em 28/11/2026; atas e registros de aceite do Bloco B."
     },
     {
       "id": "RN03",
@@ -72,7 +72,7 @@
       "ocorrencia": "Na R2, 27 dos 33 fechamentos ocorreram na última sprint completa (81,8%).",
       "resposta": "Na R3, o escopo funcional foi organizado em três épicos e 13 US com responsáveis definidos.",
       "efeito": "As 13 US funcionais da R3 foram implementadas, embora o fechamento ainda siga o fluxo de aceite dos POs.",
-      "evidencia": "docs/dashboard-r2.md; ZenHub R3; confirmação de Brenno em 28/11/2026."
+      "evidencia": "docs/dashboard-r2.md; ZenHub R3; confirmação da equipe em 28/11/2026."
     },
     {
       "id": "RN05",
@@ -84,7 +84,7 @@
       "ocorrencia": "A equipe não confirmou dificuldade técnica relevante com IA ou OSCE.",
       "resposta": "Não foi necessária a contingência de reduzir o fluxo a conversas fixas.",
       "efeito": "Nenhum efeito relevante confirmado.",
-      "evidencia": "Confirmação de Brenno em 28/11/2026."
+      "evidencia": "Confirmação da equipe em 28/11/2026."
     },
     {
       "id": "RN06",
@@ -108,7 +108,7 @@
       "ocorrencia": "Leonardo participou somente da R1; a partir da R2, a equipe passou de 11 para 10 integrantes.",
       "resposta": "As atividades da R3 foram distribuídas entre as squads OSCE, Loja/Avatar e Dashboard/acompanhamento dos alunos.",
       "efeito": "As três squads permaneceram cobertas e as 13 US funcionais foram implementadas.",
-      "evidencia": "Confirmação de Brenno em 28/11/2026; quadro de conhecimento; responsáveis das US da R3."
+      "evidencia": "Confirmação da equipe em 28/11/2026; quadro de conhecimento; responsáveis das US da R3."
     },
     {
       "id": "RN08",

@@ -62,7 +62,7 @@ Datas em ISO 8601. Em `horas.csv`, semana é a segunda-feira em AAAA-MM-DD, e va
 - Para as outras métricas, meta e contribuição ficam indisponíveis até o time aprovar limiares e pesos. O painel não calcula índice composto sem essa regra.
 - Capturas que não tragam uma métrica são mostradas como indisponíveis; não são tratadas como zero.
 
-## Captura de cobertura unitária (Jest)
+## Capturas de cobertura unitária (Jest)
 
 - Repositório: Quiz-Service
 - Registro: coletas-r3/jest/Quiz-Service/jest-coverage-Quiz-Service-11-28-2026-14-17-30.json
@@ -75,6 +75,17 @@ Datas em ISO 8601. Em `horas.csv`, semana é a segunda-feira em AAAA-MM-DD, e va
 - Rodadas descartadas: 14 suítes com falha (banco parado) e 16 suítes com falha (banco com seed de desenvolvimento). Nenhuma delas foi usada.
 - Regra de armazenamento: saídas geradas pelo R3 ficam em coletas-r3/. analytics-raw-data/ contém somente capturas brutas automáticas, lidas pelos leitores do R2 e do R3.
 - Incidente de 28/11/2026: a captura de Jest e as capturas de issues de 27/11 (17h23) foram gravadas em analytics-raw-data/ e alteraram o que o R2 e os leitores exibiam. A captura de Jest e as de issues foram movidas para coletas-r3/ (issues para fora do repositório), sem apagar dados.
+
+Capturas adicionais registradas em 29/11/2026:
+
+| Repositório | Commit da `main` | Resultado | Registro |
+| --- | --- | --- | --- |
+| Web | `c1ba8d5` | 139 suítes e 1.137 testes passando | `coletas-r3/jest/Web/` |
+| BFF | `58ac05d` | 14 suítes e 94 testes unitários passando | `coletas-r3/jest/BFF/unitario/` |
+| Usuario-Service | `5b4966d` | 58 suítes e 512 testes passando | `coletas-r3/jest/Usuario-Service/` |
+| ChatbotOSCE | `4fd2977` | 5 suítes e 84 testes passando | `coletas-r3/jest/ChatbotOSCE/` |
+
+O BFF possui captura unitária válida na `main`. A suíte completa e a integração permanecem como lacunas declaradas porque os seis testes do proxy ChatbotOSCE não passam no recorte registrado.
 
 ## Fonte de issues do Doc para velocity e EVM (R3)
 
@@ -120,4 +131,4 @@ Datas em ISO 8601. Em `horas.csv`, semana é a segunda-feira em AAAA-MM-DD, e va
 - **V2 (runs × API GitHub):** conferido em 29/11/2026. BFF 142, Quiz-Service 265, Usuario-Service 69, ChatbotOSCE 23 batem com a captura. Web: captura 440, API 441. A diferença é de um run criado depois da captura de 27/11; não foi forçada a igualdade.
 - **V3 (PRs × leitor):** Web 52, BFF 20, Quiz-Service 35, Usuario-Service 10 batem com `ler_prs`. ChatbotOSCE: 7 PRs (captura de 28/11).
 - **V4 (índice composto):** indisponível: não há pesos nem limiares aprovados pelo time. Não se calcula índice.
-- **V5 (aceites × comentário de origem):** pendente do Brenno (ação do grupo).
+- **V5 (aceites × comentário de origem):** pendente; o comentário original de origem ainda não foi anexado às evidências.

@@ -365,10 +365,10 @@ st.caption(
     "Desempenho e usabilidade: sem métrica no SonarCloud."
 )
 
-from dashboard.r3.paineis_brenno import mostrar_paineis_brenno
+from dashboard.r3.paineis_gestao import mostrar_paineis_gestao
 
 st.divider()
-mostrar_paineis_brenno()
+mostrar_paineis_gestao()
 
 from dashboard.r3.canvas import linha_r3_escopo, linha_r3_custo, linha_qualidade
 

@@ -31,6 +31,7 @@ def linha_r3_custo():
         "AC (R$)": float(linha["AC (R$)"]),
         "SPI": round(float(linha["SPI"]), 2),
         "CPI": round(float(linha["CPI"]), 2),
+        "BAC (R$)": json.loads((CONFIG / "metas.json").read_text(encoding="utf-8"))["releases"]["R3"]["orcamento"],
     }
 
 

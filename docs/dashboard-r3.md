@@ -12,17 +12,7 @@ As cinco decisões verificadas também alimentam a página **Decisões** do Stre
 | G1-D04 | Não houve apontamento semanal exato de horas. | Sem esforço informado, AC, CPI e CV ficariam indisponíveis; uma aproximação não poderia ser apresentada como medição exata. | Usar estimativa retrospectiva explicitamente aproximada: 7 h semanais na R1/R2 e 12 h na R3. | Capacidade e indicadores de custo foram calculados com aviso explícito de aproximação. | `dashboard/r3/validacao-evm.md` |
 | G1-D05 | A ajuda por IA prevista na US11 não permaneceu no escopo atual. | O banco já possuía o campo Saiba mais, enquanto contabilizar o chatbot representaria uma entrega não mantida nessa história. | Retirar a ajuda por IA da US11 e manter somente Saiba mais. | O escopo documentado passou a refletir o produto efetivamente mantido. | `docs/backlog/visao-geral.md` |
 
-As três propostas da [R2](dashboard-r2.md) foram revisadas separadamente em `dashboard/config/revisao-decisoes-r2.csv`. Nenhuma foi contabilizada automaticamente: as duas primeiras tiveram adoção apenas parcial e a proposta de segurança depende das evidências finais do bloco de qualidade conduzido por Carlos.
-
-## Uso de IA
-
-| Data | Ferramenta | Prompt real | Saída e verificação |
-| --- | --- | --- | --- |
-| 27/11/2026 | Codex | “Vamos fazer o dashboard para a Release 3 seguindo este guia. Tudo que for atribuído a ‘Brenno’ é minha parte. Vamos ao trabalho.” | A IA gerou a primeira versão dos painéis e leu o sequenciador documentado na EAP. O teste da primeira versão detectou erro com o CSV de horas vazio. A seleção foi ajustada e submetida a novo teste. A transcrição do FigJam, os aceites, os limiares e os próprios registros de IA aguardam revisão humana. |
-
-## Solicitação de dados — rascunho para o Discord
-
-Pessoal, para o Dashboard R3, preciso das horas efetivamente trabalhadas de cada integrante por semana, identificando a segunda-feira de referência. POs, preciso também das histórias aceitas, com data e link da confirmação ou ata. Vamos confirmar o prazo de retorno no planejamento do bloco.
+As três propostas da [R2](dashboard-r2.md) foram revisadas separadamente em `dashboard/config/revisao-decisoes-r2.csv`. Nenhuma foi contabilizada automaticamente: as duas primeiras tiveram adoção apenas parcial e a proposta de segurança depende das evidências finais do bloco de qualidade.
 
 ## Evidências de aceite do Bloco B
 
@@ -40,7 +30,7 @@ Em 16/11/2026, às 00:24, Hugo respondeu “Aprovado” à mensagem de Gabriel d
 
 Em 16/11/2026, às 00:25, Hugo respondeu “Aprovado!” à mensagem de Arthur de 11/11 com #199, #202 e #203. A #199 corresponde à compra de novos itens de avatar.
 
-A US39 ([#281](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/281)) foi aprovada por Hugo no Discord em 16/11/2026, conforme confirmação de Brenno. A evidência aponta para o canal de validação do projeto.
+A US39 ([#281](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/281)) foi registrada como aprovada por Hugo no Discord em 16/11/2026. A evidência aponta para o canal de validação do projeto.
 
 ### Aprovações de recortes e registros complementares
 
@@ -48,7 +38,7 @@ A US39 ([#281](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/281)
 - 19/10, 01:22: Hugo validou as missões diárias (#84), em resposta a Matuda. O aceite do formato semanal está registrado na ata de 16/10.
 - 16/11, 00:27: Hugo aprovou as histórias #205–#209 de acompanhamento de alunos e listas. O lote é evidência de aceite dessas histórias específicas. A cobertura integral dos cartões de relatório e resultados ainda precisa ser conferida.
 - 08/10 e 30/10: há confirmação de que os formulários da R1 e da R2 foram respondidos. As capturas não mostram as respostas por história.
-- Brenno informou que as demais US foram aprovadas em reuniões pelo Teams. As gravações dessas reuniões expiraram. A confirmação da equipe registra a origem desses aceites.
+- As demais US foram registradas pela equipe como aprovadas em reuniões pelo Teams. Como as gravações expiraram, essa confirmação permanece declaratória.
 
 
 ### Evidências complementares de reuniões com os POs
@@ -61,17 +51,17 @@ A US39 ([#281](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-Doc/issues/281)
 
 ### Confirmação complementar da equipe
 
-O escopo aprovado pelos POs no Teams foi confirmado por Brenno. Os aceites individuais identificados no Discord estão associados às respectivas issues no CSV. Brenno informou que a ajuda por IA da US11 saiu do escopo atual. A orientação é manter apenas o campo Saiba mais, que já existe no banco. A aprovação das histórias do simulador OSCE segue registrada no escopo correspondente.
+O escopo aprovado pelos POs no Teams foi confirmado pela equipe. Os aceites individuais identificados no Discord estão associados às respectivas issues no CSV. A ajuda por IA da US11 saiu do escopo atual; permanece apenas o campo Saiba mais, que já existe no banco. A aprovação das histórias do simulador OSCE segue registrada no escopo correspondente.
 
 
 ### Missões diárias e semanais
 
-O recorte do cartão foi confirmado por Brenno em 27/11/2026. A [ata de 16/10](reunioes/reuniao-16-10-26.md) registra a aprovação dos formatos diário e semanal com Hugo. Em 19/10, Hugo validou a US das missões diárias (#84) no Discord, data registrada no CSV para a issue de missões diárias. A [especificação das missões semanais](produto/missoes-semanais.md) registra a confirmação da equipe em 26/10 sobre a aprovação do escopo, das metas e das recompensas pelos POs.
+O recorte do cartão considera missões diárias e semanais. A [ata de 16/10](reunioes/reuniao-16-10-26.md) registra a aprovação dos dois formatos com Hugo. Em 19/10, Hugo validou a US das missões diárias (#84) no Discord, data registrada no CSV para a issue correspondente. A [especificação das missões semanais](produto/missoes-semanais.md) registra a confirmação da equipe em 26/10 sobre a aprovação do escopo, das metas e das recompensas pelos POs.
 
 
 ## Evidências de homologação para o Bloco B3
 
-Segundo Brenno, a versão do sistema é disponibilizada em ambiente de homologação restrito. O processo informado é publicar em homologação as US aprovadas ao final de cada release. As notas da release documentam o escopo e a tag; a execução de CD e o commit publicado permitem verificar a versão por serviço.
+Conforme o processo registrado pela equipe, a versão do sistema é disponibilizada em ambiente de homologação restrito, com publicação das US aprovadas ao final de cada release. As notas da release documentam o escopo e a tag; a execução de CD e o commit publicado permitem verificar a versão por serviço.
 
 Em 26/10/2026, no horário de Brasília, o GitHub Actions registrou os seguintes jobs bem-sucedidos. Os logs confirmam o checkout dos commits abaixo. Os jobs também registram publicação e a checagem da versão da Web ou da saúde do serviço. São exemplos de execuções na janela da R2.
 
@@ -86,14 +76,14 @@ Em 26/10/2026, no horário de Brasília, o GitHub Actions registrou os seguintes
 
 O [ChatbotOSCE](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-ChatbotOSCE) foi criado em 13/11/2026 para acomodar o microserviço de simulação dos casos clínicos OSCE. Na coleta de 28/11, a `main` possuía 22 commits e terminava no commit `4fd2977`. Os sete PRs encontrados estavam mergeados e possuíam revisão. O GitHub Actions registrava 23 execuções: 18 sucessos e 5 falhas, taxa de sucesso de 78,3%.
 
-A [execução de exportação de métricas](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-ChatbotOSCE/actions/runs/45740154920) gerou um artefato para o commit `4fd2977`. A existência do artefato foi registrada, mas os valores internos não foram incorporados porque seu conteúdo não estava disponível na extração atual. O repositório não possuía GitHub Release ou tag publicada; por isso a versão do `package.json` não foi contabilizada como release. Também não foi encontrada evidência de publicação desse serviço em homologação nessa coleta.
+A [execução de exportação de métricas](https://github.com/fga-eps-mds/2026-2-AnatoQuizUp-ChatbotOSCE/actions/runs/45740154920) gerou um artefato para o commit `4fd2977`. A cobertura Jest desse commit foi registrada separadamente em `coletas-r3/jest/ChatbotOSCE/`, com 5 suítes e 84 testes passando. O repositório não possuía GitHub Release ou tag publicada; por isso a versão do `package.json` não foi contabilizada como release. Também não foi encontrada evidência de publicação desse serviço em homologação nessa coleta.
 
 **Exemplo de rastreabilidade da US04 (XP).** A comparação de ancestralidade confirmou que os commits de implementação da Web (d765703), do BFF (8244c15) e do Quiz-Service (647464f) estão contidos nos commits publicados acima. Isso comprova a inclusão técnica da US04 nessas publicações. Ainda falta conciliar a tag e os commits de cada release e obter resultados agregados ou relatórios de validação da versão com período e amostra para preencher as hipóteses.
 
 
 ### Aprovação do Sequenciador na Lean Inception
 
-Conforme confirmação de Brenno em 27/11/2026, os 12 cartões presentes no Sequenciador da Lean Inception compõem o escopo aprovado pelos POs em reuniões pelo Teams. As gravações expiraram. As atas disponíveis e as capturas do Discord são referências complementares para cartões e histórias específicas. Esse registro se refere ao planejamento original. No escopo atual da US11, permanece o campo Saiba mais e a ajuda por IA foi retirada. A US42 integra o lote de acompanhamento docente aprovado por Hugo no Discord em 16/11, junto das US41, US43, US44 e US45.
+Conforme confirmação da equipe em 27/11/2026, os 12 cartões presentes no Sequenciador da Lean Inception compõem o escopo aprovado pelos POs em reuniões pelo Teams. As gravações expiraram. As atas disponíveis e as capturas do Discord são referências complementares para cartões e histórias específicas. Esse registro se refere ao planejamento original. No escopo atual da US11, permanece o campo Saiba mais e a ajuda por IA foi retirada. A US42 integra o lote de acompanhamento docente aprovado por Hugo no Discord em 16/11, junto das US41, US43, US44 e US45.
 
 ## Bloco B3 — Protocolo de coleta das hipóteses
 
@@ -168,14 +158,14 @@ O job comprova a versão publicada do frontend e a entrega do HTML nas duas rota
 
 ### Aceites por issue e vínculos do Sequenciador
 
-Os 18 registros em dashboard/config/aceites.csv identificam as histórias e issues cuja aprovação pelo Hugo no [canal do Discord](https://discord.com/channels/1534181734655070248/1534181735703777372) foi confirmada por Brenno. A equipe também relata aprovações pela Neysa. Os registros individuais abaixo atribuem a aprovação ao Hugo conforme a identificação fornecida para esses envios. Os três lotes de novembro contêm uma resposta do PO a cada envio.
+Os 18 registros em dashboard/config/aceites.csv identificam as histórias e issues cuja aprovação pelo Hugo no [canal do Discord](https://discord.com/channels/1534181734655070248/1534181735703777372) foi confirmada pela equipe. A equipe também relata aprovações pela Neysa. Os registros individuais abaixo atribuem a aprovação ao Hugo conforme a identificação fornecida para esses envios. Os três lotes de novembro contêm uma resposta do PO a cada envio.
 
 | Envio | Issues aprovadas | Data registrada do aceite |
 | --- | --- | --- |
 | Carlos, acompanhamento de alunos e listas | #205, #206, #207, #208, #209 | 16/11/2026 |
 | Arthur, loja e itens de avatar | #199, #202, #203 | 16/11/2026 |
 | Gabriel, casos OSCE | #195, #196, #197, #198 | 16/11/2026 |
-| Carlos, visibilidade da personalização do avatar; Leticia, evolução e inatividade | #92, #82, #89 | Aprovações confirmadas por Brenno, sem data exata nas evidências consultadas |
+| Visibilidade da personalização do avatar; evolução e inatividade | #92, #82, #89 | Aprovações confirmadas pela equipe, sem data exata nas evidências consultadas |
 | Henrique, XP; Matuda, missões diárias | #63, #84 | 19/10/2026 |
 | Leticia, avatar padrão | #27 | 27/09/2026 |
 

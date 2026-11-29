@@ -1,19 +1,16 @@
 # Dashboard Analítico da R3 — AnatoQuizUp
 
-Equipe: Carlos e Brenno.
-Entrega: segunda, 30/11/2026, até 06h (horário de Brasília), no Aprender 3.
 Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefatos novos ficam em `dashboard/r3/`, `dashboard/app_r3.py`, `dashboard/config/` e `coletas-r3/`.
 
-## Decisões D1 a D6 (guia, seção 3)
+## Decisões técnicas registradas
 
-| # | Decisão | Fonte | Responsável | Data |
-|---|---|---|---|---|
-| D1 | Divisão de blocos: A (configuração e CI/CD), B (escopo, aceites e hipóteses), C (custo e EVM), D (arquitetura), E (qualidade e PRs), F (riscos e pessoas), G (decisões, IA e Canvas) | Guia, seção 4 | Carlos e Brenno | 27/11/2026 |
-| D2 | Velocity com sprints de 7 dias, de segunda a domingo, a partir de 28/09. Mesmo critério do R2 (`calcular_velocity` em `app.py`). A velocity do R3 não é comparável à do R2, porque usa captura mais recente | Guia, seção 3, `app.py` | Carlos e Brenno | 27/11/2026 |
-| D3 | Data de corte: 30/11/2026, 06h (horário de Brasília) | Aprender 3, cronograma, semana 17 | Carlos e Brenno | 27/11/2026 |
-| D4 | Metas de cobertura: 85% para R1 e R2, 90% para R3 | Critérios de avaliação do cronograma | Carlos e Brenno | 27/11/2026 |
-| D5 | Horas reais: registro e consolidação do esforço individual para apuração do Custo Real (AC) | Planilha plano-de-custos-anatoquizup.xlsx, aba Horas, comunicado ao grupo em 28/11/2026 | Cada integrante, a própria linha | até 29/11/2026, 12h |
-| D6 | Orçamento de referência da R3 = BAC baseline (13 pessoas): R$ 19.676,14. Equipe efetiva para o AC: 10 integrantes, conforme célula "Equipe efetiva atual" da aba Parâmetros da planilha salva em c56b4f0 | docs/assets/plano-de-custos-anatoquizup.xlsx, abas Orçamento e Parâmetros | Carlos e Brenno | 28/11/2026 |
+| # | Decisão | Fonte |
+|---|---|---|
+| D2 | Velocity com sprints de 7 dias, de segunda a domingo, a partir de 28/09. Mesmo critério do R2 (`calcular_velocity` em `app.py`). A velocity do R3 não é comparável à do R2, porque usa captura mais recente | Guia, seção 3, `app.py` |
+| D3 | Data de corte: 30/11/2026, 06h (horário de Brasília) | Aprender 3, cronograma, semana 17 |
+| D4 | Metas de cobertura: 85% para R1 e R2, 90% para R3 | Critérios de avaliação do cronograma |
+| D5 | Consolidação do esforço individual para apuração do Custo Real (AC) | `docs/assets/plano-de-custos-anatoquizup.xlsx`, aba Horas |
+| D6 | Orçamento de referência da R3 = BAC baseline (13 pessoas): R$ 19.676,14. Equipe efetiva para o AC: 10 integrantes | `docs/assets/plano-de-custos-anatoquizup.xlsx`, abas Orçamento e Parâmetros |
 
 ## Decisões de implementação já tomadas
 
@@ -23,7 +20,7 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 - **Defeito de produto (proxy por PR):** correção de comportamento em `src/` de runtime, sem mocks nem testes. Classificação revisada em `dashboard/config/defeitos_revisados.csv`.
 - **E1 por issues:** a consulta paginada à API GitHub em 28/11, filtrando PRs, não encontrou issues reais nos quatro repositórios de código. Sem issues com rótulos/releases e sem captura arquivada, o painel informa a métrica exigida como indisponível; o proxy por PR fica separado.
 - **Release implantada:** só conta com SHA comprovado. Documentação sem SHA é categoria separada. A R3 é planejada, sem tag.
-- **Cobertura unitária:** Quiz-Service com registro em `coletas-r3/` (commit feb9996). Demais repositórios e níveis aparecem como lacuna.
+- **Cobertura Jest:** os cinco repositórios possuem ao menos um registro por nível em `coletas-r3/`. No BFF, a cobertura unitária foi medida; a suíte completa e a integração permanecem como lacunas declaradas.
 - **Resultado de sistema:** 9 aprovados, 2 falhas, 2 bloqueados, de 21 a 23/10/2026. Não é cobertura.
 - **Hierarquia Q-Rapids:** provisória. Mapeamento do time, baseado na ISO/IEC 25010. Aguarda validação do professor.
 - **Armazenamento:** saídas do R3 ficam em `coletas-r3/`. `analytics-raw-data/` é só para capturas brutas automáticas, lidas pelo R2 e pelo R3.
@@ -37,7 +34,7 @@ Base: app Streamlit do R2 (`dashboard/app.py`), que não é alterado. Os artefat
 - Capturas de issues com rótulos `bug`/`enhancement` e release atribuída nos quatro repositórios de código (E1).
 - Confirmação de que `mockAuthService` rodava em produção (PR 29 do Web).
 - Confirmação de que a mudança do fundo do avatar é correção, não funcionalidade nova (PR 53 do Web).
-- Captura de cobertura para BFF, Usuario-Service e Web na janela da R3.
+- Captura de cobertura completa e de integração para o BFF na janela da R3, após a correção dos testes do proxy ChatbotOSCE.
 
 ## Contratos
 
@@ -49,6 +46,6 @@ Os formatos de dados ficam em `dashboard/r3/CONTRATOS.md`. Este README registra 
 - V2 (runs × API): confere, com diferença explicada no Web (440 na captura, 441 na API).
 - V3 (PRs × leitor): confere.
 - V4 (índice composto): indisponível por falta de pesos aprovados.
-- V5 (aceites): pendente do grupo.
+- V5 (aceites): pendente; o comentário original de origem ainda não foi anexado.
 
 Detalhes em `CONTRATOS.md`, seção "Verificações de cálculo".
