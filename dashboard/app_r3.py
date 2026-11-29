@@ -361,8 +361,7 @@ else:
     )
     st.dataframe(pd.DataFrame(quiz["tipos"]), hide_index=True, width="stretch")
 
-for repo in ["BFF", "ChatbotOSCE"]:
-    st.info(f"Indisponível para {repo}: sem relatório de cobertura Jest na janela da R3.")
+    st.info("Indisponível para BFF: 6 testes do proxy ChatbotOSCE vermelhos na main; cobertura não registrada até a suíte passar.")
 
 st.subheader("Cobertura por nível de teste")
 st.info(

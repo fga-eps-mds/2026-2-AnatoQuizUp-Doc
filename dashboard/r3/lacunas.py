@@ -10,4 +10,5 @@ LACUNAS = [
     ("Cobertura Jest do BFF", "6 testes do proxy ChatbotOSCE vermelhos na main (ia-osce.spec.ts espera 502; código responde 503 desde ac0775f). Cobertura não registrada até a suíte passar.", "Não medido"),
     ("Cobertura Jest do Web", "Medida na main c1ba8d5 (139 suítes, 1137 testes passando); registro em coletas-r3/jest/Web/", "Medido"),
     ("Cobertura Jest do Usuario-Service", "Medida na main 5b4966d (58 suítes, 512 testes passando); banco de teste recriado; registro em coletas-r3/jest/Usuario-Service/", "Medido"),
+    ("Cobertura Jest do ChatbotOSCE", "Medida na main 4fd2977 (5 suítes, 84 testes passando); sem banco; registro em coletas-r3/jest/ChatbotOSCE/", "Medido"),
 ]
