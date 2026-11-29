@@ -383,3 +383,8 @@ st.info(
     "Confiabilidade e manutenibilidade como rating: a captura não traz reliability_rating nem sqale_rating. "
     "Desempenho e usabilidade: sem métrica no SonarCloud."
 )
+
+from dashboard.r3.paineis_brenno import mostrar_paineis_brenno
+
+st.divider()
+mostrar_paineis_brenno()
