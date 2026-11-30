@@ -54,4 +54,4 @@ Autor e revisor: pendentes de identificação. A síntese deve ser revista após
 
 | Data | Versão | Registro | Revisão |
 | --- | --- | --- | --- |
-| 30/11/2026 | 0.1 | Síntese preliminar de capturas e lacunas | Pendente |
+| 30/11/2026 | 0.1 | Síntese preliminar de capturas e lacunas | [Gabriel Freitas](https://github.com/gabrielfreitass1) |
