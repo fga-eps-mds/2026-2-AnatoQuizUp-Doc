@@ -487,8 +487,8 @@ st.caption("Não equivale à versão feb9996: os casos foram executados em deplo
 
 st.subheader("Hierarquia Q-Rapids")
 st.caption(
-    "Mapeamento do time, baseado na ISO/IEC 25010. Não é a hierarquia oficial do Q-Rapids. "
-    "Aguarda validação do professor."
+    "Mapeamento da equipe entre métricas, fatores e a ISO/IEC 25010. "
+    "Não é a hierarquia oficial do Q-Rapids e aguarda validação do professor."
 )
 st.dataframe(painel.qrapids(), hide_index=True, width="stretch")
 
