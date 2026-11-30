@@ -4,9 +4,9 @@
 
 A equipe comparou cartões de funcionalidade por esforço (**E**), valor de negócio (**$**), valor percebido de experiência (**♥**) e dificuldade técnica (fácil, médio, difícil). Esses sinais são estimativas relativas do workshop; não equivalem a horas, custo financeiro ou aceite do PO.
 
-![Cartão de revisão técnica da simulação OSCE](../../assets/images/lean-inception/figjam-revisao.png)
+![Quadro completo da revisão técnica, de negócio e UX](../../assets/images/lean-inception/figjam-revisao.png)
 
-*Marcações de esforço, valor e experiência atribuídas no workshop.*
+*Classificação visual de dificuldade e marcações relativas de esforço, valor e experiência do workshop.*
 
 ## Resultado produzido
 

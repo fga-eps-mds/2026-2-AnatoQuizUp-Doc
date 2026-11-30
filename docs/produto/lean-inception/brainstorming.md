@@ -4,10 +4,6 @@
 
 O brainstorming traduz objetivos e jornadas em possibilidades de interação. Seus cartões registram **ideias**; o [sequenciador](sequenciador.md) e o [backlog](../../backlog/visao-geral.md) fazem seleção e refinamento posteriores. Repetições de uma mesma ação entre ideação e clusters foram consolidadas nesta tabela.
 
-![Cartão do brainstorming sobre simulação OSCE](../../assets/images/lean-inception/figjam-ideia.png)
-
-*Ideia registrada na atividade 6, cujo recorte implementado é descrito abaixo.*
-
 ## Resultado produzido
 
 | Grupo do [quadro 6](https://www.figma.com/board/IwsqM1gCmdrS2ZrR8HgRGz/Vis%C3%A3o-do-Produto-AnatoQuizUP-2026-2?node-id=104-702) | Funcionalidades levantadas | Persona e tratamento posterior |

@@ -4,9 +4,9 @@
 
 Esta atividade procura responder para quem o produto existe, qual problema enfrenta, qual solução propõe e como se diferencia. O resultado é a formulação do workshop; a [visão institucional](../visao.md) incorpora também o replanejamento posterior.
 
-![Cartão da visão colaborativa no FigJam](../../assets/images/lean-inception/figjam-visao.png)
+![Quadro completo da atividade 1: Visão do Produto](../../assets/images/lean-inception/figjam-visao.png)
 
-*Cartão original da atividade 1; a tabela abaixo consolida os demais cartões.*
+*Quadro completo da atividade 1 no FigJam; a tabela abaixo organiza os cartões.*
 
 ## Resultado produzido
 

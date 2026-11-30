@@ -4,9 +4,9 @@
 
 O Canvas reúne pessoas, jornadas, recursos, resultados, métricas e restrições numa hipótese de versão utilizável. No [mural](https://www.figma.com/board/IwsqM1gCmdrS2ZrR8HgRGz/Vis%C3%A3o-do-Produto-AnatoQuizUP-2026-2?node-id=104-1312), ele aparece como **atividade 9**; a numeração 10 desta página resulta da separação editorial do [dimensionamento](dimensionamento.md).
 
-![Cartão de 16 semanas do Canvas MVP](../../assets/images/lean-inception/figjam-canvas-prazo.png) ![Cartão de casos OSCE no FigJam](../../assets/images/lean-inception/figjam-osce.png)
+![Canvas MVP completo com personas, jornadas, funcionalidades, métricas e cronograma](../../assets/images/lean-inception/figjam-canvas.png)
 
-*Cartões originais do Canvas e da revisão; o prazo e o OSCE são confrontados com as fontes posteriores.*
+*Quadro completo do Canvas MVP; o prazo e o OSCE são confrontados com as fontes posteriores.*
 
 ## Resultado produzido no quadro
 

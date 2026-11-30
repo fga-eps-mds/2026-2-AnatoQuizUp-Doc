@@ -4,9 +4,9 @@
 
 O sequenciador ordena possibilidades de produto em ondas. As regras escritas no mural limitam cada onda a **três cartões**, no máximo um vermelho, esforço agregado até **cinco E**, pelo menos quatro $ e quatro ♥ e dependências em ondas anteriores. A regra de distribuição pertence ao workshop; cumprir uma onda não é publicar uma release.
 
-![Marcador do MVP no sequenciador](../../assets/images/lean-inception/figjam-mvp-marco.png) ![Cartão da onda 5 para geração de questões com imagens](../../assets/images/lean-inception/figjam-onda5.png)
+![Sequenciador completo com as cinco ondas e o marco do MVP](../../assets/images/lean-inception/figjam-sequenciador.png)
 
-*Recortes do sequenciador: o MVP vem após a onda 4; a onda 5 não foi executada.*
+*Quadro completo do sequenciador: o MVP vem após a onda 4; a onda 5 não foi executada.*
 
 ## Resultado produzido
 

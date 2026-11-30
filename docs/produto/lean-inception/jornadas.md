@@ -4,9 +4,15 @@
 
 Uma jornada descreve o objetivo de uma persona e os pontos de contato previstos. É um cenário de uso **projetado no workshop**: suas etapas não comprovam telas implantadas nem validação de experiência com usuários.
 
-![Cartão da jornada de prática OSCE](../../assets/images/lean-inception/figjam-jornada.png)
+![Jornada 1: revisão de assuntos pela estudante](../../assets/images/lean-inception/figjam-jornada-1.png)
 
-*Recorte visual da jornada 2 do FigJam.*
+![Jornada 2: prática de consulta OSCE pela estudante](../../assets/images/lean-inception/figjam-jornada-2.png)
+
+![Jornada 3: criação e acompanhamento pela professora](../../assets/images/lean-inception/figjam-jornada-3.png)
+
+![Jornada 4: monitoramento pela administradora](../../assets/images/lean-inception/figjam-jornada-4.png)
+
+*As quatro jornadas completas do FigJam, na ordem numérica do mural.*
 
 ## Resultado produzido
 

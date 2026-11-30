@@ -4,10 +4,6 @@
 
 O dimensionamento detalha o trabalho sugerido para funcionalidades F1–F14. **Não existe atividade 8 independente no mural original:** as tarefas e tamanhos ficam abaixo da revisão técnica, e a área de médias atravessa visualmente sua divisa com o sequenciador. Esta página os apresenta separadamente para que a origem das estimativas possa ser examinada.
 
-![Cartão de premissas de capacidade no FigJam](../../assets/images/lean-inception/figjam-dimensionamento.png)
-
-*Premissa original; a unidade de “35 horas por semana” permanece ambígua.*
-
 ## Resultado produzido
 
 O quadro dispõe tarefas em faixas **P, M e G**. Exemplos: F1, itens de loja e sua interação com a plataforma; F2, opções de personalização do avatar; F3/F4, XP e moedas por tarefas educacionais; F5, ranking/elos; F6, permissões; F7, missões; F8, listas e acesso; F9, caso OSCE/chatbot; F11, relatório docente; F12, itens cosméticos; F14, geração de questões com imagens. F10 contém “filtrar questões por tipo”, retirado do Canvas MVP; parte dos cartões mantém comentários provisórios, portanto não deve ser usada como estimativa final sem revisão.

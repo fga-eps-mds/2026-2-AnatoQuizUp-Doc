@@ -4,9 +4,9 @@
 
 Participantes propuseram objetivos individuais e reuniram cartões em clusters. O agrupamento mostra a direção exploratória do produto; a ordem das entregas foi definida posteriormente no sequenciador e no roadmap.
 
-![Cartão de objetivo relacionado à simulação OSCE](../../assets/images/lean-inception/figjam-objetivo.png)
+![Quadro completo da atividade 3: Objetivos do Negócio](../../assets/images/lean-inception/figjam-objetivo.png)
 
-*Objetivo registrado na atividade 3; a situação atual é indicada na tabela.*
+*Ideação e agrupamento dos objetivos da atividade 3; a situação posterior é indicada na tabela.*
 
 ## Resultado produzido
 

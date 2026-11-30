@@ -4,9 +4,9 @@
 
 O quadro explicita o caráter do produto e suas fronteiras. Os itens abaixo são agrupamentos editoriais dos cartões do [quadro 2](https://www.figma.com/board/IwsqM1gCmdrS2ZrR8HgRGz/Vis%C3%A3o-do-Produto-AnatoQuizUP-2026-2?node-id=50-1042); não são uma lista de histórias aprovadas.
 
-![Cartão de limite do produto no FigJam](../../assets/images/lean-inception/figjam-limite.png)
+![Quadro completo da atividade 2: É, Não é, Faz e Não faz](../../assets/images/lean-inception/figjam-limite.png)
 
-*Exemplo de limite registrado no quadrante “Não faz”.*
+*Os quatro quadrantes originais da atividade 2, distribuídos em dois grupos no mural.*
 
 ## Resultado produzido
 

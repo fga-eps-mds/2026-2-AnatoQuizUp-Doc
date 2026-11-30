@@ -4,9 +4,9 @@
 
 As personas descrevem necessidades, comportamentos e responsabilidades consideradas no workshop. Os dados biográficos abaixo são exclusivamente os cartões do [quadro 4](https://www.figma.com/board/IwsqM1gCmdrS2ZrR8HgRGz/Vis%C3%A3o-do-Produto-AnatoQuizUP-2026-2?node-id=103-890); são representações da equipe, não entrevistas comprovadas.
 
-![Retrato de Mariana no FigJam](../../assets/images/lean-inception/persona-mariana.png) ![Retrato de Laura no FigJam](../../assets/images/lean-inception/persona-laura.png) ![Retrato de Renata no FigJam](../../assets/images/lean-inception/persona-renata.png)
+![Quadro completo da atividade 4: Personas Mariana, Laura e Renata](../../assets/images/lean-inception/figjam-personas.png)
 
-*Retratos existentes no quadro de personas; os perfis textuais são descritos abaixo.*
+*Quadro original com perfil, comportamento e necessidades das três personas.*
 
 ## Resultado produzido
 
