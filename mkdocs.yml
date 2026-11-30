@@ -75,8 +75,11 @@ nav:
     - Análise do dashboard R2: dashboard-r2.md
     - Dashboard Analítico R3: dashboard-r3.md
     - Quadro de Conhecimento: metodologia/quadro-conhecimento.md
+    - Encerramento do semestre (minuta): relatorios/encerramento-semestre.md
 
   - Qualidade:
+    - Plano de Qualidade R3 (proposta): qualidade/plano-qualidade-r3.md
+    - Avaliação de qualidade (preliminar): qualidade/avaliacao-final.md
     - Roteiro de Testes: qualidade/roteiro-testes.md
     - Resultados dos Testes: qualidade/resultados-testes.md
     - Validação da R2: qualidade/validacao-r2.md
