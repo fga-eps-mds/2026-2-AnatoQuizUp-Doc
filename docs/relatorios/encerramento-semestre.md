@@ -31,4 +31,4 @@ Fontes: [relatório de histórias](historias-planejadas-aceitas.md), [relatório
 
 | Data | Versão | Alteração | Revisão |
 | --- | --- | --- | --- |
-| 30/11/2026 | 0.1 | Minuta documental de encerramento e levantamento das lacunas de IA | Pendente |
+| 30/11/2026 | 0.1 | Minuta documental de encerramento e levantamento das lacunas de IA | [Gabriel Freitas](https://github.com/gabrielfreitass1) |
