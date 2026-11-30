@@ -32,6 +32,33 @@ class DashboardR3Test(unittest.TestCase):
         ).run()
         self.assertEqual([], list(app.exception))
 
+        tabelas = [elemento.value for elemento in app.dataframe]
+        evm = next(t for t in tabelas if {"BAC", "PV", "EV", "AC", "Método"} <= set(t.columns))
+        self.assertAlmostEqual(19113.96, float(evm.loc["R3", "PV"]), places=2)
+        self.assertAlmostEqual(19676.14, float(evm.loc["R3", "EV"]), places=2)
+        self.assertAlmostEqual(9483.69, float(evm.loc["R3", "AC"]), places=2)
+
+        capacidade = next(
+            t for t in tabelas if "Capacidade realizada aproximada (h)" in t.columns
+        )
+        realizada_r3 = capacidade.loc[
+            capacidade["Release"] == "R3", "Capacidade realizada aproximada (h)"
+        ].iloc[0]
+        self.assertAlmostEqual(376.5, float(realizada_r3), places=2)
+
+        canvas = next(
+            t for t in tabelas
+            if {"US planejadas", "PV (R$)", "Cobertura Quiz-Service (linhas, %)"} <= set(t.columns)
+        )
+        self.assertNotEqual("-", canvas.loc[canvas["Release"] == "R1", "PV (R$)"].iloc[0])
+        self.assertNotEqual("-", canvas.loc[canvas["Release"] == "R2", "AC (R$)"].iloc[0])
+
+        ci_main = next(t for t in tabelas if "CD main: taxa (%)" in t.columns)
+        taxa_chatbot = ci_main.loc[
+            ci_main["Repositório"] == "ChatbotOSCE", "CD main: taxa (%)"
+        ].iloc[0]
+        self.assertEqual("Indisponível", taxa_chatbot)
+
 
 if __name__ == "__main__":
     unittest.main()

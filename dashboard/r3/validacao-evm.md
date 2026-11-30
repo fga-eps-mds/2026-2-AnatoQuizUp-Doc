@@ -1,62 +1,57 @@
-# Validacao do EVM da R3
+# Validação do EVM da R3
 
-Data da validacao local: 28/11/2026.
+Data da validação local: 29/11/2026.
 
 ## Fontes e regras
 
-- BACs e periodos: `docs/produto/plano-de-custos.md`, versao 2.1.
-- Formula preservada: `calcular_evm` de `dashboard/app.py`.
-- Escopo: quantidade de US implementadas dividida pela quantidade de US planejadas, com peso igual por falta de story points.
-- R1: o registro historico disponivel usa 6 de 11 itens, conforme `docs/dashboards.md`.
-- R2: o fechamento das issues permanece como evidencia historica de implementacao no recorte disponivel.
-- R3: 13 US funcionais confirmadas no ZenHub, distribuidas em EP05 (4), EP06 (4) e EP07 (5). Os dois agrupamentos de documentacao nao entram no baseline funcional.
-- AC, CPI e CV usam horas reconstruidas retrospectivamente e devem ser interpretados como aproximados.
-- R1 usa 11 integrantes; R2 e R3 usam 10. Leonardo participou somente da R1.
+- BACs e períodos: `docs/produto/plano-de-custos.md`, versão 2.1.
+- Fórmula preservada: `calcular_evm` de `dashboard/app.py`.
+- Escopo: quantidade de US implementadas dividida pela quantidade planejada, com peso igual por falta de story points.
+- R1: registro histórico de 6 de 11 itens, conforme `docs/dashboards.md`.
+- R2: fechamento das issues como evidência histórica no recorte disponível.
+- R3: 13 US funcionais implementadas no ZenHub, distribuídas em EP05, EP06 e EP07.
+- R1 e R2 usam horas retrospectivas estimadas; R3 usa 376,5 horas informadas na planilha.
+- O AC da R3 preserva a precisão interna da planilha; R$ 25,19 é apenas a taxa arredondada para exibição.
 
-## Conferencia independente
+## Conferência por release
 
-Formulas recalculadas:
+Fórmulas:
 
 - PPC = dias decorridos / dias da release, limitado a 100%.
-- APC = US fechadas / US do recorte.
-- PV = PPC x BAC.
-- EV = APC x BAC.
+- APC = itens ou US implementadas / total do recorte.
+- PV = PPC × BAC.
+- EV = APC × BAC.
 - SPI = EV / PV.
-- SV = EV - PV.
+- AC = horas consideradas × custo-hora.
+- CPI = EV / AC.
 
-| Release | Corte | US implementadas / planejadas | BAC | PV | EV | AC aprox. | SPI | CPI aprox. | SV | CV aprox. |
+| Release | Corte | Implementadas / planejadas | BAC | PV | EV | AC aprox. | SPI | CPI aprox. | SV | CV aprox. |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| R1 | 27/09/2026 | 6/11* | R$ 23.611,37 | R$ 23.611,37 | R$ 12.878,93 | R$ 11.637,78 | 0,55 | 1,11 | -R$ 10.732,44 | R$ 1.241,15 |
-| R2 | 25/10/2026 | 3/5 | R$ 15.740,92 | R$ 15.740,92 | R$ 9.444,55 | R$ 7.053,20 | 0,60 | 1,34 | -R$ 6.296,37 | R$ 2.391,35 |
-| R3 | 28/11/2026 | 13/13 | R$ 19.676,14 | R$ 19.113,96 | R$ 19.676,14 | R$ 15.114,00 | 1,03 | 1,30 | R$ 562,18 | R$ 4.562,14 |
+| R1 | 27/09/2026 | 6/11 itens | R$ 23.611,37 | R$ 23.611,37 | R$ 12.878,93 | R$ 11.637,78 | 0,55 | 1,11 | -R$ 10.732,44 | R$ 1.241,15 |
+| R2 | 25/10/2026 | 3/5 US | R$ 15.740,92 | R$ 15.740,92 | R$ 9.444,55 | R$ 7.053,20 | 0,60 | 1,34 | -R$ 6.296,37 | R$ 2.391,35 |
+| R3 | 28/11/2026 | 13/13 US | R$ 19.676,14 | R$ 19.113,96 | R$ 19.676,14 | R$ 9.483,69 | 1,03 | 2,07 | R$ 562,18 | R$ 10.192,45 |
 
-\* Na R1, a fonte historica chama a unidade de itens. A interface preserva a coluna solicitada com a legenda de que R1 nao possui baseline historica em US.
+## Conferência acumulada da planilha AgileEVM
 
-## Resultado da verificacao
+A linha S15 é preservada separadamente no painel para a verificação manual exigida pelo guia. Ela representa o acumulado do projeto até a R3 e não é misturada à comparação isolada entre releases.
 
-- [x] Os valores calculados pelo modulo R3 coincidem com o recalculo independente acima.
-- [x] O BAC da R3 deixou de ser nulo e passou a vir de `metas.json`.
-- [x] AC, CPI e CV são calculados a partir da estimativa retrospectiva e identificados como aproximados.
-- [x] O calculo R3 reutiliza a funcao `calcular_evm` preservada de `dashboard/app.py` sem executar a interface da R2.
-- [x] A baseline funcional da R3 considera somente EP05, EP06 e EP07: 13 US implementadas.
-- [ ] Carlos deve conferir uma release e registrar o aceite desta validacao antes do encerramento do bloco.
+| Sprint | PV acumulado | EV acumulado | AC acumulado | SPI | CPI | SV acumulado | CV acumulado |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S15 | R$ 59.028,43 | R$ 57.341,91 | R$ 9.483,69 | 0,97 | 6,05 | -R$ 1.686,53 | R$ 47.858,22 |
 
-## Decisao C-D1 - tratamento das horas aproximadas
+## Resultado da verificação
 
-**Causa:** nao existem horas reais preenchidas por integrante e semana, mas a equipe forneceu uma aproximacao de carga semanal.
+- [x] A comparação principal usa valores isolados e comparáveis por release.
+- [x] A conferência acumulada reproduz a linha S15 da planilha AgileEVM.
+- [x] R1 e R2 usam estimativas retrospectivas explicitamente identificadas.
+- [x] R3 usa as horas informadas na planilha, sem substituí-las pela capacidade prevista de 600 horas.
+- [x] Canvas Analytics e painel EVM usam os mesmos totais.
+- [x] A baseline funcional da R3 considera somente EP05, EP06 e EP07.
 
-**Analise:** sem a estimativa, AC, CPI e CV ficariam indisponiveis. A equipe autorizou o uso aproximado desde que a natureza nao exata estivesse visivel.
+## Decisão C-D1 — tratamento das horas
 
-**Decisao:** preencher `horas.csv` com a reconstrucao aproximada de 7 h semanais por integrante na R1/R2 e 12 h na R3. Leonardo participou somente da R1; portanto, a R1 tem 11 integrantes e a R2/R3 têm 10.
+**Causa:** R1 e R2 não possuem apontamentos completos, enquanto a R3 possui horas informadas por integrante e semana.
 
-**Resultado:** AC, CPI e CV passaram a ser calculados, mas a interface e a documentação os classificam explicitamente como aproximados, não como medições exatas.
+**Decisão:** estimar retrospectivamente R1 e R2 com 7 horas semanais por integrante; usar as 376,5 horas registradas para a R3. A capacidade prevista da R3, de 600 horas, não é tratada como capacidade realizada.
 
-## Decisao C-D2 - baseline funcional e estado das US da R3
-
-**Causa:** no corte de 28/11, as 13 US estavam implementadas, enquanto o aceite final dos POs ainda não havia sido realizado.
-
-**Analise:** o EVM deve medir o trabalho implementado sem confundir implementação com a validação final do produto. O ZenHub organiza a R3 em cinco agrupamentos, mas dois deles são tarefas de documentação e não fazem parte do escopo funcional.
-
-**Decisao:** usar como baseline funcional somente EP05, EP06 e EP07, totalizando 13 US. O EVM usa 13/13 implementadas; o aceite dos POs permanece no painel de escopo.
-
-**Resultado:** o EVM representa o desenvolvimento concluido sem misturar tarefas de documentacao ou o atraso administrativo no fechamento das issues.
+**Resultado:** AC, CPI e CV permanecem aproximados, mas a origem de cada release fica explícita e os valores de capacidade, EVM e Canvas permanecem coerentes.

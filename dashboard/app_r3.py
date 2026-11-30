@@ -25,6 +25,9 @@ SECOES = [
     ("releases", "Releases e implantação", "Tags, orçamento e deploy"),
     ("defeitos", "Defeitos e mudanças", "Evidências e revisão auxiliar"),
     ("qualidade", "Qualidade do produto", "SonarCloud, Jest e Q-Rapids"),
+    ("evm", "EVM e custos", "Planejado, agregado e custo aproximado"),
+    ("riscos", "Riscos, pessoas e cadência", "Riscos, capacidade e entregas"),
+    ("decisoes", "Decisões gerenciais", "Decisões e resultados verificados"),
     ("canvas", "Canvas Analytics", "Síntese integrada da R3"),
 ]
 
@@ -196,8 +199,7 @@ else:
         "ci_main_sem_1a_tentativa", "cd_main_execucoes", "cd_main_quebras",
         "cd_main_taxa_%", "cd_main_sem_1a_tentativa",
     ]
-    st.dataframe(
-        ci[colunas_main].rename(columns={
+    tabela_main = ci[colunas_main].rename(columns={
             "repositorio": "Repositório",
             "ci_main_execucoes": "CI main: execuções",
             "ci_main_quebras": "CI main: quebras 1ª tentativa",
@@ -207,9 +209,11 @@ else:
             "cd_main_quebras": "CD main: quebras 1ª tentativa",
             "cd_main_taxa_%": "CD main: taxa (%)",
             "cd_main_sem_1a_tentativa": "CD main: sem dado 1ª tentativa",
-        }),
-        hide_index=True, width="stretch",
+        })
+    tabela_main["CD main: taxa (%)"] = tabela_main["CD main: taxa (%)"].map(
+        lambda valor: "Indisponível" if pd.isna(valor) else f"{valor:.1f}",
     )
+    st.dataframe(tabela_main, hide_index=True, width="stretch")
     st.caption(
         "CD na main é tentativa de implantação, não commit implantado. "
         "O commit implantado é verificado na seção de releases."
@@ -497,26 +501,39 @@ st.caption(
 from dashboard.r3.paineis_gestao import mostrar_paineis_gestao
 
 st.divider()
-mostrar_paineis_gestao()
+totais_gestao = mostrar_paineis_gestao()
 
-from dashboard.r3.canvas import linha_r3_escopo, linha_r3_custo, linha_qualidade
+from dashboard.r3.canvas import linha_custo_evm, linha_r3_escopo, linha_qualidade
 
 ancora("canvas")
 st.header("Canvas Analytics")
 aceites_df = pd.read_csv(RAIZ / "dashboard" / "config" / "aceites.csv")
-canvas_r3 = {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade()}
+evm_por_release = {registro["Release"]: registro for registro in totais_gestao}
+linhas_canvas = []
+for release in ("R1", "R2"):
+    registro = evm_por_release[release]
+    implementadas, planejadas = registro["US implementadas / US planejadas"].split("/")
+    linhas_canvas.append({
+        "Release": release,
+        "US planejadas": f"{planejadas} itens" if release == "R1" else planejadas,
+        "US aprovadas": "-",
+        "US implementadas": f"{implementadas} itens" if release == "R1" else implementadas,
+        **linha_custo_evm(registro),
+    })
 
-from dashboard.r3.canvas import linha_release_sem_dado
-linhas_canvas = [
-    linha_release_sem_dado("R1"),
-    linha_release_sem_dado("R2"),
-    {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade(), "Release": "R3"},
-]
+linhas_canvas.append({
+    **linha_r3_escopo(aceites_df),
+    **linha_custo_evm(evm_por_release["R3"]),
+    **linha_qualidade(),
+})
 
 st.dataframe(pd.DataFrame(linhas_canvas).astype("string").fillna("—"), hide_index=True, width="stretch")
 
 
-st.caption("R1 e R2: só BAC do plano; demais células sem fonte no export AgileEVM (ver tabela de estado). R3 lida das funções de origem, sem recálculo.")
+st.caption(
+    "Custos e prazos usam os mesmos valores do painel EVM por release. "
+    "Na R1, a unidade histórica disponível é item, não US; o aceite documental de R1 e R2 permanece indisponível."
+)
 
 from dashboard.r3.estado import mostrar_estado
 
