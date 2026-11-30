@@ -76,7 +76,7 @@ st.markdown(
     """
     <style>
     :root {
-        --r3-bg: #f3f6fa;
+        --r3-bg: #e9eef5;
         --r3-surface: #ffffff;
         --r3-border: #dfe6ef;
         --r3-text: #172033;
@@ -88,7 +88,7 @@ st.markdown(
         color: var(--r3-text);
     }
     [data-testid="stHeader"] {
-        background: rgba(243, 246, 250, 0.92);
+        background: rgba(233, 238, 245, 0.92);
         border-bottom: 1px solid var(--r3-border);
     }
     [data-testid="stSidebar"] {
