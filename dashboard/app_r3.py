@@ -25,6 +25,9 @@ SECOES = [
     ("releases", "Releases e implantação", "Tags, orçamento e deploy"),
     ("defeitos", "Defeitos e mudanças", "Evidências e revisão auxiliar"),
     ("qualidade", "Qualidade do produto", "SonarCloud, Jest e Q-Rapids"),
+    ("evm", "EVM e custos", "Planejado, agregado e custo aproximado"),
+    ("riscos", "Riscos, pessoas e cadência", "Riscos, capacidade e entregas"),
+    ("decisoes", "Decisões gerenciais", "Decisões e resultados verificados"),
     ("canvas", "Canvas Analytics", "Síntese integrada da R3"),
 ]
 
@@ -76,7 +79,7 @@ st.markdown(
     """
     <style>
     :root {
-        --r3-bg: #f3f6fa;
+        --r3-bg: #e9eef5;
         --r3-surface: #ffffff;
         --r3-border: #dfe6ef;
         --r3-text: #172033;
@@ -88,7 +91,7 @@ st.markdown(
         color: var(--r3-text);
     }
     [data-testid="stHeader"] {
-        background: rgba(243, 246, 250, 0.92);
+        background: rgba(233, 238, 245, 0.92);
         border-bottom: 1px solid var(--r3-border);
     }
     [data-testid="stSidebar"] {
@@ -196,8 +199,7 @@ else:
         "ci_main_sem_1a_tentativa", "cd_main_execucoes", "cd_main_quebras",
         "cd_main_taxa_%", "cd_main_sem_1a_tentativa",
     ]
-    st.dataframe(
-        ci[colunas_main].rename(columns={
+    tabela_main = ci[colunas_main].rename(columns={
             "repositorio": "Repositório",
             "ci_main_execucoes": "CI main: execuções",
             "ci_main_quebras": "CI main: quebras 1ª tentativa",
@@ -207,9 +209,11 @@ else:
             "cd_main_quebras": "CD main: quebras 1ª tentativa",
             "cd_main_taxa_%": "CD main: taxa (%)",
             "cd_main_sem_1a_tentativa": "CD main: sem dado 1ª tentativa",
-        }),
-        hide_index=True, width="stretch",
+        })
+    tabela_main["CD main: taxa (%)"] = tabela_main["CD main: taxa (%)"].map(
+        lambda valor: "Indisponível" if pd.isna(valor) else f"{valor:.1f}",
     )
+    st.dataframe(tabela_main, hide_index=True, width="stretch")
     st.caption(
         "CD na main é tentativa de implantação, não commit implantado. "
         "O commit implantado é verificado na seção de releases."
@@ -365,18 +369,32 @@ else:
     # Versões técnicas dos serviços
     st.subheader("Versões técnicas dos serviços")
     st.caption(
-        "Tags 0.0.x apontam para commits que se repetem entre tags (criadas em lote). "
-        "Não contam como releases distintas."
+        "Cada linha representa uma versão técnica. O Web aparece duas vezes porque possui "
+        "as versões 0.0.7 e 0.0.5, associadas a commits diferentes. Tags que apontam para "
+        "o mesmo commit não contam como releases distintas."
     )
-    tecnicas = releases[releases["repo"] != "Doc"]
-    observacoes = [
-        f"{linha.repo} {linha.tag}: {linha.observacao}"
-        for linha in tecnicas[["repo", "tag", "observacao"]].dropna(subset=["observacao"]).itertuples()
-    ]
-    if observacoes:
-        st.caption("Observações: " + " · ".join(observacoes))
+    tecnicas = releases[releases["repo"] != "Doc"].copy()
+
+    def situacao_deploy(linha: pd.Series) -> str:
+        registro = str(linha["deploy_homologacao"]).casefold()
+        observacao = str(linha.get("observacao", "")).casefold()
+        if registro.startswith("sim"):
+            return "Comprovado por SHA"
+        if "netlify" in observacao and "sem sha" in observacao:
+            return "Documentado no Netlify; SHA não comprovado"
+        return "Sem evidência de deploy vinculada ao SHA"
+
+    tecnicas["Situação do deploy"] = tecnicas.apply(situacao_deploy, axis=1)
+    tabela_tecnicas = tecnicas[["repo", "tag", "commit", "Situação do deploy", "observacao"]].rename(
+        columns={
+            "repo": "Repositório",
+            "tag": "Versão",
+            "commit": "Commit",
+            "observacao": "Evidência / observação",
+        }
+    )
     st.dataframe(
-        tecnicas[["repo", "tag", "commit", "deploy_homologacao"]],
+        tabela_tecnicas,
         hide_index=True, width="stretch",
     )
 
@@ -438,21 +456,81 @@ sonar = painel.sonar_metricas(meta_cobertura_r3)
 if sonar.empty:
     st.caption("Indisponível: nenhuma captura SonarCloud compatível encontrada.")
 else:
-    st.dataframe(sonar, hide_index=True, width="stretch")
-    contribuicoes = sonar[sonar["status"].isin(["Meta atingida", "Abaixo da meta"])]
-    st.subheader("Fatores comparáveis com meta definida")
-    if contribuicoes.empty:
-        st.caption("Só a cobertura tem meta definida (R3).")
-    else:
-        st.dataframe(
-            contribuicoes[["repositorio", "metrica", "valor", "meta", "contribuicao"]],
-            hide_index=True, width="stretch",
+    metricas_resumo = [
+        "coverage", "duplicated_lines_density", "complexity", "security_rating",
+        "tests", "test_failures", "test_errors",
+    ]
+    resumo = (
+        sonar[sonar["metrica"].isin(metricas_resumo)]
+        .pivot_table(
+            index=["repositorio", "captura_utc", "commit"],
+            columns="metrica", values="valor", aggfunc="first",
         )
-    st.caption(
-        "Somente a cobertura tem meta registrada (R3). Para as outras métricas, "
-        "meta e contribuição ficam indisponíveis até haver limiares/pesos aprovados; "
-        "não se calcula um índice composto sem essa regra."
+        .reset_index()
     )
+    for coluna in metricas_resumo:
+        if coluna not in resumo:
+            resumo[coluna] = "Indisponível"
+
+    def nota_seguranca(valor: object) -> str:
+        try:
+            nota = int(float(valor))
+        except (TypeError, ValueError):
+            return "Indisponível"
+        return {1: "A", 2: "B", 3: "C", 4: "D", 5: "E"}.get(nota, str(valor))
+
+    resumo["security_rating"] = resumo["security_rating"].map(nota_seguranca)
+    resumo["commit"] = resumo["commit"].fillna("Indisponível").astype(str).str[:7]
+    resumo = resumo.rename(columns={
+        "repositorio": "Repositório",
+        "captura_utc": "Captura (UTC)",
+        "commit": "Commit",
+        "coverage": "Cobertura (%)",
+        "duplicated_lines_density": "Duplicação (%)",
+        "complexity": "Complexidade",
+        "security_rating": "Segurança",
+        "tests": "Testes",
+        "test_failures": "Falhas",
+        "test_errors": "Erros",
+    })
+    st.dataframe(resumo, hide_index=True, width="stretch")
+    st.caption(
+        "Segurança segue a classificação do SonarCloud (A é a melhor nota). As demais "
+        "métricas são apresentadas como diagnóstico; sem limite aprovado, não são marcadas "
+        "como boas ou ruins."
+    )
+
+    cobertura = sonar[sonar["metrica"] == "coverage"].copy()
+    st.subheader("Cobertura comparada à meta da R3")
+    if cobertura.empty:
+        st.caption("Indisponível: não há medição de cobertura para comparar com a meta.")
+    else:
+        cobertura = cobertura[["repositorio", "valor", "meta", "status", "contribuicao"]].rename(
+            columns={
+                "repositorio": "Repositório",
+                "valor": "Cobertura (%)",
+                "meta": "Meta da R3",
+                "status": "Situação da cobertura",
+                "contribuicao": "Diferença para a meta",
+            }
+        )
+        st.dataframe(cobertura, hide_index=True, width="stretch")
+    st.caption(
+        "A cobertura é a única métrica com meta aprovada para a R3. Por isso, não são "
+        "exibidas metas artificiais nem um índice composto para as outras medições."
+    )
+    with st.expander("Ver rastreabilidade técnica das capturas SonarCloud"):
+        detalhes_sonar = sonar[[
+            "repositorio", "metrica", "valor", "subcaracteristica", "captura_utc", "commit"
+        ]].rename(columns={
+            "repositorio": "Repositório",
+            "metrica": "Métrica técnica",
+            "valor": "Valor",
+            "subcaracteristica": "Característica de qualidade",
+            "captura_utc": "Captura (UTC)",
+            "commit": "Commit",
+        })
+        st.dataframe(detalhes_sonar, hide_index=True, width="stretch")
 
 st.caption(
     "Cobertura unitária por Jest: registro em coletas-r3/ (commit feb9996, branch main). "
@@ -483,8 +561,8 @@ st.caption("Não equivale à versão feb9996: os casos foram executados em deplo
 
 st.subheader("Hierarquia Q-Rapids")
 st.caption(
-    "Mapeamento do time, baseado na ISO/IEC 25010. Não é a hierarquia oficial do Q-Rapids. "
-    "Aguarda validação do professor."
+    "Mapeamento da equipe entre métricas, fatores e a ISO/IEC 25010. "
+    "Não é a hierarquia oficial do Q-Rapids e aguarda validação do professor."
 )
 st.dataframe(painel.qrapids(), hide_index=True, width="stretch")
 
@@ -497,26 +575,39 @@ st.caption(
 from dashboard.r3.paineis_gestao import mostrar_paineis_gestao
 
 st.divider()
-mostrar_paineis_gestao()
+totais_gestao = mostrar_paineis_gestao()
 
-from dashboard.r3.canvas import linha_r3_escopo, linha_r3_custo, linha_qualidade
+from dashboard.r3.canvas import linha_custo_evm, linha_r3_escopo, linha_qualidade
 
 ancora("canvas")
 st.header("Canvas Analytics")
 aceites_df = pd.read_csv(RAIZ / "dashboard" / "config" / "aceites.csv")
-canvas_r3 = {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade()}
+evm_por_release = {registro["Release"]: registro for registro in totais_gestao}
+linhas_canvas = []
+for release in ("R1", "R2"):
+    registro = evm_por_release[release]
+    implementadas, planejadas = registro["US implementadas / US planejadas"].split("/")
+    linhas_canvas.append({
+        "Release": release,
+        "US planejadas": f"{planejadas} itens" if release == "R1" else planejadas,
+        "US aprovadas": "-",
+        "US implementadas": f"{implementadas} itens" if release == "R1" else implementadas,
+        **linha_custo_evm(registro),
+    })
 
-from dashboard.r3.canvas import linha_release_sem_dado
-linhas_canvas = [
-    linha_release_sem_dado("R1"),
-    linha_release_sem_dado("R2"),
-    {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade(), "Release": "R3"},
-]
+linhas_canvas.append({
+    **linha_r3_escopo(aceites_df),
+    **linha_custo_evm(evm_por_release["R3"]),
+    **linha_qualidade(),
+})
 
 st.dataframe(pd.DataFrame(linhas_canvas).astype("string").fillna("—"), hide_index=True, width="stretch")
 
 
-st.caption("R1 e R2: só BAC do plano; demais células sem fonte no export AgileEVM (ver tabela de estado). R3 lida das funções de origem, sem recálculo.")
+st.caption(
+    "Custos e prazos usam os mesmos valores do painel EVM por release. "
+    "Na R1, a unidade histórica disponível é item, não US; o aceite documental de R1 e R2 permanece indisponível."
+)
 
 from dashboard.r3.estado import mostrar_estado
 

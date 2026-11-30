@@ -2,6 +2,7 @@
 from datetime import date, datetime, timedelta
 import json
 from pathlib import Path
+import unicodedata
 
 import pandas as pd
 import streamlit as st
@@ -18,7 +19,45 @@ def ler_csv(nome):
     return pd.read_csv(CONFIG / nome)
 
 
+def estimar_horas_retrospectivas(inicio, fim, integrantes, horas_semanais):
+    """Estima esforço proporcional ao período quando não houve apontamento."""
+    if fim < inicio:
+        return 0.0
+    semanas = ((fim - inicio).days + 1) / 7
+    return float(integrantes) * float(horas_semanais) * semanas
+
+
+def _nome_normalizado(nome):
+    texto = unicodedata.normalize("NFKD", str(nome))
+    return " ".join(
+        "".join(ch for ch in texto if not unicodedata.combining(ch))
+        .casefold().split()
+    )
+
+
+def aplicar_horas_realizadas_r3(pessoas, horas):
+    """Substitui a capacidade realizada da R3 pelas horas registradas."""
+    resultado = pessoas.copy()
+    resultado["capacidade_realizada"] = pd.to_numeric(
+        resultado["capacidade_realizada"], errors="coerce",
+    ).astype("Float64")
+    horas_por_nome = (
+        horas.assign(horas=pd.to_numeric(horas["horas"], errors="coerce"))
+        .groupby("integrante", as_index=False)["horas"].sum()
+    )
+    registros = [
+        (_nome_normalizado(linha.integrante), float(linha.horas))
+        for linha in horas_por_nome.itertuples()
+    ]
+    for indice, linha in resultado.loc[resultado["periodo"] == "R3"].iterrows():
+        tokens = set(_nome_normalizado(linha["integrante"]).split())
+        encontrados = [valor for nome, valor in registros if tokens <= set(nome.split())]
+        resultado.at[indice, "capacidade_realizada"] = encontrados[0] if len(encontrados) == 1 else pd.NA
+    return resultado
+
+
 def mostrar_evm(horas):
+    st.markdown('<span id="evm"></span>', unsafe_allow_html=True)
     st.header("EVM Ágil")
     caminho_metas = CONFIG / "metas.json"
     metas = json.loads(caminho_metas.read_text(encoding="utf-8")) if caminho_metas.exists() else {}
@@ -63,11 +102,18 @@ def mostrar_evm(horas):
         premissa = estimativas_config["premissas"][nome]
         integrantes = int(premissa["integrantes"])
         horas_semanais = float(premissa["horas_semanais_por_integrante"])
-        horas_estimadas = sum(valores)
+        if nome in {"R1", "R2"}:
+            horas_estimadas = estimar_horas_retrospectivas(
+                inicio, corte_release, integrantes, horas_semanais,
+            )
+            valores_calculo = [horas_estimadas] if horas_estimadas else []
+        else:
+            horas_estimadas = sum(valores)
+            valores_calculo = valores
         estimativas.append({
             "Release": nome,
-            "Horas estimadas": round(horas_estimadas, 2),
-            "Custo estimado (R$)": round(horas_estimadas * custo_hora, 2),
+            "Horas consideradas": round(horas_estimadas, 2),
+            "Custo aproximado (R$)": round(horas_estimadas * custo_hora, 2),
         })
         if nome == "R3":
             exportado = pd.read_csv(CONFIG / "evm-agil.csv")
@@ -76,24 +122,26 @@ def mostrar_evm(horas):
                 "Release": nome,
                 "Corte": corte_release.strftime("%d/%m/%Y"),
                 "US implementadas / US planejadas": f"{concluidos}/{total}" if total else "Indisponível",
-                "BAC": release.get("orcamento", "Indisponível"),
-                "PPC": "—",
-                "APC": "—",
-                "PV": float(linha["PV (R$)"]),
-                "EV": float(linha["EV (R$)"]),
-                "AC": float(linha["AC (R$)"]),
-                "SPI": round(float(linha["SPI"]), 2),
-                "CPI": round(float(linha["CPI"]), 2),
-                "SV": float(linha["SV (R$)"]),
-                "CV": float(linha["CV (R$)"]),
-                "Método": "AgileEVM (planilha)",
+                **calcular(
+                    release, corte_release, concluidos, total,
+                    valores_calculo, custo_hora,
+                ),
+                "Método": "EVM por release; AC da planilha",
             }
+            ac_planilha = float(linha["AC (R$)"])
+            registro["AC"] = ac_planilha
+            registro["CPI"] = registro["EV"] / ac_planilha
+            registro["CV"] = registro["EV"] - ac_planilha
+            estimativas[-1]["Custo aproximado (R$)"] = round(ac_planilha, 2)
         else:
             registro = {
                 "Release": nome,
                 "Corte": corte_release.strftime("%d/%m/%Y"),
                 "US implementadas / US planejadas": f"{concluidos}/{total}" if total else "Indisponível",
-                **calcular(release, corte_release, concluidos, total, valores, custo_hora),
+                **calcular(
+                    release, corte_release, concluidos, total,
+                    valores_calculo, custo_hora,
+                ),
                 "Método": "US (método do R2)",
             }
         totais.append(registro)
@@ -112,6 +160,22 @@ def mostrar_evm(horas):
         "O cálculo de R2 e R3 é uma estimativa para o recorte identificado, com itens de peso igual. "
         "R3: AC usa as horas informadas na aba Horas da planilha (apontamento aproximado, sem registro diário). R1 e R2: horas estimadas, conforme estimativas-horas.json."
     )
+    with st.expander("Conferência acumulada da planilha AgileEVM"):
+        acumulado = pd.DataFrame([{
+            "Corte": "S15",
+            "PV acumulado (R$)": float(linha["PV (R$)"]),
+            "EV acumulado (R$)": float(linha["EV (R$)"]),
+            "AC acumulado (R$)": float(linha["AC (R$)"]),
+            "SPI": float(linha["SPI"]),
+            "CPI": float(linha["CPI"]),
+            "SV acumulado (R$)": float(linha["SV (R$)"]),
+            "CV acumulado (R$)": float(linha["CV (R$)"]),
+        }])
+        st.caption(
+            "Valores acumulados do projeto até a R3, preservados para a conferência manual da planilha. "
+            "Eles não são usados na comparação isolada entre releases."
+        )
+        st.dataframe(acumulado.round(2), hide_index=True, width="stretch")
     with st.expander("Issues e cortes usados no cálculo"):
         for nome, escopo in escopos.items():
             links = ", ".join(
@@ -119,7 +183,7 @@ def mostrar_evm(horas):
                 for numero in escopo["itens"]
             )
             st.markdown(f"**{nome}** ({escopo['corte']}) · {links}")
-    with st.expander("Estimativa retrospectiva de esforço e custo"):
+    with st.expander("Esforço e custo considerados"):
         st.caption(
             "R1: 11 integrantes × 7 h semanais. R2: 10 integrantes × 7 h semanais. "
             "R3: horas informadas na aba Horas (não estimadas). Leonardo participou somente da R1. "
@@ -130,7 +194,8 @@ def mostrar_evm(horas):
     return totais
 
 
-def mostrar_riscos_pessoas():
+def mostrar_riscos_pessoas(horas):
+    st.markdown('<span id="riscos"></span>', unsafe_allow_html=True)
     st.header("Riscos, pessoas e cadência")
     config = json.loads((CONFIG / "riscos.json").read_text(encoding="utf-8"))
     tabela = pd.DataFrame(config["riscos"])
@@ -173,6 +238,7 @@ def mostrar_riscos_pessoas():
     else:
         for coluna in ["capacidade_prevista", "capacidade_realizada"]:
             pessoas[coluna] = pd.to_numeric(pessoas[coluna], errors="coerce")
+        pessoas = aplicar_horas_realizadas_r3(pessoas, horas)
         capacidade = pessoas.groupby("periodo", as_index=False).agg(
             integrantes=("integrante", "nunique"),
             capacidade_prevista=("capacidade_prevista", "sum"),
@@ -184,8 +250,9 @@ def mostrar_riscos_pessoas():
         })
         st.dataframe(capacidade, hide_index=True, width="stretch")
         st.warning(
-            "As horas realizadas são uma estimativa retrospectiva aproximada, não apontamentos exatos: "
-            "7 h semanais por integrante na R1 e R2 e 12 h na R3. "
+            "R1 e R2 usam estimativa retrospectiva de 7 h semanais por integrante. "
+            "Na R3, a capacidade realizada vem das horas informadas na planilha; "
+            "a capacidade prevista usa 12 h semanais por integrante. "
             "Leonardo participou somente da R1."
         )
         r3 = pessoas.loc[pessoas["periodo"] == "R3", ["squad", "integrante", "papel"]]
@@ -232,6 +299,7 @@ def mostrar_riscos_pessoas():
 
 
 def mostrar_decisoes():
+    st.markdown('<span id="decisoes"></span>', unsafe_allow_html=True)
     st.header("Decisões gerenciais")
     st.caption(
         "Cada registro apresenta a causa observada, a análise realizada, a decisão adotada "
@@ -284,8 +352,9 @@ def mostrar_decisoes():
 
 
 def mostrar_paineis_gestao():
-
+    horas = ler_csv("horas.csv")
     mostrar(ler_csv("sequenciador.csv"), ler_csv("aceites.csv"), ler_csv("hipoteses.csv"))
-    mostrar_evm(ler_csv("horas.csv"))
-    mostrar_riscos_pessoas()
+    totais = mostrar_evm(horas)
+    mostrar_riscos_pessoas(horas)
     mostrar_decisoes()
+    return totais

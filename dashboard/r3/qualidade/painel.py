@@ -45,7 +45,7 @@ def cobertura_quiz():
 
 def qrapids():
     """Retorna a tabela do qrapids.csv."""
-    return pd.read_csv(QRAPIDS)
+    return pd.read_csv(QRAPIDS).drop(columns=["aspecto"], errors="ignore")
 
 
 def sonar_metricas(meta_cobertura: float | None = None) -> pd.DataFrame:
@@ -112,7 +112,6 @@ def sonar_metricas(meta_cobertura: float | None = None) -> pd.DataFrame:
                 "metrica": metrica["metrica"],
                 "valor": valor if valor is not None else "Indisponível",
                 "meta": meta,
-                "aspecto": metrica["aspecto"],
                 "subcaracteristica": metrica["subcaracteristica"],
                 "status": status,
                 "contribuicao": contribuicao,
