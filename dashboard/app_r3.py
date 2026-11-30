@@ -369,18 +369,32 @@ else:
     # Versões técnicas dos serviços
     st.subheader("Versões técnicas dos serviços")
     st.caption(
-        "Tags 0.0.x apontam para commits que se repetem entre tags (criadas em lote). "
-        "Não contam como releases distintas."
+        "Cada linha representa uma versão técnica. O Web aparece duas vezes porque possui "
+        "as versões 0.0.7 e 0.0.5, associadas a commits diferentes. Tags que apontam para "
+        "o mesmo commit não contam como releases distintas."
     )
-    tecnicas = releases[releases["repo"] != "Doc"]
-    observacoes = [
-        f"{linha.repo} {linha.tag}: {linha.observacao}"
-        for linha in tecnicas[["repo", "tag", "observacao"]].dropna(subset=["observacao"]).itertuples()
-    ]
-    if observacoes:
-        st.caption("Observações: " + " · ".join(observacoes))
+    tecnicas = releases[releases["repo"] != "Doc"].copy()
+
+    def situacao_deploy(linha: pd.Series) -> str:
+        registro = str(linha["deploy_homologacao"]).casefold()
+        observacao = str(linha.get("observacao", "")).casefold()
+        if registro.startswith("sim"):
+            return "Comprovado por SHA"
+        if "netlify" in observacao and "sem sha" in observacao:
+            return "Documentado no Netlify; SHA não comprovado"
+        return "Sem evidência de deploy vinculada ao SHA"
+
+    tecnicas["Situação do deploy"] = tecnicas.apply(situacao_deploy, axis=1)
+    tabela_tecnicas = tecnicas[["repo", "tag", "commit", "Situação do deploy", "observacao"]].rename(
+        columns={
+            "repo": "Repositório",
+            "tag": "Versão",
+            "commit": "Commit",
+            "observacao": "Evidência / observação",
+        }
+    )
     st.dataframe(
-        tecnicas[["repo", "tag", "commit", "deploy_homologacao"]],
+        tabela_tecnicas,
         hide_index=True, width="stretch",
     )
 
@@ -442,21 +456,81 @@ sonar = painel.sonar_metricas(meta_cobertura_r3)
 if sonar.empty:
     st.caption("Indisponível: nenhuma captura SonarCloud compatível encontrada.")
 else:
-    st.dataframe(sonar, hide_index=True, width="stretch")
-    contribuicoes = sonar[sonar["status"].isin(["Meta atingida", "Abaixo da meta"])]
-    st.subheader("Fatores comparáveis com meta definida")
-    if contribuicoes.empty:
-        st.caption("Só a cobertura tem meta definida (R3).")
-    else:
-        st.dataframe(
-            contribuicoes[["repositorio", "metrica", "valor", "meta", "contribuicao"]],
-            hide_index=True, width="stretch",
+    metricas_resumo = [
+        "coverage", "duplicated_lines_density", "complexity", "security_rating",
+        "tests", "test_failures", "test_errors",
+    ]
+    resumo = (
+        sonar[sonar["metrica"].isin(metricas_resumo)]
+        .pivot_table(
+            index=["repositorio", "captura_utc", "commit"],
+            columns="metrica", values="valor", aggfunc="first",
         )
-    st.caption(
-        "Somente a cobertura tem meta registrada (R3). Para as outras métricas, "
-        "meta e contribuição ficam indisponíveis até haver limiares/pesos aprovados; "
-        "não se calcula um índice composto sem essa regra."
+        .reset_index()
     )
+    for coluna in metricas_resumo:
+        if coluna not in resumo:
+            resumo[coluna] = "Indisponível"
+
+    def nota_seguranca(valor: object) -> str:
+        try:
+            nota = int(float(valor))
+        except (TypeError, ValueError):
+            return "Indisponível"
+        return {1: "A", 2: "B", 3: "C", 4: "D", 5: "E"}.get(nota, str(valor))
+
+    resumo["security_rating"] = resumo["security_rating"].map(nota_seguranca)
+    resumo["commit"] = resumo["commit"].fillna("Indisponível").astype(str).str[:7]
+    resumo = resumo.rename(columns={
+        "repositorio": "Repositório",
+        "captura_utc": "Captura (UTC)",
+        "commit": "Commit",
+        "coverage": "Cobertura (%)",
+        "duplicated_lines_density": "Duplicação (%)",
+        "complexity": "Complexidade",
+        "security_rating": "Segurança",
+        "tests": "Testes",
+        "test_failures": "Falhas",
+        "test_errors": "Erros",
+    })
+    st.dataframe(resumo, hide_index=True, width="stretch")
+    st.caption(
+        "Segurança segue a classificação do SonarCloud (A é a melhor nota). As demais "
+        "métricas são apresentadas como diagnóstico; sem limite aprovado, não são marcadas "
+        "como boas ou ruins."
+    )
+
+    cobertura = sonar[sonar["metrica"] == "coverage"].copy()
+    st.subheader("Cobertura comparada à meta da R3")
+    if cobertura.empty:
+        st.caption("Indisponível: não há medição de cobertura para comparar com a meta.")
+    else:
+        cobertura = cobertura[["repositorio", "valor", "meta", "status", "contribuicao"]].rename(
+            columns={
+                "repositorio": "Repositório",
+                "valor": "Cobertura (%)",
+                "meta": "Meta da R3",
+                "status": "Situação da cobertura",
+                "contribuicao": "Diferença para a meta",
+            }
+        )
+        st.dataframe(cobertura, hide_index=True, width="stretch")
+    st.caption(
+        "A cobertura é a única métrica com meta aprovada para a R3. Por isso, não são "
+        "exibidas metas artificiais nem um índice composto para as outras medições."
+    )
+    with st.expander("Ver rastreabilidade técnica das capturas SonarCloud"):
+        detalhes_sonar = sonar[[
+            "repositorio", "metrica", "valor", "subcaracteristica", "captura_utc", "commit"
+        ]].rename(columns={
+            "repositorio": "Repositório",
+            "metrica": "Métrica técnica",
+            "valor": "Valor",
+            "subcaracteristica": "Característica de qualidade",
+            "captura_utc": "Captura (UTC)",
+            "commit": "Commit",
+        })
+        st.dataframe(detalhes_sonar, hide_index=True, width="stretch")
 
 st.caption(
     "Cobertura unitária por Jest: registro em coletas-r3/ (commit feb9996, branch main). "
