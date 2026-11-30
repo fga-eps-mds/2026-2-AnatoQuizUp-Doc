@@ -25,6 +25,12 @@ O [sequenciador](lean-inception/sequenciador.md) coloca o marco do MVP depois da
 
 **Estado da evidência:** o mural comprova que cartões e quadros foram produzidos. O quadro de acompanhamento da versão anterior marca várias atividades como “validadas”, porém não há ata ou decisão individualizada que confirme aprovação integral da visão, dos quadrantes, das personas, do sequenciador e do Canvas pelos POs. As atas documentam decisões específicas, como missões e regras de inatividade, e a [validação R2](../qualidade/validacao-r2.md) ainda distingue planejamento de execução. As propostas de alcance e as decisões confirmadas são identificadas em cada página. A [documentação atual do OSCE](../arquitetura/chatbot-osce.md) comprova a funcionalidade implementada; a EAP ainda apresenta uma alternativa pendente entre OSCE e chatbot, razão pela qual esta divergência está explicitada sem alterar a EAP.
 
+## Custo e cronograma
+
+O [plano de custos](plano-de-custos.md) estima o semestre em 18 semanas, de 10/08 a 14/12/2026, e apresenta orçamento por release e custo total estimado de R$ 70.834,12, com as premissas de equipe e infraestrutura utilizadas no cálculo. O [roadmap](roadmap.md) registra os períodos e marcos planejados das Releases 1, 2 e 3; a [EAP](EAP.md) relaciona o cronograma às entregas e à análise de planejado versus realizado.
+
+O cartão do [Canvas MVP](lean-inception/canvas-mvp.md) registra 16 semanas e menciona custos de IA e hospedagem sem valores monetários. Essa duração diverge das 18 semanas do plano de custos e precisa ser conciliada. Os valores do plano são estimativas, não evidência de aprovação no Canvas. Resultados realizados e custos apurados devem ser apresentados separadamente, com suas fontes e limitações; a existência do orçamento ou das datas planejadas não comprova sua realização.
+
 ## Fontes e modo de leitura
 
 [Mural completo](https://www.figma.com/board/IwsqM1gCmdrS2ZrR8HgRGz/Vis%C3%A3o-do-Produto-AnatoQuizUP-2026-2?node-id=0-1) · [Canvas](lean-inception/canvas-mvp.md) · [Backlog](../backlog/visao-geral.md) · [Roadmap](roadmap.md) · [EAP](EAP.md) · [Atas de outubro](../reunioes/reuniao-26-10-26.md) · [Ata de 10/11](../reunioes/reuniao%20%E2%80%94%2010-11-2026.md). O conteúdo do mural fica preservado por links diretos aos quadros originais, sem reprodução fictícia das imagens.
