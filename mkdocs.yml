@@ -29,7 +29,18 @@ nav:
 
   - Produto:
     - Visão do Produto: produto/visao.md
-    - Lean Inception: produto/lean_inception.md
+    - Lean Inception:
+      - Visão geral: produto/lean_inception.md
+      - 1. Visão colaborativa: produto/lean-inception/visao-colaborativa.md
+      - 2. É / Não é / Faz / Não faz: produto/lean-inception/e-nao-e-faz-nao-faz.md
+      - 3. Objetivos do produto: produto/lean-inception/objetivos.md
+      - 4. Personas: produto/lean-inception/personas.md
+      - 5. Jornadas: produto/lean-inception/jornadas.md
+      - 6. Brainstorming: produto/lean-inception/brainstorming.md
+      - 7. Revisão técnica, negócio e UX: produto/lean-inception/revisao.md
+      - 8. Dimensionamento: produto/lean-inception/dimensionamento.md
+      - 9. Sequenciador: produto/lean-inception/sequenciador.md
+      - 10. Canvas MVP: produto/lean-inception/canvas-mvp.md
     - EAP: produto/EAP.md
     - Plano de Gerenciamento de Custos: produto/plano-de-custos.md
     - Plano de Gerenciamento de Riscos: produto/plano-de-riscos.md
@@ -89,3 +100,4 @@ nav:
 
 extra_css:
   - stylesheets/extra.css
+
