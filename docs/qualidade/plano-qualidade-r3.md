@@ -49,4 +49,4 @@ Autor e revisor: pendentes de identificação; revisão independente e aprovaç�
 
 | Data | Versão | Registro | Revisão |
 | --- | --- | --- | --- |
-| 30/11/2026 | 0.1 | Proposta baseada em contratos e fontes existentes | Pendente |
+| 30/11/2026 | 0.1 | Proposta baseada em contratos e fontes existentes | [Gabriel Freitas](https://github.com/gabrielfreitass1) |
