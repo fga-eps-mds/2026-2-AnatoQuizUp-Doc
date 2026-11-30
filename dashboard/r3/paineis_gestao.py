@@ -18,6 +18,14 @@ def ler_csv(nome):
     return pd.read_csv(CONFIG / nome)
 
 
+def estimar_horas_retrospectivas(inicio, fim, integrantes, horas_semanais):
+    """Estima esforço proporcional ao período quando não houve apontamento."""
+    if fim < inicio:
+        return 0.0
+    semanas = ((fim - inicio).days + 1) / 7
+    return float(integrantes) * float(horas_semanais) * semanas
+
+
 def mostrar_evm(horas):
     st.header("EVM Ágil")
     caminho_metas = CONFIG / "metas.json"
@@ -63,7 +71,14 @@ def mostrar_evm(horas):
         premissa = estimativas_config["premissas"][nome]
         integrantes = int(premissa["integrantes"])
         horas_semanais = float(premissa["horas_semanais_por_integrante"])
-        horas_estimadas = sum(valores)
+        if nome in {"R1", "R2"}:
+            horas_estimadas = estimar_horas_retrospectivas(
+                inicio, corte_release, integrantes, horas_semanais,
+            )
+            valores_calculo = [horas_estimadas] if horas_estimadas else []
+        else:
+            horas_estimadas = sum(valores)
+            valores_calculo = valores
         estimativas.append({
             "Release": nome,
             "Horas estimadas": round(horas_estimadas, 2),
@@ -93,7 +108,10 @@ def mostrar_evm(horas):
                 "Release": nome,
                 "Corte": corte_release.strftime("%d/%m/%Y"),
                 "US implementadas / US planejadas": f"{concluidos}/{total}" if total else "Indisponível",
-                **calcular(release, corte_release, concluidos, total, valores, custo_hora),
+                **calcular(
+                    release, corte_release, concluidos, total,
+                    valores_calculo, custo_hora,
+                ),
                 "Método": "US (método do R2)",
             }
         totais.append(registro)
