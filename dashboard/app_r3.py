@@ -18,12 +18,136 @@ import streamlit as st
 from dashboard.r3.ci import ler_ci, ler_prs
 from dashboard.r3.qualidade import defeitos
 
+
+SECOES = [
+    ("pipelines", "Pipelines de CI/CD", "Execuções, taxas e workflows"),
+    ("pull-requests", "Pull requests", "Revisões, merges e situação dos PRs"),
+    ("releases", "Releases e implantação", "Tags, orçamento e deploy"),
+    ("defeitos", "Defeitos e mudanças", "Evidências e revisão auxiliar"),
+    ("qualidade", "Qualidade do produto", "SonarCloud, Jest e Q-Rapids"),
+    ("canvas", "Canvas Analytics", "Síntese integrada da R3"),
+]
+
+
+def ancora(identificador: str) -> None:
+    """Cria um destino estável para os atalhos da barra lateral."""
+    st.markdown(f'<span id="{identificador}"></span>', unsafe_allow_html=True)
+
+
+def barra_lateral() -> None:
+    st.sidebar.markdown("## Navegação")
+    st.sidebar.caption("Encontre rapidamente uma área do Dashboard R3.")
+    busca = st.sidebar.text_input(
+        "Buscar seção",
+        placeholder="Ex.: qualidade, CI/CD...",
+    ).strip().casefold()
+
+    encontradas = [
+        secao for secao in SECOES
+        if not busca or busca in " ".join(secao[1:]).casefold()
+    ]
+    if not encontradas:
+        st.sidebar.info("Nenhuma seção encontrada.")
+    else:
+        for identificador, titulo, descricao in encontradas:
+            st.sidebar.markdown(
+                f'<a class="nav-r3" href="#{identificador}" target="_self">'
+                f'<strong>{titulo}</strong><small>{descricao}</small></a>',
+                unsafe_allow_html=True,
+            )
+
+    st.sidebar.divider()
+    st.sidebar.caption(
+        "Dados ausentes são exibidos como **Indisponível**, nunca como zero."
+    )
+
 @st.cache_data(show_spinner=False)
 def carregar_ci(assinatura: tuple[tuple[str, int, int], ...]) -> pd.DataFrame:
     return ler_ci.tabela()
 
 
-st.set_page_config(page_title="AnatoQuizUp · Dashboard R3", layout="wide")
+st.set_page_config(
+    page_title="AnatoQuizUp · Dashboard R3",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+st.markdown(
+    """
+    <style>
+    :root {
+        --r3-bg: #f3f6fa;
+        --r3-surface: #ffffff;
+        --r3-border: #dfe6ef;
+        --r3-text: #172033;
+        --r3-muted: #5f6b7a;
+        --r3-accent: #3157d5;
+    }
+    [data-testid="stAppViewContainer"] {
+        background: var(--r3-bg);
+        color: var(--r3-text);
+    }
+    [data-testid="stHeader"] {
+        background: rgba(243, 246, 250, 0.92);
+        border-bottom: 1px solid var(--r3-border);
+    }
+    [data-testid="stSidebar"] {
+        background: var(--r3-surface);
+        border-right: 1px solid var(--r3-border);
+    }
+    .block-container {
+        max-width: 1480px;
+        padding-top: 2.2rem;
+        padding-bottom: 4rem;
+    }
+    h1, h2, h3 {
+        color: var(--r3-text);
+        letter-spacing: -0.02em;
+    }
+    h2 {
+        margin-top: 1.4rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--r3-border);
+    }
+    [data-testid="stMetric"],
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {
+        background: var(--r3-surface);
+        border: 1px solid var(--r3-border);
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(31, 45, 61, 0.05);
+    }
+    [data-testid="stMetric"] {
+        padding: 0.9rem 1rem;
+    }
+    .nav-r3 {
+        display: block;
+        margin: 0.35rem 0;
+        padding: 0.65rem 0.75rem;
+        color: var(--r3-text) !important;
+        text-decoration: none !important;
+        background: #f7f9fc;
+        border: 1px solid transparent;
+        border-radius: 9px;
+    }
+    .nav-r3:hover {
+        background: #eef2ff;
+        border-color: #cdd7ff;
+        color: var(--r3-accent) !important;
+    }
+    .nav-r3 small {
+        display: block;
+        margin-top: 0.12rem;
+        color: var(--r3-muted);
+        font-size: 0.76rem;
+        line-height: 1.25;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+barra_lateral()
+ancora("topo")
 st.title("AnatoQuizUp · Dashboard Analítico R3")
 st.caption(
     "Horário de Brasília. Cada número traz a fonte e a data da captura. "
@@ -31,6 +155,7 @@ st.caption(
 )
 
 # ---------------------------------------------------------------- CI/CD
+ancora("pipelines")
 st.header("Pipelines de CI/CD")
 st.caption(
     "Captura de 27/11/2026. Cada id de run conta uma vez; reexecuções não somam "
@@ -144,6 +269,7 @@ else:
     )
 
 # ---------------------------------------------------------------- PRs
+ancora("pull-requests")
 st.header("Pull requests")
 st.caption(
     "Captura por repositório, com data. Taxa de merge = mergeados ÷ (mergeados + fechados sem merge). "
@@ -167,6 +293,7 @@ else:
     st.dataframe(tabela_prs, hide_index=True, width="stretch")
 
 # ---------------------------------------------------------------- Releases
+ancora("releases")
 st.header("Releases e implantação")
 st.caption(
     "Fonte: dashboard/config/releases.csv (tags verificadas com git tag e GitHub) e "
@@ -255,6 +382,7 @@ else:
 
 # ---------------------------------------------------------------- Defeitos e mudanças (E1)
 
+ancora("defeitos")
 st.header("Defeitos e mudanças (E1)")
 st.info("E1 oficial: issues desabilitadas nos repositórios de código; a classificação por PR é o proxy (ver tabela de estado).")
 st.caption(
@@ -297,6 +425,7 @@ else:
 # ---------------------------------------------------------------- Qualidade (E4)
 from dashboard.r3.qualidade import painel
 
+ancora("qualidade")
 st.header("Qualidade do produto")
 st.caption(
     "Métricas SonarCloud usam a captura mais recente disponível por repositório, com data e commit. "
@@ -372,6 +501,7 @@ mostrar_paineis_gestao()
 
 from dashboard.r3.canvas import linha_r3_escopo, linha_r3_custo, linha_qualidade
 
+ancora("canvas")
 st.header("Canvas Analytics")
 aceites_df = pd.read_csv(RAIZ / "dashboard" / "config" / "aceites.csv")
 canvas_r3 = {**linha_r3_escopo(aceites_df), **linha_r3_custo(), **linha_qualidade()}
