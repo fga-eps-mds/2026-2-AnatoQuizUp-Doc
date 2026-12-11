@@ -87,6 +87,7 @@ nav:
   - Operação:
     - Ambiente de Homologação: operacao/ambiente-homologacao.md
     - Manual de Instalação: operacao/manual-instalacao.md
+    - Manual de Uso: operacao/manual-de-uso.md
 
   - Contribuição:
     - Política de Branches: contribuicao/branches.md

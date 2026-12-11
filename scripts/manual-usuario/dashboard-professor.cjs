@@ -1,0 +1,23 @@
+const path=require('node:path');
+module.exports=async page=>{
+  const main=page.locator('main').first();
+  await page.getByRole('button',{name:'Turmas',exact:true}).click();
+  const link=main.getByRole('link',{name:'Neuroanatomia Avançada',exact:true});
+  await link.waitFor({state:'visible',timeout:45000});
+  await link.click();
+  await main.getByText('Detalhes da Turma').waitFor({state:'visible',timeout:45000});
+  await main.getByText('Alunos matriculados').waitFor({state:'visible',timeout:45000});
+  const flags=['Alunos matriculados','Questões respondidas','Taxa média de acertos','Desempenho por Tema','Desempenho Individual','Desempenho por Lista'];
+  for(const name of flags) console.log('DASHBOARD',name,await main.getByText(name,{exact:false}).count());
+  const cards=main.getByText('Alunos matriculados').locator('xpath=../../..');
+  await cards.screenshot({path:path.join('/private/tmp/anatoquizup-jornadas','professor-dashboard-card.png'),animations:'disabled'});
+  const graph=main.getByText('Desempenho por Tema',{exact:true});
+  if(await graph.isVisible()) await graph.locator('xpath=../..').screenshot({path:path.join('/private/tmp/anatoquizup-jornadas','professor-dashboard-temas.png'),animations:'disabled'});
+  const lists=main.getByRole('heading',{name:'Desempenho por Lista'}).locator('xpath=..');
+  await lists.getByText(/carregando/i).waitFor({state:'hidden',timeout:30000}).catch(()=>{});
+  console.log('DASHBOARD LISTAS',JSON.stringify((await lists.innerText()).slice(0,1600)));
+  await lists.screenshot({path:path.join('/private/tmp/anatoquizup-jornadas','professor-dashboard-listas.png'),animations:'disabled'});
+  if(await lists.locator('li').count()>1) await lists.locator('li').nth(1).screenshot({path:path.join('/private/tmp/anatoquizup-jornadas','professor-dashboard-lista-detalhe.png'),animations:'disabled'});
+  console.log('DASHBOARD BOTOES LISTAS',JSON.stringify(await lists.getByRole('button').allTextContents()));
+  console.log('DASHBOARD caminho',new URL(page.url()).pathname);
+};
