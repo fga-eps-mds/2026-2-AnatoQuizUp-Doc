@@ -1,0 +1,3022 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AnatoQuizUp é uma plataforma gameficada para aprendizado de anatomia radiológica e de casos clínicos.">
+      
+      
+      
+      
+        <link rel="prev" href="../manual-instalacao/">
+      
+      
+        <link rel="next" href="../../contribuicao/branches/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>Manual de Uso - AnatoQuizUp</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#manual-de-uso" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="AnatoQuizUp" class="md-header__button md-logo" aria-label="AnatoQuizUp" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AnatoQuizUp
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Manual de Uso
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../produto/visao/" class="md-tabs__link">
+          
+  
+  Produto
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../arquitetura/visao-geral/" class="md-tabs__link">
+          
+  
+  Arquitetura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../metodologia/metodologia/" class="md-tabs__link">
+          
+  
+  Gestão
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../qualidade/plano-qualidade-r3/" class="md-tabs__link">
+          
+  
+  Qualidade
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ambiente-homologacao/" class="md-tabs__link">
+          
+  
+  Operação
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contribuicao/branches/" class="md-tabs__link">
+          
+  
+  Contribuição
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reunioes/modelo-ata-reuniao/" class="md-tabs__link">
+          
+  
+  Reuniões
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AnatoQuizUp" class="md-nav__button md-logo" aria-label="AnatoQuizUp" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AnatoQuizUp
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Início
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Produto
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Produto
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/visao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão do Produto
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Lean Inception
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Lean Inception
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean_inception/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão geral
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/visao-colaborativa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1. Visão colaborativa
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/e-nao-e-faz-nao-faz/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2. É / Não é / Faz / Não faz
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/objetivos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3. Objetivos do produto
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/personas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4. Personas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/jornadas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    5. Jornadas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/brainstorming/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    6. Brainstorming
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/revisao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    7. Revisão técnica, negócio e UX
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/dimensionamento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    8. Dimensionamento
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/sequenciador/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    9. Sequenciador
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/lean-inception/canvas-mvp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    10. Canvas MVP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/EAP/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    EAP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/plano-de-custos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plano de Gerenciamento de Custos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/plano-de-riscos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plano de Gerenciamento de Riscos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/roadmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/plano-gamificacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plano de Gamificação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/missoes-diarias/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Missões Diárias
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/missoes-semanais/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Missões Semanais
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../produto/revisao-erros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revisão de Erros
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Backlog
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            Backlog
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backlog/visao-geral/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão Geral
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backlog/release-major-1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release Major 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backlog/release-2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Arquitetura
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Arquitetura
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/visao-geral/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão Geral
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/tecnologias/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tecnologias
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/decisoes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decisões Arquiteturais
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/banco-de-dados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Banco de Dados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/endpoints/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Endpoints
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/chatbot-osce/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Chatbot de Simulação OSCE
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/diagrama-microsservicos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diagrama de Microsserviços
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/visao-logica/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão Lógica
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/visao-processos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão de Processos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/visao-dados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão de Dados (DER e MER)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/visao-implantacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visão de Implantação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Gestão
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Gestão
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metodologia/metodologia/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Metodologia
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MD_Template/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Registro individual de decisões R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dashboards R1 e R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas-produto-r2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Métricas de Produto R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboard-r2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Análise do dashboard R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboard-r3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dashboard Analítico R3
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metodologia/quadro-conhecimento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quadro de Conhecimento
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../relatorios/encerramento-semestre/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Encerramento do semestre (minuta)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Qualidade
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Qualidade
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qualidade/plano-qualidade-r3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plano de Qualidade R3 (proposta)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qualidade/avaliacao-final/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Avaliação de qualidade (preliminar)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qualidade/roteiro-testes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roteiro de Testes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qualidade/resultados-testes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resultados dos Testes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qualidade/validacao-r2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validação da R2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Operação
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Operação
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ambiente-homologacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ambiente de Homologação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual-instalacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Manual de Instalação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Manual de Uso
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Manual de Uso
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introducao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introdução
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acesso-a-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acesso à plataforma
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Acesso à plataforma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entrar-na-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Entrar na plataforma
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-do-aluno" class="md-nav__link">
+    <span class="md-ellipsis">
+      Manual do aluno
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual do aluno">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responder-a-um-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Responder a um quiz
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-desempenho-e-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar desempenho e histórico
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-turmas-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar turmas e rede
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-progresso-e-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar progresso e loja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#personalizar-o-avatar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Personalizar o avatar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprar-um-item-na-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comprar um item na loja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iniciar-um-caso-clinico-osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      Iniciar um caso clínico OSCE
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-do-professor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Manual do professor
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual do professor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consultar-questoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar questões
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preparar-uma-questao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparar uma questão
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-listas-e-turmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar listas e turmas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-casos-osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar casos OSCE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criar-um-caso-clinico-osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      Criar um caso clínico OSCE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-classificacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar classificação
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acompanhar-o-desempenho-de-uma-turma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acompanhar o desempenho de uma turma
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-do-administrador" class="md-nav__link">
+    <span class="md-ellipsis">
+      Manual do administrador
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual do administrador">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consultar-o-painel-de-usuarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar o painel de usuários
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#duvidas-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dúvidas frequentes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dúvidas frequentes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onde-encontro-a-tela-de-acesso" class="md-nav__link">
+    <span class="md-ellipsis">
+      Onde encontro a tela de acesso?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-que-meu-menu-e-diferente-do-menu-de-outra-pessoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Por que meu menu é diferente do menu de outra pessoa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onde-consulto-meu-saldo-de-atp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Onde consulto meu saldo de ATP?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onde-encontro-os-casos-clinicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Onde encontro os casos clínicos?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suporte-e-resolucao-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suporte e resolução de problemas
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Contribuição
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Contribuição
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribuicao/branches/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Branches
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribuicao/commits/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Commits
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribuicao/pull_requests/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Pull Requests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribuicao/issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Política de Issues
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Reuniões
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reuniões
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/modelo-ata-reuniao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Template de ata de reunião
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/reuniao-06-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    06-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/reuniao-16-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    16-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/reuniao-19-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    19-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/reuniao-26-10-26/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    26-10-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reunioes/reuniao%20%E2%80%94%2010-11-2026/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    10-11-2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introducao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introdução
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acesso-a-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acesso à plataforma
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Acesso à plataforma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entrar-na-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Entrar na plataforma
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-do-aluno" class="md-nav__link">
+    <span class="md-ellipsis">
+      Manual do aluno
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual do aluno">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responder-a-um-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Responder a um quiz
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-desempenho-e-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar desempenho e histórico
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-turmas-e-rede" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar turmas e rede
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-progresso-e-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar progresso e loja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#personalizar-o-avatar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Personalizar o avatar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprar-um-item-na-loja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comprar um item na loja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iniciar-um-caso-clinico-osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      Iniciar um caso clínico OSCE
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-do-professor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Manual do professor
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual do professor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consultar-questoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar questões
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preparar-uma-questao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparar uma questão
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-listas-e-turmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar listas e turmas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-casos-osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar casos OSCE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criar-um-caso-clinico-osce" class="md-nav__link">
+    <span class="md-ellipsis">
+      Criar um caso clínico OSCE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-classificacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar classificação
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acompanhar-o-desempenho-de-uma-turma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acompanhar o desempenho de uma turma
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-do-administrador" class="md-nav__link">
+    <span class="md-ellipsis">
+      Manual do administrador
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual do administrador">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consultar-o-painel-de-usuarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consultar o painel de usuários
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#duvidas-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dúvidas frequentes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dúvidas frequentes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onde-encontro-a-tela-de-acesso" class="md-nav__link">
+    <span class="md-ellipsis">
+      Onde encontro a tela de acesso?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-que-meu-menu-e-diferente-do-menu-de-outra-pessoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Por que meu menu é diferente do menu de outra pessoa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onde-consulto-meu-saldo-de-atp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Onde consulto meu saldo de ATP?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onde-encontro-os-casos-clinicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Onde encontro os casos clínicos?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suporte-e-resolucao-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suporte e resolução de problemas
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="manual-de-uso">Manual de Uso</h1>
+<h2 id="introducao">Introdução</h2>
+<p>O AnatoQuizUp é uma plataforma de estudos de anatomia e radiologia que reúne questões, recursos de acompanhamento e simulações clínicas. Este manual ajuda alunos, professores e administradores a conhecer as áreas disponíveis para seus perfis.</p>
+<p>Para começar, use um navegador atualizado, uma conexão com a internet e uma conta autorizada. Acesse a <a href="https://anatoquizup-homolog-2026-2.netlify.app/">plataforma</a> e consulte o <a href="#acesso-a-plataforma">guia de acesso</a>. Depois, escolha o guia do seu perfil: <a href="#manual-do-aluno">aluno</a>, <a href="#manual-do-professor">professor</a> ou <a href="#manual-do-administrador">administrador</a>.</p>
+<p>Consulte também as <a href="#duvidas-frequentes">dúvidas frequentes</a> e as orientações de <a href="#suporte-e-resolucao-de-problemas">suporte</a>.</p>
+<h2 id="acesso-a-plataforma">Acesso à plataforma</h2>
+<h3 id="entrar-na-plataforma">Entrar na plataforma</h3>
+<p><strong>Objetivo:</strong> acessar a área correspondente à sua conta.<br>
+<strong>Perfis:</strong> aluno, professor e administrador.<br>
+<strong>Pré-requisitos:</strong> possuir uma conta e suas credenciais.</p>
+<ol>
+<li>Abra a <a href="https://anatoquizup-homolog-2026-2.netlify.app/">plataforma</a>.</li>
+<li>
+<p>Selecione <strong>Entrar agora</strong>.</p>
+<p><img alt="Página inicial da plataforma com a opção Entrar agora." src="../../assets/images/manual-usuario/acesso-01-detalhe-entrada.png" /></p>
+<p><em>Página inicial da plataforma.</em></p>
+</li>
+<li>
+<p>Preencha os campos <strong>Email</strong> e <strong>Senha</strong> com os dados da sua conta.</p>
+</li>
+<li>
+<p>Selecione <strong>Continuar</strong>.</p>
+<p><img alt="Formulário de acesso com campos de email e senha e botão Continuar." src="../../assets/images/manual-usuario/acesso-02-detalhe-formulario.png" /></p>
+<p><em>Formulário de acesso, exibido sem credenciais.</em></p>
+</li>
+</ol>
+<p><strong>Resultado esperado:</strong> após a autenticação, a página inicial e o menu correspondentes ao perfil são exibidos.</p>
+<h2 id="manual-do-aluno">Manual do aluno</h2>
+<p>Após entrar, use o menu lateral para abrir as áreas de estudo e acompanhamento.</p>
+<h3 id="responder-a-um-quiz">Responder a um quiz</h3>
+<p><strong>Objetivo:</strong> praticar questões e receber a correção. <strong>Pré-requisito:</strong> entrar como aluno e ter questões disponíveis.</p>
+<ol>
+<li>Selecione <strong>Questões</strong> no menu.</li>
+<li>Na tela <strong>Escolha seu Quiz</strong>, escolha uma dificuldade e um tema ou use <strong>Quiz aleatório</strong>.</li>
+<li>Selecione <strong>Começar quiz</strong>.</li>
+<li>
+<p>Leia o enunciado, selecione uma alternativa e clique em <strong>Confirmar</strong>.</p>
+<p><img alt="Questão de múltipla escolha com alternativas e botão Confirmar." src="../../assets/images/manual-usuario/aluno-quiz-01-responder.png" /></p>
+<p><em>Exemplo de questão antes da confirmação.</em></p>
+</li>
+<li>
+<p>Leia a correção e selecione <strong>Próxima</strong>. Repita o processo para as demais questões.</p>
+<p><img alt="Correção de uma resposta, com alternativa correta e explicação." src="../../assets/images/manual-usuario/aluno-quiz-02-correcao.png" /></p>
+<p><em>Exemplo de correção apresentada após confirmar uma resposta.</em></p>
+</li>
+<li>
+<p>Na última questão respondida, selecione <strong>Concluir quiz</strong>.</p>
+</li>
+</ol>
+<p><strong>Resultado esperado:</strong> após cada confirmação, a resposta é corrigida e uma explicação pode ser apresentada. A atividade passa a compor o histórico e o progresso da conta. Os temas, as questões e as pontuações variam.</p>
+<h3 id="consultar-desempenho-e-historico">Consultar desempenho e histórico</h3>
+<ol>
+<li>Selecione <strong>Dashboard</strong> para visualizar questões respondidas, acertos, distribuição e desempenho por tema e listas.</li>
+<li>Para consultar sessões anteriores, selecione <strong>Histórico</strong>. A página apresenta sessões e a opção <strong>Revisar erros</strong>.</li>
+</ol>
+<p>Os valores dependem das atividades da conta.</p>
+<h3 id="consultar-turmas-e-rede">Consultar turmas e rede</h3>
+<ol>
+<li>
+<p>Selecione <strong>Minhas Turmas</strong> para visualizar as turmas associadas à conta.</p>
+<p><img alt="Lista de turmas associadas a uma conta de demonstração." src="../../assets/images/manual-usuario/aluno-turmas-01-listagem.png" /></p>
+<p><em>Lista de turmas do aluno; os nomes variam conforme a matrícula.</em></p>
+</li>
+<li>
+<p>Selecione <strong>Amigos</strong> para abrir <strong>Minha Rede</strong>, com as áreas <strong>Buscar colegas</strong>, <strong>Convites</strong> e <strong>Meus amigos</strong>.</p>
+</li>
+</ol>
+<h3 id="consultar-progresso-e-loja">Consultar progresso e loja</h3>
+<ol>
+<li>Selecione <strong>Ranking</strong> para consultar as áreas de classificação e progressão.</li>
+<li>Selecione <strong>Missões</strong> para consultar as metas e o progresso exibidos. A tela apresenta as opções <strong>Diárias</strong> e <strong>Semanais</strong>.</li>
+<li>Selecione <strong>Conquistas</strong> para consultar os marcos e desafios exibidos.</li>
+<li>Selecione <strong>Loja</strong> para consultar o saldo em ATP e o catálogo. A página também apresenta <strong>Meu Inventário</strong> e <strong>Histórico</strong>.</li>
+<li>Selecione <strong>Avatar</strong> para abrir a tela de personalização.</li>
+</ol>
+<p>ATP é a moeda exibida na loja.</p>
+<p><a href="https://www.youtube.com/watch?v=QTZQ__-XmWk">Manual do Usuário AnatoQuizUP - Editar perfil como aluno</a></p>
+<h3 id="personalizar-o-avatar">Personalizar o avatar</h3>
+<ol>
+<li>Selecione <strong>Avatar</strong> no menu.</li>
+<li>Selecione o ícone de lápis em <strong>Seu avatar</strong> para abrir o editor.</li>
+<li>
+<p>Em <strong>Aparência</strong>, escolha uma cor para o cérebro e, se desejar, um cabelo. As abas <strong>Calçados</strong> e <strong>Acessórios</strong> apresentam outras opções.</p>
+<p><img alt="Editor de avatar com cores, cabelos e botão Salvar alterações." src="../../assets/images/manual-usuario/aluno-avatar-01-editar.png" /></p>
+<p><em>Editor de aparência do avatar.</em></p>
+</li>
+<li>
+<p>Confira a prévia e selecione <strong>Salvar alterações</strong>.</p>
+<p><img alt="Avatar com nova cor e mensagem Alterações salvas." src="../../assets/images/manual-usuario/aluno-avatar-02-salvo.png" /></p>
+<p><em>Exemplo de alteração salva.</em></p>
+</li>
+</ol>
+<p><strong>Resultado esperado:</strong> o avatar atualizado é exibido com a mensagem <strong>Alterações salvas</strong>. Algumas opções aparecem bloqueadas e indicam que é necessário adquiri-las na loja.</p>
+<p><a href="https://www.youtube.com/watch?v=h9KOVm9AjUU">Manual do Usuário AnatoQuizUP - Personalizar avatar como aluno</a></p>
+<h3 id="comprar-um-item-na-loja">Comprar um item na loja</h3>
+<p><strong>Objetivo:</strong> adquirir um item com ATP. <strong>Pré-requisitos:</strong> entrar como aluno e possuir saldo suficiente.</p>
+<ol>
+<li>Selecione <strong>Loja</strong> e escolha uma categoria, como <strong>Fundos</strong>.</li>
+<li>
+<p>Confira o item e o preço e selecione <strong>Comprar</strong> no cartão desejado.</p>
+<p><img alt="Categoria Fundos da loja com preços e botões Comprar." src="../../assets/images/manual-usuario/aluno-loja-01-catalogo.png" /></p>
+<p><em>Exemplo de catálogo filtrado por fundos.</em></p>
+</li>
+<li>
+<p>Confira o item, o total e o saldo após a compra na janela apresentada.</p>
+</li>
+<li>
+<p>Se quiser concluir, selecione <strong>Comprar</strong>; para desistir, selecione <strong>Cancelar</strong>.</p>
+<p><img alt="Janela de confirmação de compra com item, total, saldo e botões Comprar e Cancelar." src="../../assets/images/manual-usuario/aluno-loja-02-confirmacao.png" /></p>
+<p><em>Confirmação de compra de um fundo de exemplo.</em></p>
+</li>
+<li>
+<p>Selecione <strong>Meu Inventário</strong> para consultar seus itens adquiridos.</p>
+<p><img alt="Dois fundos adquiridos aparecem no inventário." src="../../assets/images/manual-usuario/aluno-loja-03-inventario.png" /></p>
+<p><em>Detalhe dos fundos adquiridos no inventário.</em></p>
+</li>
+</ol>
+<p><strong>Resultado esperado:</strong> o saldo é atualizado e o item adquirido aparece identificado como <strong>Adquirido</strong> no catálogo e no inventário.</p>
+<p><a href="https://www.youtube.com/watch?v=JjTXJHhA7Qs">Manual do Usuário AnatoQuizUP - Loja como aluno</a></p>
+<h3 id="iniciar-um-caso-clinico-osce">Iniciar um caso clínico OSCE</h3>
+<ol>
+<li>Selecione <strong>Simulação OSCE</strong> no menu.</li>
+<li>Escolha um dos casos exibidos para consultar o cenário.</li>
+<li>
+<p>Leia o local, o papel, o paciente e a queixa. Se desejar prosseguir, selecione <strong>Iniciar atendimento</strong>.</p>
+<p><img alt="Cenário de um caso clínico com os dados do atendimento e o botão Iniciar atendimento." src="../../assets/images/manual-usuario/aluno-osce-01-cenario.png" /></p>
+<p><em>Cenário exibido antes de iniciar um atendimento simulado.</em></p>
+</li>
+<li>
+<p>No campo de mensagem, escreva uma pergunta e envie-a ao paciente virtual. A resposta aparece na conversa.</p>
+</li>
+<li>Para solicitar o encerramento, selecione <strong>Encerrar e receber feedback</strong>.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> as perguntas e respostas aparecem na conversa. Se o encerramento permanecer em processamento, aguarde e tente novamente mais tarde.</p>
+<p><a href="https://www.youtube.com/watch?v=zI34G1ay1XU">Manual do Usuário AnatoQuizUP - Casos OSCE como aluno</a></p>
+<h2 id="manual-do-professor">Manual do professor</h2>
+<p>O perfil de professor reúne ferramentas para organizar questões, listas, turmas e casos clínicos, além de consultar classificações de desempenho. Após entrar, use o menu lateral para escolher a atividade desejada.</p>
+<h3 id="consultar-questoes">Consultar questões</h3>
+<ol>
+<li>Selecione <strong>Questões</strong>.</li>
+<li>Na tela <strong>Banco de Questões</strong>, consulte a lista e as opções de busca, tema, dificuldade e nível cognitivo.</li>
+</ol>
+<p><img alt="Banco de questões com campo de busca, filtros e botão Nova Questão." src="../../assets/images/manual-usuario/professor-questoes-01-banco.png" /></p>
+<p><em>Banco de questões e controles de consulta.</em></p>
+<p><strong>Resultado esperado:</strong> são exibidas questões cadastradas e a opção <strong>Nova Questão</strong>.</p>
+<h3 id="preparar-uma-questao">Preparar uma questão</h3>
+<p>O banco reúne as questões que podem ser organizadas em listas. Para preparar uma questão, entre como professor e abra <strong>Questões</strong>.</p>
+<ol>
+<li>
+<p>Selecione <strong>Nova Questão</strong>. Na etapa <strong>Identificação</strong>, preencha os campos marcados com asterisco:</p>
+<ul>
+<li><strong>Tema:</strong> área do conteúdo, como Tórax.</li>
+<li><strong>Tags / palavras-chave:</strong> termos separados por vírgula para facilitar a busca.</li>
+<li><strong>Tipo:</strong> por exemplo, múltipla escolha ou verdadeiro/falso.</li>
+<li><strong>Dificuldade:</strong> fácil, médio ou difícil.</li>
+<li><strong>Origem:</strong> identifica a fonte da questão.</li>
+<li><strong>Nível cognitivo (Bloom):</strong> habilidade que a questão exige, como lembrar ou aplicar.</li>
+<li><strong>Região anatômica:</strong> região relacionada ao conteúdo.</li>
+</ul>
+<p><img alt="Primeira etapa da questão, com identificação preenchida em um exemplo de tórax." src="../../assets/images/manual-usuario/professor-questao-02-identificacao.png" /></p>
+<p><em>Exemplo de identificação; o nome da conta foi ocultado na imagem.</em></p>
+</li>
+<li>
+<p>Selecione <strong>Próximo</strong>. Em <strong>Enunciado</strong>, escreva a pergunta e preencha <strong>Explicação / justificativa</strong>, que será apresentada ao aluno após a resolução. O campo <strong>Contexto / imagem</strong> é opcional; a tela indica PNG, JPG ou SVG de até 5 MB.</p>
+<p><img alt="Etapa de enunciado com pergunta fictícia, justificativa e área opcional para imagem." src="../../assets/images/manual-usuario/professor-questao-03-enunciado.png" /></p>
+<p><em>Exemplo de enunciado e justificativa.</em></p>
+</li>
+<li>
+<p>Selecione <strong>Próximo</strong>. Preencha as alternativas e marque a opção correta no círculo ao lado da letra. Confira a mensagem <strong>Gabarito definido</strong>.</p>
+<p><img alt="Alternativas de uma questão fictícia com a opção A marcada como gabarito." src="../../assets/images/manual-usuario/professor-questao-04-alternativas.png" /></p>
+<p><em>Exemplo de alternativas e gabarito.</em></p>
+</li>
+<li>
+<p>Use <strong>Voltar</strong> se precisar revisar as etapas anteriores. Ao final, a tela apresenta <strong>Salvar questão</strong>.</p>
+</li>
+</ol>
+<p>Na primeira etapa, a opção <strong>Gerar com IA</strong> também é apresentada. Revise cuidadosamente qualquer conteúdo antes de utilizá-lo. Para localizar questões já cadastradas, volte ao <strong>Banco de Questões</strong> e use a busca ou os filtros; a lista apresenta a ação <strong>Editar</strong> em cada linha.</p>
+<h3 id="consultar-listas-e-turmas">Consultar listas e turmas</h3>
+<ol>
+<li>Selecione <strong>Listas</strong> para consultar as listas e seus estados. A própria tela informa que a publicação para alunos acontece em <strong>Turmas</strong>.</li>
+<li>
+<p>Para iniciar uma lista, selecione <strong>Nova lista</strong>. A janela solicita o nome da lista e apresenta <strong>Criar lista</strong> e <strong>Cancelar</strong>.</p>
+<p><img alt="Janela Nova lista com campo para o nome e opções Criar lista e Cancelar." src="../../assets/images/manual-usuario/professor-listas-01-formulario.png" /></p>
+<p><em>Formulário inicial de uma lista.</em></p>
+</li>
+<li>
+<p>Selecione <strong>Turmas</strong> para consultar a relação de turmas e os filtros exibidos.</p>
+</li>
+<li>Para abrir o formulário de turma, selecione <strong>Nova Turma</strong>. A janela apresenta campos para código, nome, ano, semestre, status e descrição.</li>
+</ol>
+<p><img alt="Formulário Nova turma com campos de identificação e botão Criar turma." src="../../assets/images/manual-usuario/professor-turmas-01-formulario.png" /></p>
+<p><em>Formulário inicial de uma turma.</em></p>
+<p>As turmas exibidas dependem da conta do professor.</p>
+<h3 id="consultar-casos-osce">Consultar casos OSCE</h3>
+<ol>
+<li>Selecione <strong>Casos OSCE</strong>.</li>
+<li>Consulte a tabela de casos e seus estados, como rascunho ou publicado.</li>
+</ol>
+<h3 id="criar-um-caso-clinico-osce">Criar um caso clínico OSCE</h3>
+<p>O caso clínico organiza o cenário e o roteiro do paciente virtual para uma simulação. Em <strong>Casos OSCE</strong>, selecione <strong>Novo caso</strong> para iniciar. Um rascunho é salvo automaticamente; para continuar um rascunho existente, localize-o na lista e selecione <strong>Continuar</strong>.</p>
+<ol>
+<li>Na etapa <strong>Dados gerais</strong>, informe <strong>Título (queixa principal)</strong>, <strong>Especialidade</strong>, <strong>Dificuldade</strong> e <strong>Diagnóstico esperado</strong>. Os campos marcados com asterisco são obrigatórios.</li>
+<li>
+<p>Escreva um título que descreva a queixa sem revelar o diagnóstico: o estudante poderá ler o título. O diagnóstico esperado permanece oculto para o estudante até o fim do atendimento.</p>
+<p><img alt="Dados gerais de um rascunho de caso clínico fictício, com título, especialidade, dificuldade e diagnóstico esperado." src="../../assets/images/manual-usuario/professor-osce-01-dados-gerais.png" /></p>
+<p><em>Dados gerais de um caso fictício.</em></p>
+</li>
+<li>
+<p>Selecione <strong>Próximo</strong> para abrir <strong>Contextualização</strong>. Informe o <strong>Local</strong>, o <strong>Papel do estudante</strong>, a <strong>Idade</strong>, o <strong>Sexo</strong> e a <strong>Queixa</strong>. A pré-visualização mostra o texto do cenário que o aluno poderá ler.</p>
+</li>
+</ol>
+<p>O formulário também apresenta as etapas <strong>Roteiro do paciente</strong> e <strong>Avaliação</strong>. Os campos identificados com <strong>Melhorar com IA</strong> oferecem essa opção para o texto correspondente.</p>
+<p><a href="https://www.youtube.com/watch?v=4HNMNmQEBLY">Manual do Usuário AnatoQuizUP - Casos OSCE como professor</a></p>
+<h3 id="consultar-classificacao">Consultar classificação</h3>
+<ol>
+<li>Selecione <strong>Ranking</strong>.</li>
+<li>
+<p>Na tela <strong>Ranking de desempenho</strong>, localize as opções <strong>Geral AnatoQuiz</strong>, <strong>Por turma</strong> e <strong>Por lista</strong>.</p>
+</li>
+<li>
+<p>Para restringir a uma turma, selecione <strong>Por turma</strong> e escolha a turma no campo <strong>Turma</strong>.</p>
+<p><img alt="Filtro de turma no ranking de desempenho do professor." src="../../assets/images/manual-usuario/professor-ranking-01-turma.png" /></p>
+<p><em>Seleção de uma turma no ranking.</em></p>
+</li>
+<li>
+<p>Para consultar por lista, selecione <strong>Por lista</strong>, escolha a turma e depois a lista. A tela apresenta os acertos como métrica do ranking.</p>
+</li>
+</ol>
+<h3 id="acompanhar-o-desempenho-de-uma-turma">Acompanhar o desempenho de uma turma</h3>
+<p>O dashboard da turma reúne resultados de questões e listas para apoiar a identificação de temas que precisam de reforço. Para consultá-lo, é necessário ter uma turma disponível na conta.</p>
+<ol>
+<li>Selecione <strong>Turmas</strong> e depois o nome da turma desejada.</li>
+<li>
+<p>Nos detalhes, abra <strong>Dashboard</strong>. Os cartões resumem os alunos matriculados, o total de questões respondidas pela turma e sua taxa média de acertos. Um traço pode indicar ausência de respostas para calcular a taxa.</p>
+<p><img alt="Três indicadores agregados de uma turma: alunos, questões respondidas e taxa média de acertos." src="../../assets/images/manual-usuario/professor-dashboard-01-indicadores.png" /></p>
+<p><em>Exemplo de indicadores agregados da turma.</em></p>
+</li>
+<li>
+<p>Em <strong>Desempenho por Tema</strong>, compare as barras e os percentuais de acerto entre os temas. Os rótulos, como <strong>Tranquilo</strong> e <strong>Atenção</strong>, ajudam a localizar assuntos que podem merecer revisão. A barra representa a taxa de acerto do tema, não a quantidade de alunos.</p>
+<p><img alt="Gráfico de barras com taxas de acerto e rótulos por tema." src="../../assets/images/manual-usuario/professor-dashboard-02-temas.png" /></p>
+<p><em>Exemplo de comparação da taxa de acerto por tema.</em></p>
+</li>
+<li>
+<p>Em <strong>Desempenho por Lista</strong>, use <strong>Buscar lista por nome</strong> para encontrar uma lista. Cada cartão apresenta o prazo, a proporção de envios, quantos alunos responderam, quantos estão pendentes e o acerto médio quando houver respostas.</p>
+<p><img alt="Cartão de uma lista com porcentagem de envios, alunos pendentes e opções de detalhamento." src="../../assets/images/manual-usuario/professor-dashboard-03-lista.png" /></p>
+<p><em>Exemplo de lista sem respostas enviadas.</em></p>
+</li>
+<li>
+<p>Para aprofundar a consulta, localize as opções <strong>Ver desempenho dos alunos</strong> e <strong>Ver questões com mais erros</strong> no cartão da lista. A seção <strong>Desempenho Individual</strong> também aparece no dashboard da turma.</p>
+</li>
+</ol>
+<p>Compare os indicadores por tema e por lista para planejar a revisão de conteúdos e acompanhar a participação. Os números dependem das respostas e listas disponíveis na turma selecionada.</p>
+<h2 id="manual-do-administrador">Manual do administrador</h2>
+<p>Após a autenticação como administrador, a página inicial apresenta a opção <strong>Gerenciar Usuários</strong> no menu e <strong>Acessar Gerenciamento de Usuários</strong> no painel. A página descreve aprovação de professores e monitoramento de contas.</p>
+<h3 id="consultar-o-painel-de-usuarios">Consultar o painel de usuários</h3>
+<ol>
+<li>Selecione <strong>Gerenciar Usuários</strong>.</li>
+<li>Aguarde a sincronização. O painel apresenta contadores de aprovações pendentes, contas ativas e total de contas.</li>
+<li>Consulte as opções <strong>Todos</strong>, <strong>Pendentes</strong>, <strong>Ativos</strong> e <strong>Inativos</strong>, ou o campo de busca por nome ou e-mail.</li>
+</ol>
+<p><img alt="Cabeçalho do painel administrativo com contadores, filtros e busca." src="../../assets/images/manual-usuario/administrador-usuarios-01-painel.png" /></p>
+<p><em>Contadores, filtros e busca no painel administrativo; os valores dependem das contas cadastradas.</em></p>
+<p><strong>Resultado esperado:</strong> a lista de contas é apresentada após o carregamento.</p>
+<p><a href="https://youtu.be/GNOy58Hwsd4">Manual do Usuário AnatoQuizUP - Conta de administrador</a></p>
+<h2 id="duvidas-frequentes">Dúvidas frequentes</h2>
+<h3 id="onde-encontro-a-tela-de-acesso">Onde encontro a tela de acesso?</h3>
+<p>Na <a href="https://anatoquizup-homolog-2026-2.netlify.app/">página inicial</a>, selecione <strong>Entrar agora</strong>. Veja o <a href="#acesso-a-plataforma">passo a passo</a>.</p>
+<h3 id="por-que-meu-menu-e-diferente-do-menu-de-outra-pessoa">Por que meu menu é diferente do menu de outra pessoa?</h3>
+<p>Os menus variam conforme o perfil da conta. Use o guia correspondente ao seu perfil.</p>
+<h3 id="onde-consulto-meu-saldo-de-atp">Onde consulto meu saldo de ATP?</h3>
+<p>Como aluno, abra <strong>Loja</strong>. A tela apresenta o saldo e os itens do catálogo. Veja <a href="#comprar-um-item-na-loja">como comprar um item</a>.</p>
+<h3 id="onde-encontro-os-casos-clinicos">Onde encontro os casos clínicos?</h3>
+<p>Como aluno, abra <strong>Simulação OSCE</strong> para consultar os casos exibidos.</p>
+<h2 id="suporte-e-resolucao-de-problemas">Suporte e resolução de problemas</h2>
+<p>Se não conseguir entrar, confira o endereço da plataforma e os dados informados. A tela de acesso apresenta a opção <strong>Esqueceu sua senha?</strong>.</p>
+<p>Se uma página não carregar, tente voltar à página inicial e acessar a área pelo menu.</p>
+<p>Para esclarecer acesso ou disponibilidade, procure a equipe responsável pela plataforma em sua instituição.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>
