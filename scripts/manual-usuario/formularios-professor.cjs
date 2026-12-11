@@ -1,0 +1,22 @@
+const path=require('node:path');
+module.exports=async page=>{
+ const main=page.locator('main').first();
+ await page.getByRole('button',{name:'Listas',exact:true}).click();
+ await main.getByRole('button',{name:'Nova lista'}).click();
+ const nome=page.getByRole('textbox',{name:'Nome da lista'});
+ await nome.fill('Revisão de Anatomia - exemplo');
+ const listModal=nome.locator('xpath=ancestor::*[@role="dialog"][1]');
+ const modal=await listModal.count()?listModal:page.locator('div.fixed').last();
+ await modal.screenshot({path:path.join('/private/tmp/anatoquizup-jornadas','professor-lista-exemplo.png'),animations:'disabled'});
+ console.log('LISTA FORM',JSON.stringify((await modal.innerText()).slice(0,1000)));
+ await page.getByRole('button',{name:'Cancelar',exact:true}).last().click();
+ await page.getByRole('button',{name:'Turmas',exact:true}).click();
+ await main.getByRole('button',{name:'Nova Turma'}).click();
+ const d=page.getByRole('dialog');
+ await d.getByRole('textbox',{name:'Codigo'}).fill('EXEMPLO-01');
+ await d.getByRole('textbox',{name:'Nome',exact:true}).fill('Anatomia - turma exemplo');
+ await d.getByRole('textbox',{name:'Descricao'}).fill('Turma fictícia para estudo de anatomia.');
+ await d.screenshot({path:path.join('/private/tmp/anatoquizup-jornadas','professor-turma-exemplo.png'),animations:'disabled'});
+ console.log('TURMA FORM',JSON.stringify((await d.innerText()).slice(0,1000)));
+ await d.getByRole('button',{name:'Cancelar'}).click();
+};
