@@ -86,6 +86,8 @@ Os valores dependem das atividades da conta.
 
 ATP é a moeda exibida na loja.
 
+[Manual do Usuário AnatoQuizUP - Editar perfil como aluno](https://www.youtube.com/watch?v=QTZQ__-XmWk)
+
 ### Personalizar o avatar
 
 1. Selecione **Avatar** no menu.
@@ -103,6 +105,8 @@ ATP é a moeda exibida na loja.
     *Exemplo de alteração salva.*
 
 **Resultado esperado:** o avatar atualizado é exibido com a mensagem **Alterações salvas**. Algumas opções aparecem bloqueadas e indicam que é necessário adquiri-las na loja.
+
+[Manual do Usuário AnatoQuizUP - Personalizar avatar como aluno](https://www.youtube.com/watch?v=h9KOVm9AjUU)
 
 ### Comprar um item na loja
 
@@ -130,6 +134,8 @@ ATP é a moeda exibida na loja.
 
 **Resultado esperado:** o saldo é atualizado e o item adquirido aparece identificado como **Adquirido** no catálogo e no inventário.
 
+[Manual do Usuário AnatoQuizUP - Loja como aluno](https://www.youtube.com/watch?v=JjTXJHhA7Qs)
+
 ### Iniciar um caso clínico OSCE
 
 1. Selecione **Simulação OSCE** no menu.
@@ -144,6 +150,8 @@ ATP é a moeda exibida na loja.
 5. Para solicitar o encerramento, selecione **Encerrar e receber feedback**.
 
 **Resultado esperado:** as perguntas e respostas aparecem na conversa. Se o encerramento permanecer em processamento, aguarde e tente novamente mais tarde.
+
+[Manual do Usuário AnatoQuizUP - Casos OSCE como aluno](https://www.youtube.com/watch?v=zI34G1ay1XU)
 
 ## Manual do professor
 
@@ -232,6 +240,8 @@ O caso clínico organiza o cenário e o roteiro do paciente virtual para uma sim
 
 O formulário também apresenta as etapas **Roteiro do paciente** e **Avaliação**. Os campos identificados com **Melhorar com IA** oferecem essa opção para o texto correspondente.
 
+[Manual do Usuário AnatoQuizUP - Casos OSCE como professor](https://www.youtube.com/watch?v=4HNMNmQEBLY)
+
 ### Consultar classificação
 
 1. Selecione **Ranking**.
@@ -287,6 +297,8 @@ Após a autenticação como administrador, a página inicial apresenta a opção
 *Contadores, filtros e busca no painel administrativo; os valores dependem das contas cadastradas.*
 
 **Resultado esperado:** a lista de contas é apresentada após o carregamento.
+
+[Manual do Usuário AnatoQuizUP - Conta de administrador](https://youtu.be/GNOy58Hwsd4)
 
 ## Dúvidas frequentes
 
